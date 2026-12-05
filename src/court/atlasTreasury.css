@@ -1,0 +1,55 @@
+.atlas-treasury-pressure, .atlas-transfer { border-bottom: 1px solid var(--rule); }
+.atlas-treasury-pressure { padding-bottom: 11px; }
+.atlas-treasury-pressure .atlas-treasury-baseline { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); margin-top: 7px; }
+.atlas-treasury-baseline > div + div { padding-left: 10px; border-inline-start: 1px solid var(--rule); }
+.atlas-treasury-baseline dt { color: var(--quiet); font-size: 13px; }
+.atlas-treasury-baseline dd { font-size: 12px; white-space: nowrap; }
+.atlas-treasury-baseline strong { font-size: 22px; font-weight: 650; }
+.atlas-treasury-baseline > div:nth-child(2) dd strong, .atlas-liaoxiang-share strong { color: var(--danger); }
+.atlas-treasury-body .atlas-liaoxiang-share { margin-top: 5px; color: var(--quiet); font-size: 13px; }
+.atlas-transfer { padding: 9px 0 10px; }
+.atlas-transfer-impact { color: var(--quiet); font-size: 14px; }
+.atlas-transfer-impact strong { color: var(--ink); font-size: 17px; font-weight: 650; }
+.atlas-transfer-impact strong + span + strong { color: var(--danger); }
+.atlas-transfer-status { min-height: 1.55em; color: var(--quiet); font-size: 13px; }
+.atlas-transfer-status strong { color: var(--ink); }
+.atlas-vault-detail summary { min-height: 48px; align-content: center; color: var(--ink); font-size: 14px; cursor: pointer; }
+.atlas-vault-detail[open] summary { border-bottom: 1px solid var(--rule); }
+.atlas-vault-detail > .atlas-secondary { padding-top: 5px; }
+.atlas-transfer-foot .atlas-transfer-cancel { color: var(--ink); background: transparent; border: 1px solid var(--rule); }
+
+.atlas-season-selector { display: flex; flex-wrap: wrap; align-items: center; gap: 2px 12px; border-bottom: 1px solid var(--rule); }
+.atlas-season-selector select { min-height: 48px; max-width: 100%; border: 0; background: transparent; }
+.atlas-season-selector p { color: var(--quiet); font-size: 13px; }
+.atlas-season .atlas-season-balances { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); margin: 4px 0; }
+.atlas-season-balances > div { padding-block: 4px; border-bottom: 1px solid var(--rule); }
+.atlas-season-balances dt, .atlas-season-entries small { color: var(--quiet); font-size: 12px; }
+.atlas-season-balances dd { font-size: 18px; font-weight: 650; }
+.atlas-season .atlas-vault-detail + .atlas-vault-detail { border-top: 1px solid var(--rule); }
+.atlas-season-entries { margin: 0; padding: 0; list-style: none; }
+.atlas-season-entries li { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 4px 0; border-bottom: 1px solid var(--rule); font-size: 13px; }
+.atlas-season-entries :is(strong,small) { display: block; }
+.atlas-season-entries .atlas-season-amount { white-space: nowrap; }
+.atlas-season-entries button { width: 100%; min-height: 48px; text-align: start; background: transparent; padding: 0; }
+
+@media (max-height: 540px) {
+  .atlas-paper-body.atlas-treasury-body { padding-block: 4px 2px; }
+  .atlas-treasury-pressure { padding-bottom: 4px; }
+  .atlas-treasury-pressure .atlas-treasury-baseline { margin-top: 3px; }
+  .atlas-treasury-baseline { line-height: 1.35; }
+  .atlas-treasury-baseline dt { font-size: 11px; }
+  .atlas-treasury-baseline dd { font-size: 11px; }
+  .atlas-treasury-baseline strong { font-size: 19px; }
+  .atlas-treasury-body .atlas-liaoxiang-share { margin-top: 2px; font-size: 11px; line-height: 1.35; }
+  .atlas-transfer { padding: 4px 0; }
+  .atlas-transfer-impact { font-size: 12px; }
+  .atlas-transfer-impact strong { font-size: 15px; }
+  .atlas-transfer-status, .atlas-vault-detail summary { font-size: 12px; }
+  .atlas-transfer-status { min-height: 1.4em; line-height: 1.4; }
+  .atlas-paper-body.atlas-season { padding-block: 3px; }
+  .atlas-season-selector select { min-width: 108px; font-size: 12px; }
+  .atlas-season-selector p { font-size: 11px; }
+  .atlas-season-balances { line-height: 1.25; }
+  .atlas-season-balances > div { padding-block: 3px; }
+  .atlas-season-balances dd { font-size: 16px; }
+}

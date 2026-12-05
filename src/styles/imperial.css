@@ -1,0 +1,251 @@
+@font-face {
+  font-family: Imperial Song;
+  src: url('/assets/fonts/NotoSerifSC-VF.ttf') format('truetype');
+  font-style: normal;
+  font-weight: 400 700;
+  font-display: swap;
+}
+
+:root {
+  --ink: #25251f;
+  --pale-ink: #66604f;
+  --vermilion: #a53f2c;
+  --paper: #e9dfc9;
+  --gold: #baa06b;
+  --settle: cubic-bezier(.22,1,.36,1);
+  font-family: "Imperial Song", "Songti SC", SimSun, serif;
+  font-variant-numeric: tabular-nums lining-nums;
+  color: var(--ink);
+  background: #111312;
+}
+* { box-sizing: border-box; }
+body, #root { margin: 0; width: 100%; height: 100dvh; overflow: hidden; }
+.imperial-viewport { display:grid; width:100%; height:100%; place-items:center; background:radial-gradient(ellipse,#25251f,#111312 77%); }
+.imperial-frame { position:relative; }
+.imperial-stage { position:absolute; left:0; top:0; width:1734px; height:780px; transform-origin:top left; overflow:hidden; isolation:isolate; background:var(--paper); font-size:24px; }
+.imperial-stage button { font:inherit; font-variant-numeric:inherit; color:inherit; cursor:pointer; -webkit-tap-highlight-color:transparent; touch-action:manipulation; }
+.imperial-stage button[data-hotzone] { border:0; border-radius:0; background:transparent; padding:0; min-width:96px; min-height:96px; }
+.imperial-stage button:disabled { cursor:default; }
+.imperial-stage button:focus-visible { outline:2px dashed currentColor; outline-offset:-5px; }
+.imperial-stage button[data-hotzone]:active:not(:disabled) > span,
+.imperial-stage button[data-hotzone]:active:not(:disabled) > svg { scale:.98; }
+.imperial-stage button > span, .imperial-stage button > svg { transition:scale 110ms var(--settle); }
+.imperial-stage p, .imperial-stage h1, .imperial-stage h2, .imperial-stage h3 { margin:0; }
+.imperial-stage small { font-size:24px; }
+.material-defs { position:absolute; width:0; height:0; pointer-events:none; }
+.ebony-beam {
+  position:absolute; inset:0 0 auto; height:96px; z-index:4; display:flex; align-items:center;
+  justify-content:space-between; padding:0 4px 0 14px;
+  /* 乌木：顺纹细丝 + 上缘受光、下缘沉暗；不做分格，靠明度分出三层；底色提亮至 #26231e→#1a1815，暗部不死黑 */
+  background:repeating-linear-gradient(178deg,transparent 0 3px,#af997209 4px,transparent 6px 11px),
+    linear-gradient(180deg,#3d382f 0,#2f2b25 9%,#26231e 46%,#201e1a 82%,#1a1815 100%);
+  color:#e9d8b1; box-shadow:inset 0 1px #6b5d4466, 0 3px 6px #0d0b0855;
+}
+.ebony-beam::before { content:""; position:absolute; inset:0; pointer-events:none; background-image:var(--grain-image); opacity:.12; mix-blend-mode:soft-light; }
+/* 错金：一线金丝嵌于下唇，两端渐隐入木，中段受光略亮 */
+.ebony-beam::after { content:""; position:absolute; left:0; right:0; bottom:2px; height:2px; pointer-events:none;
+  background:linear-gradient(90deg,#baa06b00,#9c834f 4%,#c9ad72 30%,#ecd59c 52%,#c9ad72 74%,#9c834f 96%,#baa06b00);
+  box-shadow:0 1px #0e0c09, 0 -1px #00000055; }
+.imperial-stage em { font-style:normal; }
+.game-name { flex:none; font-size:34px; line-height:1; color:#d6bb82; font-weight:600; letter-spacing:.06em; white-space:nowrap;
+  text-shadow:0 -1px 0 #000a, 0 1px 0 #f5dfa51f; }
+/* 全梁一条基线：每件器物 flex:none 不被挤压，余下乌木暗空由 space-between 均分 */
+.ebony-beam > * { flex:none; }
+.ebony-beam button { position:relative; height:96px; line-height:1.2; font-weight:600; white-space:nowrap; }
+.ebony-beam .beam-tool { font-weight:400; color:#ad9a74; letter-spacing:.04em; transition:color 160ms ease; }
+.ebony-beam .beam-amount { display:flex; align-items:baseline; justify-content:center; gap:0; padding:0 2px; text-align:left; line-height:96px; }
+.beam-amount .beam-label { font-size:24px; font-weight:400; color:#b3a07a; letter-spacing:.04em; margin-right:8px; }
+.beam-amount b { font-size:38px; font-weight:600; color:#f1e0b4; letter-spacing:-.01em; }
+.beam-amount small { font-size:24px; font-weight:400; color:#a8966f; margin-left:6px; }
+.beam-amount em { font-size:24px; color:#c85a43; margin-left:10px; font-weight:600; letter-spacing:.02em; text-shadow:0 0 10px #a53f2c40; }
+/* 时轴四签：紧凑一组，器与器之间不留缝，96×96 热区相接而不相叠 */
+.beam-clock { display:flex; }
+.beam-clock button { width:96px; }
+.advance-mark small { font-size:17px; color:#8c7c5d; margin-left:2px; vertical-align:.7em; letter-spacing:0; }
+.ebony-beam [data-hotzone=court], .ebony-beam [data-hotzone=craft] { font-size:22px; letter-spacing:.02em; }
+.beam-date { font-size:26px; line-height:1; font-weight:600; color:#ead7aa; letter-spacing:.06em; white-space:nowrap; }
+.speed-mark span, .draft-heading button span { position:relative; display:inline-block; }
+.speed-mark[aria-pressed=true] span::after, .draft-heading [aria-pressed=true] span::after {
+  content:""; position:absolute; left:4%; right:0; bottom:-7px; height:3px; background:currentColor;
+  clip-path:polygon(0 62%,12% 22%,100% 0,95% 60%,25% 100%); opacity:.65;
+}
+.ebony-beam .bookmark { align-self:start; }
+.silk { position:absolute; top:0; left:21px; width:57px; height:135px; pointer-events:none; filter:drop-shadow(2px 4px 2px #29201850); }
+.silk text { font-size:32px; font-weight:600; }
+/* 丝签「偶尔轻颤」：九成时间静垂，像穿堂风掠过一次 */
+.tassel { transform-origin:32px 98px; animation:silk-sway 11s ease-in-out infinite; }
+@keyframes silk-sway { 0%,70%,100%{transform:rotate(-1deg)} 76%{transform:rotate(3.5deg)} 83%{transform:rotate(-2deg)} 90%{transform:rotate(.8deg)} }
+
+.imperial-stage {
+  --grain-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='128'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.15 .56' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Cpath d='M0 0h180v128H0z' filter='url(%23n)' opacity='.9'/%3E%3C/svg%3E");
+}
+.xuan {
+  background:
+    repeating-linear-gradient(0deg,transparent 0 3px,#755e3507 3.5px,transparent 4.4px 8px),
+    radial-gradient(ellipse at 70% 30%,#fff6e766,transparent 72%),
+    linear-gradient(90deg,#a88b621c,#fff7e644 20%,#a68b6017 20.7%,#fff8e638 21.6%,transparent 27% 93%,#a6815420 100%),var(--paper);
+}
+.paper-grain { position:absolute; inset:0; width:100%; height:100%; pointer-events:none; opacity:.16; mix-blend-mode:multiply; }
+.imperial-folio { position:absolute; z-index:2; right:0; top:96px; width:704px; height:684px; pointer-events:none; transition:transform 270ms var(--settle); }
+.imperial-folio.rolled { transform:translateX(101%); }
+.folio-sheet { position:absolute; inset:0; pointer-events:auto;
+  mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 704 684' preserveAspectRatio='none'%3E%3Cdefs%3E%3ClinearGradient id='m'%3E%3Cstop stop-color='white' stop-opacity='0'/%3E%3Cstop offset='.035' stop-color='white' stop-opacity='.07'/%3E%3Cstop offset='.088' stop-color='white' stop-opacity='.46'/%3E%3Cstop offset='.157' stop-color='white'/%3E%3C/linearGradient%3E%3Cfilter id='j' x='-10%25' width='120%25' y='-10%25' height='120%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.033 .024' numOctaves='3' seed='14' result='grain'/%3E%3CfeDisplacementMap in='SourceGraphic' in2='grain' scale='54' xChannelSelector='R' yChannelSelector='G'/%3E%3C/filter%3E%3C/defs%3E%3Cpath d='M0 -48h760v780H0z' fill='url(%23m)' filter='url(%23j)'/%3E%3C/svg%3E"); mask-size:100% 100%;
+}
+.fore-edge { position:absolute; right:21px; top:0; bottom:0; border-left:1px solid #49423377; }
+.fore-edge::after { content:""; position:absolute; top:47%; left:-1px; width:15px; height:16px; background:#342f27; clip-path:polygon(0 0,100% 0,46% 40%,0 100%); }
+.folio-writing { position:absolute; inset:0 37px 0 125px; pointer-events:auto; }
+.folio-writing :is(h1,h2,p,li,button), .book-leaf, .book-header { mix-blend-mode:multiply; }
+/* 眉题一行：题本类别与入档日同居一条宿墨细线；唯一一枚铜镇纸「合卷」悬于右上（116×96 热区），不撑高文字流 */
+.folio-brow { position:relative; height:48px; padding-top:14px; color:var(--pale-ink); }
+.folio-brow p { font-size:22px; line-height:1.2; letter-spacing:.08em; white-space:nowrap; }
+.folio-brow p span { color:#8a8371; letter-spacing:.04em; }
+.folio-brow button { position:absolute; top:0; right:0; width:116px; height:96px; display:grid; align-content:start; padding-top:22px!important; }
+/* 镇纸是器物不是按钮：不混合进纸（保持铜色），只投一线落地影 */
+.folio-writing .folio-brow button { mix-blend-mode:normal; }
+.bronze { display:block; width:116px; height:46px; filter:drop-shadow(0 2px 1.5px #2a1f1455); }
+.bronze text { font-size:24px; font-weight:700; letter-spacing:.06em; }
+.small-bronze { width:96px; }
+.folio-writing h1 { font-size:44px; font-weight:600; letter-spacing:.06em; line-height:1.16; white-space:nowrap; }
+.folio-writing h1 small { font-size:22px; font-weight:400; color:var(--pale-ink); letter-spacing:.1em; margin-left:16px; }
+.annual-context { color:var(--pale-ink); line-height:1.42; letter-spacing:.02em; margin-top:2px; }
+.annual-context b { color:#3c392f; font-weight:600; }
+/* 情势三签：页边圈点眉批，小而淡，不撑独立大行，不画分隔竖线 */
+.vital-lamps { margin:6px 0 14px; padding:0; display:flex; gap:24px; list-style:none; align-items:center; }
+.vital-lamps li { font-size:20px; line-height:1.15; color:var(--pale-ink); white-space:nowrap; }
+.vital-lamps i { display:inline-block; width:8px; height:8px; margin-right:7px; border-radius:50%; vertical-align:3px; border:1.2px solid #7d7764; }
+.vital-lamps [data-level=warn] i { border-color:#9a7841; background:#9a784155; }
+.vital-lamps [data-level=crit] i { border:0; background:#9a3f2c; opacity:.85; }
+.vital-lamps [data-level=crit] span { color:#7b3424; }
+.vital-lamps span { color:#4d493d; }
+/* 两行题本收在 296px 之上，与「内阁票拟」之间留 ≥34px 净纸 */
+.memorial-lines { margin-top:0; font-size:32px; font-weight:600; line-height:1.3; letter-spacing:.03em; color:#23231d; }
+.memorial-lines p { white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+/* 纵向热区排布（folio-writing 内 542×684）：
+   draft-heading 296..392 · proposal-0 392..488（全宽）· proposal-1 488..584（宽 400）
+   溯源 x0..96 / 营造志 x104..200 · y588..684 · 行宝 x406..538 · y524..656 —— 两两零重叠 */
+.draft-heading { position:absolute; top:296px; left:0; right:0; height:96px; display:flex; align-items:center; justify-content:space-between; }
+.draft-heading h2 { font-size:24px; font-weight:400; color:var(--pale-ink); letter-spacing:.08em; }
+.draft-heading button { color:var(--pale-ink); }
+.draft-heading [aria-pressed=true] { color:#705239; }
+.proposal-lines { position:absolute; inset:392px 0 auto; }
+.proposal-lines .proposal { display:block; position:relative; width:100%; height:96px; text-align:left; padding-left:37px; }
+.proposal-lines .proposal-1 { width:calc(100% - 142px); }
+.proposal-text { position:relative; display:block; font-size:32px; font-weight:600; line-height:1.2; }
+.brush-tick { position:absolute; width:36px; height:40px; left:-39px; top:0; color:var(--vermilion); }
+.tick-stroke { stroke-dasharray:1; animation:brush-write 220ms var(--settle) both; }
+@keyframes brush-write { from{stroke-dashoffset:1} to{stroke-dashoffset:0} }
+/* 灰度分层：御批朱字 25px/600 为主，下行算账小字 20px/400 淡墨，二者明度与字重拉开，转黑白不粘连 */
+.endorsement { display:block; font-size:25px; font-weight:600; line-height:1.18; color:var(--vermilion); letter-spacing:.04em; animation:ink-appear 160ms 120ms both; }
+.endorsement small { display:block; margin-top:3px; font-size:20px; font-weight:400; line-height:1.2; color:#6b6452; letter-spacing:.02em; white-space:nowrap; }
+/* 用印后保留御笔原批，下附六科发抄小字（宿红），不再换成系统状态词 */
+.endorsement .edict-note { color:#7d4938; letter-spacing:.08em; }
+@keyframes ink-appear { from{opacity:0} to{opacity:1} }
+.source-mark, .compare-mark { position:absolute; bottom:0; width:96px; height:96px; color:var(--vermilion)!important; display:grid; place-items:center; }
+.source-mark { left:0; }
+.compare-mark { left:104px; }
+.source-seal { display:block; width:74px; height:44px; transform:rotate(-2.5deg); color:#a53f2c; opacity:.92; }
+/* 营造志：阴文小藏书印，与溯源阳文印对仗；未开对照时印色稍宿，开对照时浓朱压实 */
+.compare-seal { display:block; width:74px; height:44px; transform:rotate(1.8deg); color:#9a3a2a; opacity:.72; transition:opacity 160ms ease; }
+.compare-seal text { font-family:inherit; }
+.compare-mark[aria-pressed=true] .compare-seal { opacity:.95; color:#a62c22; }
+.source-mark i { position:absolute; top:24px; right:6px; width:9px; height:9px; border-radius:50%; background:var(--vermilion); }
+.seal-control { position:absolute; right:4px; bottom:28px; width:132px; height:132px; display:grid; justify-items:center; align-content:center; }
+.seal-control > span:last-child { color:#4b463a; letter-spacing:.06em; font-size:24px; white-space:nowrap; }
+.seal-control:disabled:not(.is-sealed) > span:last-child { color:#8a8371; }
+.imperial-seal { width:104px; height:99px; color:var(--vermilion); fill:currentColor; overflow:visible; }
+/* 虚印：干朱石拓淡影，无虚线框；仅当有票拟可用印时才极缓呼吸，提示「此处可落」；无可用印时静置 */
+.unstruck { color:#9e3b2b; opacity:.7; }
+.seal-control:enabled .unstruck { animation:seal-breath 4.2s ease-in-out infinite alternate; }
+.seal-control:disabled .unstruck { opacity:.34; }
+@keyframes seal-breath { from{opacity:.64} to{opacity:.88} }
+/* 实印：手按微斜，压下后回弹落定；与纸 multiply，朱砂吃进纤维 */
+.struck { color:#a62c22; mix-blend-mode:multiply; transform:rotate(-1.4deg); animation:press-seal 240ms cubic-bezier(.18,.84,.38,1.23) both; }
+@keyframes press-seal { 0%{opacity:0;transform:translateY(-6px) scale(1.1) rotate(-2.4deg)} 40%{opacity:1} 70%{transform:translateY(1px) scale(.985) rotate(-1.2deg)} 100%{transform:rotate(-1.4deg)} }
+.seal-control.is-sealed > span:last-child { color:#7a3527; }
+.resting-brush { pointer-events:none; position:absolute; width:262px; right:-12px; bottom:-12px; filter:drop-shadow(0 2px 1px #2a1f1433); }
+.imperial-stage .unroll { position:absolute; z-index:2; right:8px; top:220px; writing-mode:vertical-rl; }
+.unroll::before { content:""; position:absolute; inset:0 22px; z-index:-1; border-radius:38% 32% 26% 28% / 9%; background:linear-gradient(100deg,#6c6349,#c4b28c,#968462,#615a43); box-shadow:2px 2px 4px #382d2260; }
+.imperial-stage .unroll { min-height:165px!important; text-align:center; display:grid; place-items:center; color:#382f21; }
+
+.book-screen { position:absolute; z-index:8; inset:0; display:grid; place-items:center; background:#241e16a8; }
+.bound-book { position:relative; width:1510px; height:712px; padding:12px 64px 34px; isolation:isolate; box-shadow:0 2px #a99978,0 5px #e2d7bb,0 7px #897a61,0 10px #473f32,0 18px 42px #18150c70; animation:open-book 250ms var(--settle) both; }
+.bound-book::after { content:""; position:absolute; top:0; bottom:0; left:48%; width:5%; pointer-events:none; background:linear-gradient(90deg,transparent,#8f785831 38%,#6d583246 47%,#ffffff32 53%,transparent); }
+@keyframes open-book { from{opacity:0;transform:translateX(14px)} to{opacity:1;transform:translateX(0)} }
+.book-header { height:96px; display:flex; align-items:center; justify-content:space-between; }
+.binding-thread { position:absolute; left:0; top:0; width:34px; height:100%; pointer-events:none; opacity:.67; }
+.book-header h1 { font-size:56px; font-weight:600; }
+.book-header .close-book { color:var(--pale-ink); }
+.facing-pages { display:grid; grid-template-columns:1fr 1fr; gap:100px; height:calc(100% - 96px); }
+.book-leaf { overflow:auto; overscroll-behavior:contain; scrollbar-width:thin; scrollbar-color:#83755866 transparent; padding:12px 10px 4px 0; }
+.book-leaf h2 { font-size:32px; font-weight:600; margin-bottom:18px; }
+.book-leaf h3 { font-size:32px; font-weight:600; line-height:1.45; }
+.book-leaf p { font-size:24px; line-height:1.55; margin-bottom:10px; }
+.book-leaf .treasury-major { line-height:1.4; margin-bottom:4px; }
+.treasury-major b { font-size:44px; font-weight:600; }
+.book-leaf em, .ink-action, .evidence dt { color:var(--vermilion)!important; }
+.marginalia, .fine-print, .ledger caption { color:var(--pale-ink); }
+.ledger { width:100%; border-collapse:collapse; font-size:24px; line-height:1.45; text-align:right; }
+.ledger caption { text-align:right; }
+.ledger th { font-weight:600; }
+.ledger th:first-child { text-align:left; }
+.ledger thead { border-bottom:1px solid #66604f88; }
+.ledger td,.ledger th { padding:2px 3px; }
+.branch-marks { display:flex; gap:32px; }
+.branch-marks [aria-pressed=true] { text-decoration:underline; text-decoration-thickness:1px; text-underline-offset:8px; }
+.book-paging { display:flex; gap:12px; align-items:center; }
+.book-paging button:disabled,.craft-steps button:disabled { color:var(--pale-ink); }
+/* —— 天工格物首屏：左图（泰西水法刻本）右书（四步考工眉批），疏密匀停 —— */
+.craft-feature, .craft-trial { overflow:hidden; display:flex; flex-direction:column; }
+.craft-feature h2, .craft-trial h2 { margin-bottom:6px; }
+.craft-feature .marginalia { margin-bottom:0; }
+.craft-feature .featured-plate { flex:1 1 0; min-height:0; display:flex; justify-content:center; align-items:center; overflow:hidden; margin:4px 0; }
+.craft-feature .featured-plate img { height:100%; max-height:none;
+  -webkit-mask-image:radial-gradient(ellipse 60% 62% at 50% 50%,#000 78%,transparent 100%); mask-image:radial-gradient(ellipse 60% 62% at 50% 50%,#000 78%,transparent 100%); }
+.book-leaf .screw-maxim { margin:0 0 0; letter-spacing:.06em; color:var(--ink); }
+.craft-feature .ink-action { align-self:flex-start; }
+.craft-trial .marginalia { margin-bottom:4px; }
+.craft-steps { margin:0; padding:0; list-style:none; }
+.craft-steps button { display:grid; grid-template-columns:52px 1fr; align-items:start; text-align:left; width:100%; min-height:104px; padding:6px 0 4px!important; }
+.craft-steps .step-numeral { font-size:28px; line-height:1.25; color:var(--pale-ink); }
+.craft-steps .step-body { display:flex; flex-direction:column; gap:3px; }
+.craft-steps .step-title { font-size:24px; font-weight:600; line-height:1.3; letter-spacing:.06em; color:#4d493d; }
+.craft-steps .step-note { font-size:20px; line-height:1.45; color:var(--pale-ink); letter-spacing:.02em; text-wrap:pretty; }
+.craft-steps .is-done .step-title { color:var(--ink); }
+.craft-steps .is-done .step-numeral { color:#7d4938; }
+.craft-steps .is-current .step-title, .craft-steps .is-current .step-numeral { color:var(--vermilion); }
+.craft-steps .is-current .step-note { color:#4d493d; }
+/* 〔已考成〕朱文小戳：细边印廓，略斜，与纸 multiply */
+.kaocheng-stamp { display:inline-block; margin-left:14px; padding:0 5px; font-size:17px; font-weight:600; line-height:1.35; letter-spacing:.12em;
+  border:1.5px solid currentColor; border-radius:2px; transform:rotate(-3deg) translateY(-2px); opacity:.86; mix-blend-mode:multiply; }
+/* —— 考工十谱：刻本版画以 multiply 吃进熟宣，羽化去掉底稿纸边 —— */
+.plate-leaf { overflow:hidden; display:flex; flex-direction:column; }
+.plate-figure { flex:1; margin:0; display:grid; place-items:center; min-height:0; animation:plate-turn 220ms var(--settle) both; }
+@keyframes plate-turn { from{opacity:0;filter:blur(2px);transform:translateX(6px)} to{opacity:1;filter:none;transform:none} }
+.plate-figure img { display:block; height:452px; width:auto; max-width:100%; object-fit:contain; mix-blend-mode:multiply;
+  filter:brightness(1.07) contrast(1.14) sepia(.18) saturate(.82);
+  -webkit-mask-image:radial-gradient(ellipse 54% 56% at 50% 50%,#000 76%,transparent 100%); mask-image:radial-gradient(ellipse 54% 56% at 50% 50%,#000 76%,transparent 100%);
+  user-select:none; }
+.plate-missing { width:420px; height:340px; display:grid; place-content:center; text-align:center; gap:8px; color:var(--pale-ink);
+  background:repeating-linear-gradient(90deg,transparent 0 41px,#66604f14 41px 42px); outline:1px solid #66604f55; outline-offset:0; box-shadow:inset 0 0 0 10px #e9dfc9, inset 0 0 0 11px #66604f33; }
+.plate-missing span { font-size:32px; font-weight:600; color:#4a463a; letter-spacing:.16em; }
+.plate-notes { overflow:hidden; }
+.book-leaf .plate-note { font-size:24px; line-height:1.62; margin-bottom:8px; color:var(--ink); letter-spacing:.04em; text-wrap:pretty; }
+.plate-index { display:grid; grid-template-columns:repeat(5,112px); margin:14px 0 0; }
+.plate-index button { height:96px; display:grid; place-items:center; color:var(--pale-ink); position:relative; }
+.plate-index button span { display:flex; flex-direction:column; align-items:center; line-height:1.15; letter-spacing:.08em; }
+.plate-index button small { font-size:24px; color:#8a8371; }
+.plate-index [aria-pressed=true] { color:var(--ink); font-weight:600; }
+.plate-index [aria-pressed=true] small { color:var(--vermilion); }
+.plate-index [aria-pressed=true]::after { content:""; position:absolute; left:34%; right:34%; bottom:12px; height:3px; background:var(--vermilion); opacity:.7;
+  clip-path:polygon(0 62%,12% 22%,100% 0,95% 60%,25% 100%); }
+.plate-back { margin-top:4px; }
+.source-entry { margin-bottom:18px; }
+.source-entry h3 { font-size:24px; }
+.evidence { margin:12px 0; }
+.evidence div { display:flex; gap:16px; margin:8px 0; }
+.evidence dt { flex:none; }
+.evidence dd { margin:0; }
+.drum-banner { position:absolute; z-index:3; top:102px; left:280px; max-width:700px; padding:8px 24px; color:var(--ink); background:linear-gradient(90deg,transparent,#f4e7ccf2 5% 95%,transparent); pointer-events:none; }
+.command-note { position:absolute; z-index:10; bottom:12px; left:50%; transform:translateX(-50%); color:var(--ink); background:#e9dfc9; padding:6px 16px; pointer-events:none; box-shadow:0 2px 10px #51483444; }
+@media (hover:hover) and (pointer:fine) { .ebony-beam button:hover { color:#ffedc5; } .book-leaf button:enabled:hover, .proposal:enabled:hover { color:#734730; } }
+@media (prefers-reduced-motion:reduce) { .imperial-stage *, .imperial-stage *::before,.imperial-stage *::after { animation-duration:.01ms!important; animation-iteration-count:1!important; animation-delay:0s!important; transition-duration:.01ms!important; } }

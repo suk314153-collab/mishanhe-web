@@ -1,0 +1,8 @@
+[
+  {"id":"staunch-yanan","chapter":"止血","title":"保陕北驿站赈饥荒","cityIds":["yanan","xian"],"description":"延庆大旱，廷议拟裁驿卒；岳和声与陕北道臣急疏，先通驿路、设粥厂，令赈银真正交割到县仓。"},
+  {"id":"staunch-ningyuan","chapter":"止血","title":"稳宁远积欠防哗变","prerequisite":"staunch-yanan","cityIds":["ningyuan","datong"],"description":"崇祯元年二至三月，毕自肃、朱梅守御，缺饷数月营伍汹汹；按册唱筹，先稳边营。袁崇焕平台召对在崇祯元年七月（1628-07），不提前出现。"},
+  {"id":"renew-jiangnan","chapter":"换血","title":"清查江南豪绅火耗","prerequisite":"staunch-ningyuan","cityIds":["suzhou","yingtian"],"description":"宽民力而核豪右，重整漕赋。"},
+  {"id":"renew-yuegang","chapter":"换血","title":"放开福建月港收番银","prerequisite":"renew-jiangnan","cityIds":["yuegang"],"description":"验引护航，限东西二洋：吕宋收番银、暹罗广南籴米、转贩东京铜料；不设对日合法贸易许可证。"},
+  {"id":"iron-rule","chapter":"立铁规兴实学","title":"三证查贪换能臣","prerequisite":"renew-yuegang","cityIds":["yanan","beijing"],"description":"以三证核验差额，追回赃银。"},
+  {"id":"practical-learning","chapter":"立铁规兴实学","title":"推广龙尾水车与红夷大炮","prerequisite":"iron-rule","cityIds":["yanan","ningyuan"],"description":"徐光启·泰西龙尾水车试造以[营造志]铜界尺检视；毕懋康·拨铜仿铸红夷大炮。绝不引用1637年后的《天工开物》。"}
+]

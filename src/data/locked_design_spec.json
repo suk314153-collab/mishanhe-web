@@ -1,0 +1,252 @@
+{
+  "project_name": "觅山河：崇祯十七年",
+  "version": "1.1-Hardcore-Mastery",
+  "stage_resolution": {
+    "logical": [
+      867,
+      390
+    ],
+    "physical_2x": [
+      1734,
+      780
+    ],
+    "min_touch_target_logical": [
+      48,
+      48
+    ]
+  },
+  "difficulty_and_control_philosophy": {
+    "core_directive": "不做温和保底平衡！核心体验是极高历史绝境压力下的【玩家实时掌控与精准操控能力】",
+    "failure_pressure": "时间按天自动流淌不等玩家：多线危机并发（陕北饥荒蔓延、宁远欠饷欲哗、江南抗税、沿途贪墨），反应慢、胡乱均摊撒钱或漏查贪腐必致崩盘亡国",
+    "control_mastery_requirements": [
+      "零动画锁手：任何飞元宝、跑马车、盖印动效播放期间，严禁锁死鼠标点击，玩家随时可秒切城市、秒拨元宝",
+      "瞬时响应操控：支持空格键一键瞬停/续流，点击左上角民心/军心红警 0.3 秒直达告急城池景箱",
+      "高风险高回报微操：精准卡在哗变临界前用半数口粮拖时间、腾出内帑抓铁证抄没巨贪爆金币翻盘"
+    ]
+  },
+  "visual_bible": {
+    "style_positioning": "紫檀御案 2.5D 移轴微距立体江山沙盘（博物馆级木石夯土砖瓦精雕微缩模型 + 半透明琉璃青水）",
+    "lighting_rule": "左上 45° 暖阳混御案烛火斜射长投影 + 画面四周柔和暖烛光暗角(Vignette) + 远近微距浅景深虚化(Tilt-Shift)",
+    "whitespace_ratio_min": 0.75,
+    "strict_prohibitions": [
+      "严禁使用纯色 CSS 直角方框/<rect> 硬线框冒充古风 UI，必须使用带木纹/金玉包浆的透明 PNG 器物贴图",
+      "严禁油腻反光的 AI 塑料/橡皮泥玩具质感",
+      "严禁在大沙盘远景常驻铺满琐碎数字挡住山川长城（平时仅显城名与危机微标，悬停或点近才展开详细数值）",
+      "严禁将后台未抵京的真实暗雷 (WorldTruth) 提前泄露到前端界面 (只准读取 CourtKnown)"
+    ]
+  },
+  "time_flow_rules": {
+    "mode": "AUTO_DAILY_FLOW",
+    "default_seconds_per_day": 1.2,
+    "speed_controls": [
+      "空格瞬停",
+      "1x常速",
+      "2x疾行"
+    ],
+    "non_blocking_events": [
+      "季度收税小金元宝飞入左上角（不打断流淌）",
+      "押银马车在途奔跑与抵站",
+      "各城饥荒风沙加剧与民心实时滑落（考验玩家自己眼观六路盯住沙盘与左上角红警！）"
+    ],
+    "major_court_halts": [
+      "季度朝堂群臣争抢银盘廷议",
+      "重大贪腐「差额待核」三证对质折抵京"
+    ]
+  },
+  "top_left_imperial_hud": {
+    "container_style": "左上角半透明深乌木错金渐隐窄横托底（无生硬外框），横向排列 4 枚立体金玉微缩器物图标",
+    "items": [
+      {
+        "id": "treasury_tax",
+        "icon": "亮金立体大元宝",
+        "display_format": "现银 {silver}万 ({net_season_tax:+}/季)",
+        "on_click": "下拉展开【太仓公库 / 皇室内帑私房钱 / 各省岁入贡献榜 / 军饷支出】，点省城名直飞定位",
+        "vfx": "收税日或抄家追赃时，城池蹦出小金元宝划弧线飞入此图标，数字跳涨"
+      },
+      {
+        "id": "court_stability",
+        "icon": "盘龙立体金玉玺",
+        "display_format": "{stability} · {state_label}",
+        "on_click": "下拉展开【百官执行力 / 沿途火耗损耗率 / 朝堂暗流】，稳定度低于40泛红微颤"
+      },
+      {
+        "id": "realm_grain",
+        "icon": "插穗立体金米斛",
+        "display_format": "{grain}万石",
+        "on_click": "下拉展开【京通仓与各灾省、九边军镇存粮可支天数排行】，点缺粮城直飞赈济"
+      },
+      {
+        "id": "morale_frontier",
+        "icon": "暖红灯笼与玄铁虎符",
+        "display_format": "民 {morale} · 兵 {frontier}",
+        "on_click": "弹出按危急度排序的【告急城市速查单】，点击任一低民心/欠饷城市，镜头立即推近跳入该城微距景箱抢救"
+      }
+    ]
+  },
+  "provinces_and_key_cities": [
+    {
+      "province": "北直隶",
+      "city_id": "shuntian",
+      "name": "京师顺天府",
+      "tier": "CORE_DIORAMA",
+      "model": "金琉璃重檐宫阙+通州漕船",
+      "init_tax": 1.8,
+      "init_grain_days": 65,
+      "init_morale": 78
+    },
+    {
+      "province": "辽东边镇",
+      "city_id": "ningyuan",
+      "name": "宁远卫",
+      "tier": "CORE_DIORAMA",
+      "model": "冷灰包砖瓮城+红绸西洋大炮",
+      "weather": "飞雪狼烟",
+      "init_tax": -3.6,
+      "init_grain_days": 19,
+      "init_morale": 31
+    },
+    {
+      "province": "陕西",
+      "city_id": "yanan",
+      "name": "延安府",
+      "tier": "CORE_DIORAMA",
+      "model": "黄土高台窑洞+嘉岭山八角塔",
+      "weather": "昏黄风沙黑鸦",
+      "init_tax": 0.0,
+      "init_grain_days": 16,
+      "init_morale": 24
+    },
+    {
+      "province": "陕西",
+      "city_id": "xian",
+      "name": "西安府",
+      "tier": "PROVINCE_KEY",
+      "model": "关中钟楼高垣+渭水粮仓",
+      "init_tax": 1.0,
+      "init_grain_days": 32,
+      "init_morale": 48
+    },
+    {
+      "province": "南直隶",
+      "city_id": "suzhou",
+      "name": "苏州府",
+      "tier": "CORE_DIORAMA",
+      "model": "粉墙黛瓦拱桥+临水五彩晒绸架",
+      "weather": "江南烟雨柔光",
+      "init_tax": 6.4,
+      "init_grain_days": 70,
+      "init_morale": 55
+    },
+    {
+      "province": "南直隶",
+      "city_id": "yingtian",
+      "name": "南京应天府",
+      "tier": "PROVINCE_KEY",
+      "model": "聚宝城阙+秦淮大江漕埠",
+      "init_tax": 3.4,
+      "init_grain_days": 68,
+      "init_morale": 70
+    },
+    {
+      "province": "福建",
+      "city_id": "yuegang",
+      "name": "海澄月港",
+      "tier": "CORE_DIORAMA",
+      "model": "胭脂红双燕尾督饷馆+石塔大福船",
+      "weather": "碧海波光",
+      "init_tax": 2.4,
+      "init_grain_days": 50,
+      "init_morale": 64
+    },
+    {
+      "province": "山西",
+      "city_id": "datong",
+      "name": "大同镇",
+      "tier": "PROVINCE_KEY",
+      "model": "九边砖堡敌台+晋北长城墩",
+      "init_tax": -2.0,
+      "init_grain_days": 24,
+      "init_morale": 42
+    },
+    {
+      "province": "山西",
+      "city_id": "taiyuan",
+      "name": "太原府",
+      "tier": "PROVINCE_KEY",
+      "model": "晋商高墙深院+汾河盐铁坊",
+      "init_tax": 1.5,
+      "init_grain_days": 45,
+      "init_morale": 58
+    },
+    {
+      "province": "山东",
+      "city_id": "denglai",
+      "name": "登州卫",
+      "tier": "PROVINCE_KEY",
+      "model": "蓬莱水城炮台+援辽海运船坞",
+      "init_tax": 1.3,
+      "init_grain_days": 50,
+      "init_morale": 62
+    },
+    {
+      "province": "河南",
+      "city_id": "kaifeng",
+      "name": "开封府",
+      "tier": "PROVINCE_KEY",
+      "model": "黄河高堤险工+中原重城谯楼",
+      "init_tax": 1.4,
+      "init_grain_days": 36,
+      "init_morale": 46
+    },
+    {
+      "province": "湖广",
+      "city_id": "wuchang",
+      "name": "武昌府",
+      "tier": "PROVINCE_KEY",
+      "model": "临江吊脚木楼+千帆米市栈桥",
+      "init_tax": 2.8,
+      "init_grain_days": 82,
+      "init_morale": 68
+    },
+    {
+      "province": "浙江",
+      "city_id": "hangzhou",
+      "name": "杭州府",
+      "tier": "PROVINCE_KEY",
+      "model": "桑基水网织坊+运河拱宸埠",
+      "init_tax": 4.1,
+      "init_grain_days": 72,
+      "init_morale": 66
+    },
+    {
+      "province": "江西",
+      "city_id": "nanchang",
+      "name": "南昌府",
+      "tier": "PROVINCE_KEY",
+      "model": "鄱阳漕运大埠+窑烟商栈",
+      "init_tax": 2.2,
+      "init_grain_days": 64,
+      "init_morale": 65
+    },
+    {
+      "province": "四川",
+      "city_id": "chengdu",
+      "name": "成都府",
+      "tier": "PROVINCE_KEY",
+      "model": "都江竹笼水堰+川西沃野仓廒",
+      "init_tax": 1.8,
+      "init_grain_days": 76,
+      "init_morale": 70
+    },
+    {
+      "province": "两广与云贵",
+      "city_id": "guangzhou",
+      "name": "广州府",
+      "tier": "PROVINCE_KEY",
+      "model": "珠江市舶高楼+南海番舶埠",
+      "init_tax": 2.3,
+      "init_grain_days": 58,
+      "init_morale": 67
+    }
+  ]
+}

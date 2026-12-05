@@ -1,0 +1,12 @@
+/* 苏州 R2 样片的色值契约。贴图保留作者原色。 */
+:root {
+  --r2-paper: #EFE6D5;
+  --r2-ink: #1F1D1A;
+  --r2-account: #4A453E;
+  --r2-annotation: #7A7267;
+  --r2-lacquer: #181310;
+  --r2-bronze: #8C6D3F;
+  --r2-blue-tab: #3B5260;
+  --r2-ochre-tab: #B88B4A;
+  --r2-cinnabar: #B83227;
+}

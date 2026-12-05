@@ -1,0 +1,55 @@
+{
+  "schema": "mishanhe.isometric-slice/v1",
+  "source": "assets\\art\\yanan\\yanan_stateA_drought.png",
+  "size": "small",
+  "source_crop": {
+    "x": 398,
+    "y": 368,
+    "width": 140,
+    "height": 96
+  },
+  "base_px": {
+    "width": 140,
+    "height": 96
+  },
+  "skirt_px": 16,
+  "ao_skirt": {
+    "opacity": 0.35,
+    "kind": "contact_soft_shadow"
+  },
+  "Road_Pin": {
+    "x": 70,
+    "y": 95
+  },
+  "Water_Pin": {
+    "x": 70,
+    "y": 95
+  },
+  "foreground_occluder_baseline": {
+    "min": 0.08,
+    "max": 0.12,
+    "reference": 0.1
+  },
+  "Stage_slots": [
+    {
+      "stage": 0,
+      "id": "stage_0"
+    },
+    {
+      "stage": 1,
+      "id": "stage_1"
+    },
+    {
+      "stage": 2,
+      "id": "stage_2"
+    },
+    {
+      "stage": 3,
+      "id": "stage_3"
+    }
+  ],
+  "city": "yanan",
+  "slot_id": "s1_porridge",
+  "stage": 0,
+  "stage_source_reused": false
+}

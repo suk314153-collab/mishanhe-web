@@ -1,0 +1,99 @@
+/* 开局标题页：视频铺满，三块宣纸牌匾为选项 */
+.ts-root {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  background: #e9e4d6;
+  font-family: "Imperial Song", "Songti SC", SimSun, serif;
+  user-select: none;
+  -webkit-user-select: none;
+  transition: opacity 0.6s ease, filter 0.6s ease;
+}
+.ts-root.is-leaving { opacity: 0; filter: blur(2px); }
+.ts-video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  pointer-events: none;
+}
+.ts-patch { position: absolute; pointer-events: none; }
+.ts-menu { position: absolute; inset: 0; pointer-events: none; }
+.ts-hot {
+  position: absolute;
+  border: 0;
+  padding: 0;
+  background: transparent;
+  cursor: pointer;
+  pointer-events: auto;
+}
+.ts-hot:focus-visible { outline: none; }
+/* 悬停 / 聚焦：牌匾后透出一层暖金微光，不改牌匾本身 */
+.ts-glow {
+  position: absolute;
+  border-radius: 6px;
+  box-shadow: 0 0 0 0 rgba(255, 214, 140, 0);
+  transition: box-shadow 0.25s ease, background-color 0.25s ease;
+}
+.ts-hot:hover .ts-glow, .ts-hot:focus-visible .ts-glow {
+  background: rgba(255, 236, 190, 0.16);
+  box-shadow: 0 0 14px 3px rgba(255, 214, 140, 0.55);
+}
+.ts-hot:active .ts-glow { background: rgba(160, 60, 30, 0.12); }
+.ts-hot.is-exit{transform:translateX(-1.2%)}.ts-hot.is-start .ts-glow{right:calc(24px + .8%)}
+.ts-note {
+  position: absolute;
+  margin: 0;
+  padding: 4px 12px;
+  border-radius: 14px;
+  background: rgba(250, 244, 228, 0.82);
+  box-shadow: 0 2px 10px rgba(60, 40, 20, 0.15);
+  font-size: 13px;
+  line-height: 1.5;
+  white-space: nowrap;
+  color: #3c3428;
+  animation: ts-fade 2.6s ease both;
+}
+@keyframes ts-fade { 0% { opacity: 0; } 12%, 80% { opacity: 1; } 100% { opacity: 0; } }
+.ts-sound {
+  position: absolute;
+  left: 12px;
+  bottom: 10px;
+  min-width: 48px;
+  min-height: 40px;
+  padding: 0 12px;
+  border: 0;
+  border-radius: 20px;
+  background: rgba(40, 32, 22, 0.28);
+  color: #fbf4e2;
+  font: inherit;
+  font-size: 13px;
+  cursor: pointer;
+}
+.ts-closed {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  background: #15100b;
+  color: #efe3c6;
+  animation: ts-fade-in 0.5s ease both;
+}
+.ts-closed p { margin: 0; font-size: 28px; letter-spacing: 0.3em; }
+.ts-closed small { color: rgba(239, 227, 198, 0.6); }
+.ts-closed button {
+  margin-top: 12px;
+  min-height: 44px;
+  padding: 0 18px;
+  border: 0;
+  border-radius: 22px;
+  background: rgba(239, 227, 198, 0.12);
+  color: #efe3c6;
+  font: inherit;
+  cursor: pointer;
+}
+@keyframes ts-fade-in { from { opacity: 0; } }

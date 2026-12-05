@@ -1,0 +1,57 @@
+﻿.story-pigeon{position:fixed;z-index:58;left:50%;bottom:max(12px,env(safe-area-inset-bottom));transform:translateX(-50%);max-width:min(610px,72vw);min-height:48px;padding:10px 24px;border:0;border-radius:50% 45% 50% 42%;background:linear-gradient(90deg,transparent,#302118 9%,#4b3321 50%,#302118 91%,transparent);box-shadow:0 7px 20px rgba(34,22,13,.28);color:#f2d98b;font:600 15px "Imperial Song","Songti SC",serif;letter-spacing:.06em;cursor:pointer}
+.story-pigeon span{margin-right:12px;color:#e6a759;font-size:12px}
+.story-chronicle{position:fixed;z-index:59;left:max(12px,env(safe-area-inset-left));bottom:max(12px,env(safe-area-inset-bottom))}
+.story-chronicle>button,.story-vignette button,.story-reform{min-height:48px;border:0;border-radius:15px 5px 15px 5px;background:linear-gradient(180deg,#efe2c6 0%,#dfc9a0 100%);box-shadow:0 4px 12px rgba(20,12,6,.35);color:#2b1d12;font:600 13px "Imperial Song","Songti SC",serif;cursor:pointer}
+.story-chronicle>button{min-width:88px}
+.story-chronicle-paper{position:absolute;bottom:57px;left:0;width:min(350px,78vw);max-height:min(460px,64vh);overflow:auto;padding:16px 20px;border-radius:20px 7px 20px 7px;background:linear-gradient(115deg,#faf7f0,#eef2ee);box-shadow:0 16px 40px rgba(44,53,57,.2);color:#2c3539;font:14px/1.55 "Songti SC",serif}
+.story-chronicle-paper header{display:flex;justify-content:space-between;font-size:20px;color:#7d362c}
+.story-chronicle-paper header button,.story-close{border:0;background:transparent;color:#765038;font:inherit;cursor:pointer}
+.story-chronicle-paper ol{margin:10px 0;padding-left:19px}
+.story-chronicle-paper li{margin:0 0 8px}
+.story-chronicle-paper p{margin:2px 0}
+.story-chronicle-paper small{color:#80624b}
+.story-flags{padding-top:7px;border-top:1px solid rgba(72,67,54,.17);font-size:12px}
+.story-vignette{margin:7px 0 4px;padding:8px 10px 6px;border-radius:14px 4px 14px 4px;background:linear-gradient(100deg,rgba(63,158,154,.12),rgba(250,247,240,.65));color:#41514d;font:13px/1.55 "Songti SC",serif}
+.story-vignette p{margin:0}
+.story-vignette div{display:flex;gap:6px;margin-top:6px}
+.story-vignette button{min-height:40px;padding:4px 10px}
+.story-memorial{position:fixed;z-index:75;top:0;right:0;bottom:0;width:min(490px,55vw);padding:88px 28px 25px;background:linear-gradient(90deg,transparent 0 4%,rgba(250,247,240,.97) 12%,#f4ebd4);box-shadow:-20px 0 44px rgba(44,53,57,.18);color:#2c3539}
+.story-memorial-paper{min-height:80%;padding:20px 25px;background:radial-gradient(rgba(130,107,72,.08) .7px,transparent .8px) 0 0/8px 8px}
+.story-memorial h2{font:700 27px "Imperial Song","Songti SC",serif;color:#68372e}
+.story-memorial p{font:16px/1.8 "Songti SC",serif}
+.story-memorial-paper>small{color:#8a6b4a}
+.story-close{float:right}
+.story-options{display:grid;gap:9px;margin-top:24px}
+.story-options button{position:relative;min-height:58px;padding:8px 58px 8px 12px;border:0;border-radius:15px 3px 15px 3px;background:rgba(228,160,63,.14);color:#473328;text-align:left;font:15px "Songti SC",serif;cursor:pointer}
+.story-options button small{display:block;margin-top:3px;color:#a04a3c}
+.story-options i{position:absolute;right:10px;top:6px;display:grid;place-content:center;width:42px;height:42px;border:2px solid #b33a30;border-radius:5px;color:#b33a30;font:700 11px "Songti SC",serif;line-height:1.05;text-align:center;transform:rotate(-9deg);mix-blend-mode:multiply;animation:story-stamp .55s ease-out both}
+@keyframes story-stamp{from{transform:scale(1.8) rotate(-9deg);opacity:0}
+to{transform:scale(1) rotate(-9deg);opacity:1}
+}
+.story-inbox{position:fixed;right:14px;bottom:16px;z-index:60;min-width:82px;min-height:48px;border:0;border-radius:45% 45% 12px 12px;background:linear-gradient(145deg,#7e3028,#bd5540);color:#fff5df;font:600 13px "Imperial Song","Songti SC",serif;cursor:pointer}
+.story-inbox b{position:absolute;right:-5px;top:-7px;display:grid;place-content:center;min-width:20px;height:20px;border-radius:50%;background:#e2a03f;color:#2c3539;font-size:11px}
+.story-inbox.is-overdue{animation:story-alert 1.5s infinite}
+@keyframes story-alert{50%{filter:brightness(1.25);transform:rotate(-2deg)}
+}
+.story-fiscal{margin:6px 0;padding:8px 9px;border-radius:13px 4px 13px 4px;background:linear-gradient(100deg,rgba(226,160,63,.15),transparent);color:#5a4734;font:12px/1.5 "Songti SC",serif}
+.story-fiscal strong{color:#8f3b31}
+.story-fiscal-actions{display:flex;gap:5px;margin-top:5px}
+.story-fiscal-actions button{flex:1;min-height:42px;border:0;border-radius:12px 3px;background:#e6f2f1;color:#405451;font:600 12px "Imperial Song","Songti SC",serif;cursor:pointer}
+@media(max-height:430px){.story-pigeon{bottom:3px;max-width:58vw;min-height:38px;padding:6px 13px;font-size:12px}
+.story-chronicle{left:4px;bottom:3px}
+.story-chronicle>button{min-height:42px}
+.story-memorial{width:min(390px,62vw);padding:55px 16px 12px}
+.story-memorial h2{font-size:21px}
+.story-memorial p{font-size:13px;line-height:1.5}
+.story-options{margin-top:10px;gap:4px}
+.story-options button{min-height:45px;font-size:12px}
+}
+
+.story-options em{display:block;margin-top:4px;color:#6e5a7a;font:12px/1.35 "Songti SC",serif;font-style:normal}
+
+.story-vignette{background:rgba(20,16,12,.88);color:#f5ecd8;font-size:15px}
+.story-vignette p{color:#f5ecd8}
+
+/* Ink remains dark, while every story slip stays a readable warm paper surface. */
+.story-vignette{background:rgba(246,238,222,.93);border:1px solid rgba(138,108,66,.48);color:#261e17}.story-vignette p{color:#261e17}.story-pigeon{background:linear-gradient(90deg,rgba(246,238,222,.92),rgba(232,224,207,.95),rgba(246,238,222,.92));color:#261e17;box-shadow:0 7px 20px rgba(44,53,57,.16)}.story-pigeon span{color:#8c2d19}.story-inbox{background:#e6f2f1;color:#2e564b;border:1px solid rgba(46,86,75,.48)}
+

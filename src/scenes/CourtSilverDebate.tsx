@@ -1,0 +1,1 @@
+export const COURT_SILVER_DEBATE_STAGE = '1734×780';

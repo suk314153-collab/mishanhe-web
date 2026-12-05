@@ -1,0 +1,55 @@
+{
+  "schema": "mishanhe.isometric-slice/v1",
+  "source": "assets\\art\\yuegang\\yuegang_diorama_lod1.png",
+  "size": "medium",
+  "source_crop": {
+    "x": 373,
+    "y": 334,
+    "width": 190,
+    "height": 116
+  },
+  "base_px": {
+    "width": 220,
+    "height": 148
+  },
+  "skirt_px": 16,
+  "ao_skirt": {
+    "opacity": 0.35,
+    "kind": "contact_soft_shadow"
+  },
+  "Road_Pin": {
+    "x": 110,
+    "y": 147
+  },
+  "Water_Pin": {
+    "x": 110,
+    "y": 147
+  },
+  "foreground_occluder_baseline": {
+    "min": 0.08,
+    "max": 0.12,
+    "reference": 0.1
+  },
+  "Stage_slots": [
+    {
+      "stage": 0,
+      "id": "stage_0"
+    },
+    {
+      "stage": 1,
+      "id": "stage_1"
+    },
+    {
+      "stage": 2,
+      "id": "stage_2"
+    },
+    {
+      "stage": 3,
+      "id": "stage_3"
+    }
+  ],
+  "city": "yuegang",
+  "slot_id": "duxiang_pier",
+  "stage": 3,
+  "stage_source_reused": true
+}

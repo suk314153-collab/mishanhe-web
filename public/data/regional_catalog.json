@@ -1,0 +1,284 @@
+{
+  "schema_version": "0.2.0",
+  "era_guard": {
+    "start_year": 1628,
+    "tiangong_kaiwu_unlock_year": 1637,
+    "ningyuan_zushi_arch_unlock_year": 1631,
+    "yuan_chonghuan_arrival_day_1628": 160,
+    "allowed_treatises_1628_1636": [
+      {
+        "id": "dongxiyangkao_1617",
+        "title": "《东西洋考》（万历四十五年·1617刊）",
+        "author": "张燮",
+        "domain": "海贸引额与督饷"
+      },
+      {
+        "id": "wubeizhi_1621",
+        "title": "《武备志》（天启元年·1621刊）",
+        "author": "茅元仪",
+        "domain": "军镇车营与水师"
+      },
+      {
+        "id": "sancaituhui_1609",
+        "title": "《三才图会》（万历三十七年·1609刊）",
+        "author": "王圻、王思义",
+        "domain": "农器水利与营造"
+      },
+      {
+        "id": "taixishuifa_1612",
+        "title": "《泰西水法》（万历四十年·1612刊）",
+        "author": "熊三拔、徐光启",
+        "domain": "龙尾水车与陂塘"
+      }
+    ],
+    "forbidden_published_books_before_1637": [
+      "《天工开物》"
+    ],
+    "forbidden_ningyuan_anachronisms_1628_m02": [
+      "祖氏石坊（大寿坊1631/大乐坊1638）",
+      "袁崇焕已驻宁远（崇祯元年七月方抵任）"
+    ]
+  },
+  "glossary_human_terms": {
+    "cutoff_fog": { "title": "驿报迷雾", "hint": "仅显朝廷已接报入档实况，未抵京不泄密" },
+    "sovereignty_5d": { "title": "地方掌控", "hint": "直省·军镇·土司·商馆分级施政" },
+    "penetration": { "title": "政令畅通度", "hint": "查缺官州县·看办差快慢" },
+    "relax_quota": { "title": "放宽船引·减收水饷", "hint": "多发船票·下季海税看涨↑" },
+    "silver_grant": { "title": "拟拨金额＋预计到银／待回奏", "hint": "现库支拨·列明扣脚耗预计实到与回奏状态" },
+    "viceroy_discretion": { "title": "年度授权余量·各督抚共用", "hint": "各边省督抚共享岁额便宜行事余量，超额须请旨" },
+    "world_ken": { "title": "四海舆图识度", "hint": "熟路·传闻·古籍·未详" },
+    "craft_compendium": { "title": "天工格物", "hint": "研火器农具·督局厂开铸（1628不列天工开物刊本）" },
+    "edict_tracker": { "title": "圣旨追踪", "hint": "圣旨在途 → 银粮在途 → 开工待报" },
+    "tripartite_audit": { "title": "核对奏报", "hint": "首屏先标差额待核，核对三证查实后再行问责追赃" },
+    "labor_headcount": { "title": "本府丁口与余力", "hint": "纳粮丁·逃荒民·今春尚可募夫额" },
+    "decree_locked": { "title": "【已降旨 · 传令中】", "hint": "同案防重批锁，待回执抵京或追令" }
+  },
+  "regions": {
+    "yuegang": {
+      "id": "yuegang",
+      "title": "海澄月港 · 督饷馆",
+      "short_title": "海澄月港",
+      "biome": "闽粤红砖海港",
+      "lens_subtitle": "兵防海贸镜 · V15 ｜ 已过39日",
+      "top_vault_id": "minxiang",
+      "top_vault_label": "闽藩留存可用",
+      "courier_days_from_capital": 22,
+      "silver_days_from_source": 6,
+      "report_days_to_capital": 20,
+      "diorama_size": [984, 684],
+      "capital_road_entry": [858, 22],
+      "capital_road_waypoints": [[858, 22], [872, 68], [800, 126], [712, 198], [588, 286], [486, 356]],
+      "anchor_ring_center": [538, 432],
+      "trace_sources": [
+        {
+          "tag": "制度基准",
+          "source": "张燮《东西洋考·卷七·饷税考》",
+          "note": "万历间定东西洋船引岁额百十引（110引）为督饷馆制度基准；赴日贸易严禁发给合法官引。"
+        },
+        {
+          "tag": "演示算例",
+          "source": "示范存档 DEMO_SAVE_1628_M02_D10",
+          "note": "已发38引、尚余72引、入档税银6,420两、闽饷可用4,800两及护航拨银1,200两均为演示存档自洽算例，不冒充崇祯元年二月史料真值。"
+        }
+      ],
+      "slots": [
+        {
+          "id": "duxiang_pier",
+          "name": "督饷馆条石主埠",
+          "pos": [468, 392],
+          "size": [190, 116],
+          "achievement_title": "放宽船引 · 督饷安澜",
+          "achievement_desc": "奉旨放宽东西洋船引、减收水饷，商舶验引络绎，下季海税看涨。"
+        },
+        {
+          "id": "escort_fleet",
+          "name": "圭屿洋面护航舟师",
+          "pos": [388, 536],
+          "size": [240, 132],
+          "achievement_title": "福船巡洋 · 商路肃清",
+          "achievement_desc": "闽藩实银抵港整备哨船火器，外海私枭敛迹，回港番银平稳入库。"
+        },
+        {
+          "id": "shipyard_slip",
+          "name": "滩涂木构修船坞",
+          "pos": [812, 502],
+          "size": [210, 150],
+          "achievement_title": "船政修备 · 龙骨新立",
+          "achievement_desc": "船坞滑道直通深槽，修竣海船以备冬春南洋顺风正汛。"
+        }
+      ]
+    },
+    "yanan": {
+      "id": "yanan",
+      "title": "延安府（肤施） · 荒政急递",
+      "short_title": "延安府",
+      "biome": "陕甘黄土边塞",
+      "lens_subtitle": "九边荒政镜 · V08 ｜ 已过39日",
+      "top_vault_id": "taicang",
+      "top_vault_label": "太仓现银可用",
+      "courier_days_from_capital": 11,
+      "silver_days_from_source": 15,
+      "report_days_to_capital": 11,
+      "diorama_size": [832, 696],
+      "capital_road_entry": [18, 558],
+      "capital_road_waypoints": [[18, 558], [96, 530], [186, 512], [298, 482], [412, 434], [468, 412]],
+      "anchor_ring_center": [466, 418],
+      "trace_sources": [
+        {
+          "tag": "史实考订",
+          "source": "《明实录·崇祯长编》及万历/顺治《延安府志》",
+          "note": "崇祯元年春陕北连旱饥荒，府县仓廒空虚，流民聚于关厢，急需发银赈济并整饬驿站防逃卒合流。"
+        },
+        {
+          "tag": "形制声明",
+          "source": "延安城池与槽位复原口径",
+          "note": "东门渡延水处永济石桥毁于万历二十六年（1598）大水，局内采用“木梁桥配石台示意复原”；城北称“府仓示意”，城西称“驿运示意”。"
+        }
+      ],
+      "slots": [
+        {
+          "id": "s1_porridge",
+          "name": "东关钦命施粥棚",
+          "pos": [468, 416],
+          "size": [140, 96],
+          "achievement_title": "东关设厂 · 活命安民",
+          "achievement_desc": "太仓赈银实到，拆芦席危棚立官办粥厂，饥民就食归业，啸聚之势顿减。"
+        },
+        {
+          "id": "s2_post_road",
+          "name": "城西驿运示意槽",
+          "pos": [162, 486],
+          "size": [176, 108],
+          "achievement_title": "复驿添马 · 粮道重通",
+          "achievement_desc": "补发马政银两，备鞍快马与押粮骡车重贯西路，政令畅通度显著回升。"
+        },
+        {
+          "id": "s3_terrace_farm",
+          "name": "延水低阶初垦梯田",
+          "pos": [472, 508],
+          "size": [170, 96],
+          "achievement_title": "散种借牛 · 春畴初绿",
+          "achievement_desc": "流民领牛具籽种翻耕旱塬，嫩竹绿粟苗破土，秋成夏税有望。"
+        },
+        {
+          "id": "s4_pref_granary",
+          "name": "城北府仓示意院",
+          "pos": [254, 248],
+          "size": [124, 92],
+          "achievement_title": "府仓封贮 · 存粮倍增",
+          "achievement_desc": "延安县库旧存8,000两与新拨赈银并账核收，府仓存粮由18日稳步回升。"
+        },
+        {
+          "id": "e1_canal",
+          "name": "引延入田石砌支渠",
+          "pos": [506, 392],
+          "size": [116, 130],
+          "achievement_title": "疏浚支渠 · 引延润塬",
+          "achievement_desc": "自东门木梁桥上游西岸开渠引水直灌低阶梯田，增强抗旱韧性。"
+        }
+      ]
+    },
+    "suzhou": {
+      "id": "suzhou",
+      "title": "苏州府 · 丝业与圩政",
+      "short_title": "苏州府",
+      "biome": "江南粉墙水乡",
+      "lens_subtitle": "地方施政 · 江南财赋 ｜ 已过39日",
+      "top_vault_id": "taicang",
+      "top_vault_label": "太仓可用",
+      "courier_days_from_capital": 14,
+      "silver_days_from_source": 16,
+      "report_days_to_capital": 14,
+      "diorama_size": [984, 684],
+      "capital_road_entry": [812, 18],
+      "capital_road_waypoints": [[812, 18], [728, 72], [652, 128], [520, 210], [295, 298]],
+      "anchor_ring_center": [292, 306],
+      "trace_sources": [
+        {
+          "tag": "财赋枢纽",
+          "source": "《明实录》及崇祯初苏松赋役考",
+          "note": "苏松财赋甲天下而积欠亦重；宽限欠银可纾织户停机之困，但将后移本季太仓京解机动现银，与九边军饷、陕北春荒形成直接连锁取舍。"
+        },
+        {
+          "tag": "水乡营造",
+          "source": "江南圩岸与龙骨水车形制",
+          "note": "画面展示杉木桩围堰、龙骨水车排涝修筑青石驳岸及前岸丝绸机坊复机实景。"
+        }
+      ],
+      "slots": [
+        {
+          "id": "suzhou_looms",
+          "name": "临河丝绸机坊",
+          "pos": [762, 496],
+          "size": [220, 148],
+          "achievement_title": "宽限纾困 · 机杼复鸣",
+          "achievement_desc": "奉旨缓催积欠，机户免于破产质机，绸缎复织，江南商税元气渐复。"
+        },
+        {
+          "id": "suzhou_polder",
+          "name": "杉木围堰与龙骨车",
+          "pos": [718, 286],
+          "size": [196, 132],
+          "achievement_title": "修筑圩岸 · 水患平息",
+          "achievement_desc": "排干内涝修砌青石驳岸，护住太湖低乡桑基稻田。"
+        }
+      ]
+    },
+    "ningyuan": {
+      "id": "ningyuan",
+      "title": "宁远卫 · 营饷与台防",
+      "short_title": "宁远卫",
+      "biome": "九边军镇长城",
+      "lens_subtitle": "九边军镇镜 · 关宁防线 ｜ 已过39日",
+      "top_vault_id": "taicang",
+      "top_vault_label": "太仓可用",
+      "courier_days_from_capital": 6,
+      "silver_days_from_source": 9,
+      "report_days_to_capital": 6,
+      "diorama_size": [984, 684],
+      "capital_road_entry": [42, 616],
+      "capital_road_waypoints": [[42, 616], [190, 540], [340, 466], [486, 384]],
+      "anchor_ring_center": [506, 418],
+      "trace_sources": [
+        {
+          "tag": "严格断代",
+          "source": "《明实录·崇祯长编》崇祯元年二至七月",
+          "note": "崇祯元年二月辽东巡抚为毕自肃、宁远总兵官为朱梅，十三营缺饷四月亟待安抚防哗（袁崇焕崇祯元年七月方抵任，且严禁提前出现1631/1638年所建祖氏石坊）。"
+        }
+      ],
+      "slots": [
+        {
+          "id": "ningyuan_camp",
+          "name": "关宁十三营校场",
+          "pos": [346, 482],
+          "size": [210, 128],
+          "achievement_title": "唱筹散饷 · 十三营安",
+          "achievement_desc": "饷银抵宁远唱筹散放，毕自肃、朱梅弹压抚慰得宜，免生崇祯元年宁远兵变之祸。"
+        },
+        {
+          "id": "ningyuan_tower",
+          "name": "四角青砖空心敌台",
+          "pos": [510, 418],
+          "size": [160, 110],
+          "achievement_title": "增修敌台 · 火器严整",
+          "achievement_desc": "整修空心敌台垛口并演练西洋大炮，关外防线稳固。"
+        }
+      ]
+    },
+    "jingshi": {
+      "id": "jingshi",
+      "title": "京师顺天府 · 皇极中枢",
+      "short_title": "京师",
+      "biome": "京畿官式",
+      "lens_subtitle": "朝堂总揽",
+      "top_vault_id": "taicang",
+      "top_vault_label": "太仓总库可用",
+      "courier_days_from_capital": 0,
+      "silver_days_from_source": 0,
+      "report_days_to_capital": 0,
+      "diorama_size": [984, 684],
+      "trace_sources": [],
+      "slots": []
+    }
+  }
+}

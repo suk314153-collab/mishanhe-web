@@ -1,0 +1,426 @@
+{
+  "schema_version": "1.0.0",
+  "updated_at": "2026-12-02T20:07:00-05:00",
+  "council_round": "Round R3 / Round J-1",
+  "style_charter": {
+    "voice_ratio": "七分晚明章疏骨相 ＋ 三分秒懂账本白话",
+    "anti_ai_rules": [
+      "严禁现代公文与互联网黑话（禁用：赋能、联动、双刃剑、有效缓解、进一步、抓手、闭环、生态）",
+      "题本摘由（贴黄）每行严控 9–12 字，保证 32px 思源宋体 Semibold 在 542px 版心内一字不截断、留足右白",
+      "内阁票拟写明具体银数与库名，副注大白话直接交代：扣哪座库、扣多少脚耗、实到多少、几日回奏、牵连哪城",
+      "皇帝批红限 4–8 字朱砂手书短句，果断凌厉，贴合崇祯帝元年勤政急切之口吻",
+      "严守 1628 崇祯元年二月初十断代红线：禁《天工开物》(1637) 成书、禁《十竹斋》(1633) 汇集本、禁袁崇焕早到（七月抵任）、禁祖氏石坊(1631/1638)、延安东门称万历水毁石台配木梁便桥、月港赴日严禁发给官引"
+    ]
+  },
+  "ui_microcopy": {
+    "top_beam": {
+      "game_title": "觅山河",
+      "back_region": "←原案",
+      "world_map": "舆图",
+      "taicang_label": "太仓现银",
+      "taicang_warning": "库银告急",
+      "neitang_label": "内帑",
+      "unit_wan_liang": "万两",
+      "speed_paused": "暂停",
+      "speed_normal": "常速",
+      "speed_fast": "疾行",
+      "advance_5d": "催驿五日",
+      "court_drawer": "朝堂政务",
+      "craft_drawer": "天工格物",
+      "urgent_silk_tag": "急报"
+    },
+    "folio_chrome": {
+      "chronicle_weight": "营造志",
+      "fold_weight": "合卷",
+      "unroll_tab": "展卷阅奏",
+      "annual_revenue_prefix": "岁入",
+      "annual_liaoxiang_prefix": "辽饷",
+      "draft_section_heading": "内阁票拟",
+      "ratio_labels": {
+        "0.25": "二五成",
+        "0.5": "半数",
+        "1": "足额"
+      },
+      "source_seal": "溯源",
+      "discrepancy_dot_label": "差额待核",
+      "imperial_seal_ready": "用印颁行",
+      "imperial_seal_done": "已用印颁行",
+      "enacted_default_badge": "钦此 · 旨已发抄"
+    },
+    "neitang_shirking_tiers": [
+      {
+        "level": 0,
+        "label": "外廷奉职",
+        "note": "内帑分毫不轻动，户部按例督催各省京解。"
+      },
+      {
+        "level": 1,
+        "label": "外臣观望",
+        "note": "圣上既开内帑，部臣渐存仰给之心，各省催解实效降至九七成。"
+      },
+      {
+        "level": 2,
+        "label": "部臣推诿",
+        "note": "内帑再发，有司借口民困怠于催科，常规京解实效降至九四成。"
+      },
+      {
+        "level": 3,
+        "label": "专恃内帑",
+        "note": "外廷习以为常，边腹请饷皆觊觎内库，京解实效跌至九一成以下。"
+      }
+    ],
+    "system_feedback": {
+      "VERSION_CONFLICT": "驿骑刚递新本入阁，请重阅票拟后再行用印。",
+      "ALREADY_ENACTED": "此案前旨已在驿途，未接回奏前不重降旨。",
+      "INSUFFICIENT_AVAILABLE": "该库现银不敷支拨，请改拨成数或另筹库款。",
+      "INSUFFICIENT_NEITANG": "内帑现银已无可发。",
+      "ORDER_NOT_RECALLABLE": "银两已交割入库，金牌追令无及。",
+      "MUST_VERIFY_BEFORE_PUNISH": "差额未勘三证，未便遽行拿问。"
+    }
+  },
+  "regions": {
+    "suzhou": {
+      "region_id": "suzhou",
+      "city_title": "苏州府",
+      "city_subtitle": "南直隶 · 水陆织造之府",
+      "folio_eyebrow": "户工二部会题",
+      "short_folio_title": "苏州河工",
+      "folio_title": "苏州河工 · 丝业圩政",
+      "tiehuang_line1": "河淤阻漕，织户待粮。",
+      "tiehuang_line2": "请宽积欠，留夫浚河。",
+      "official_memorial_full": "苏松赋册开载：上期京解银仅完六成，尚欠八千两待比。今春娄江支港淤浅阻漕，低乡圩岸虽报插桩车水，然丝价腾踊、机户停机过半。若严檄并征，恐小民质机罢市，转误秋成正赋。",
+      "censor_rumor_tie": "应天巡抚揭帖：城东机坊歇业日增，胥役下乡追比鸡犬不宁，缓急之间伏乞圣裁。",
+      "vital_lamps_initial": [
+        { "label": "上期应解", "value": "六成入库", "level": "warn" },
+        { "label": "机坊生计", "value": "停机偏多", "level": "crit" },
+        { "label": "圩田水患", "value": "已报插桩", "level": "ok" }
+      ],
+      "proposals": {
+        "suzhou_defer_arrears": {
+          "policy_id": "suzhou_defer_arrears",
+          "title": "宽限欠银，先浚河道",
+          "ink_draft_with_amount": "宽限欠银0.8万两浚河",
+          "subtitle": "缓征八千两，留民力修圩通漕",
+          "vermilion_endorsement": "准拟，先济民生",
+          "enacted_vermilion_note": "钦此 · 旨发户工二部",
+          "plain_consequence": "缓收 8,000 两留修河圩、织户复机；但太仓本季少进现银，延安赈灾与宁远军饷立紧。",
+          "stage1_report": "苏州知府申状：奉旨停比旧欠，挑夫已集娄江支港车水筑岸。",
+          "stage2_summary": "娄江淤道疏通，青石圩岸砌竣，临河机坊机杼复鸣。",
+          "stage2_detail": "本季缓征八千两移入秋限带征，江南商税渐复。"
+        },
+        "suzhou_strict_press": {
+          "policy_id": "suzhou_strict_press",
+          "title": "严旨追比",
+          "ink_draft_with_amount": "严旨追比，刻期解京",
+          "subtitle": "督解积欠，急济九边军饷",
+          "vermilion_endorsement": "着抚按严催，毋误边计",
+          "enacted_vermilion_note": "钦此 · 六百里严催",
+          "plain_consequence": "不支国库银，预计追回约 7,840 两解入太仓救急；但织户恐典机歇业。",
+          "stage1_report": "苏松道申状：已设限严比欠户，催集纹银起解。",
+          "stage2_summary": "苏松欠银起解入太仓，然小户典质织机、半数停织。",
+          "stage2_detail": "太仓现银得补，江南机户元气受损。"
+        }
+      },
+      "chronicle_compare": {
+        "before_label": "初录 · 正月十八封报",
+        "before_note": "支港淤浅阻船，杉木围堰初立，临河染织坊半掩柴门。",
+        "after_label": "近录 · 奉旨浚河复机后",
+        "after_note": "水道清通漕船衔尾，青石驳岸完固，织坊晾布迎风。"
+      }
+    },
+    "yuegang": {
+      "region_id": "yuegang",
+      "city_title": "海澄月港",
+      "city_subtitle": "福建 · 督饷馆番舶之埠",
+      "folio_eyebrow": "福建巡抚题本",
+      "short_folio_title": "月港船引",
+      "folio_title": "海舶给引 · 外洋护商",
+      "tiehuang_line1": "岁额百十引，尚余七十二。",
+      "tiehuang_line2": "番舶待汛，外洋私枭窥伺。",
+      "official_memorial_full": "海澄督饷馆册报：万历定例东西二洋岁额船引一百一十道，今冬春正汛已给三十八引，完纳水陆引税六千四百二十两。惟巡海道密申，圭屿外洋私枭暗舶出没劫掠，商民裹足，赴日严禁给引尤须稽防。",
+      "censor_rumor_tie": "巡海道密揭：漳泉大姓暗造双桅快船私渡日本平户，倘水师废弛，官引正税必为私枭所夺。",
+      "vital_lamps_initial": [
+        { "label": "尚余船引", "value": "72 / 110 引", "level": "ok" },
+        { "label": "外洋靖安", "value": "私枭待核", "level": "warn" },
+        { "label": "闽饷可用", "value": "4,800 两", "level": "ok" }
+      ],
+      "proposals": {
+        "yuegang_relax_quota": {
+          "policy_id": "yuegang_relax_quota",
+          "title": "宽给船引，招徕商舶",
+          "ink_draft_with_amount": "宽给船引，减水饷招商",
+          "subtitle": "次汛增给官引，严核东洋禁例",
+          "vermilion_endorsement": "准给船引，严禁赴日",
+          "enacted_vermilion_note": "钦此 · 檄行督饷馆",
+          "plain_consequence": "不动库银，次汛增发最多 24 道船票，预计增收海税 1,560 两入港库。",
+          "stage1_report": "督饷馆申状：已悬牌减免丈抽水饷，漳泉商舶纷纷具结请引。",
+          "stage2_summary": "番舶验引扬帆出圭屿，东西二洋正税充盈入库。",
+          "stage2_detail": "赴日航路仍严申禁令，水陆饷银按册解贮。"
+        },
+        "yuegang_navy_escort": {
+          "policy_id": "yuegang_navy_escort",
+          "title": "遣舟师护航",
+          "ink_draft_with_amount": "拨闽饷千二百两护商",
+          "subtitle": "支闽藩银千二百两，整备哨船火器",
+          "vermilion_endorsement": "准发闽饷，肃靖圭屿",
+          "enacted_vermilion_note": "钦此 · 牌行南路参将",
+          "plain_consequence": "支闽藩留存银 1,200 两（扣脚耗实到 1,176 两），派福船巡洋护住回港番银。",
+          "stage1_report": "漳州海防同知申状：哨船已领火药铅弹，出泊圭屿弹压洋面。",
+          "stage2_summary": "护航福船肃清外海私枭，南洋回棹番银安稳归港。",
+          "stage2_detail": "外洋商路安澜，督饷馆实收番银入册。"
+        }
+      },
+      "chronicle_compare": {
+        "before_label": "初录 · 正月十四封报",
+        "before_note": "条石主埠商船稀落，圭屿外洋风帆戒备，船坞龙骨待料。",
+        "after_label": "近录 · 奉旨宽引护航后",
+        "after_note": "福船巡哨圭屿，验引海舶满载番银归埠，修船滑道忙碌。"
+      }
+    },
+    "yanan": {
+      "region_id": "yanan",
+      "city_title": "延安府",
+      "city_subtitle": "陕西 · 肤施黄土旱塬",
+      "folio_eyebrow": "陕西巡抚急题",
+      "short_folio_title": "延安春荒",
+      "folio_title": "延安春荒 · 赈济复驿",
+      "tiehuang_line1": "府仓仅支十八日，流民待赈。",
+      "tiehuang_line2": "西路断驿，急请太仓赈银。",
+      "official_memorial_full": "延安知府急递：陕北连岁亢旱，肤施等县赤地千里，府仓见存米谷仅支十八日。东关外饥民结芦棚待哺，兼以西路驿站积欠马政工食，裁革驿卒散入山谷，与饥民合流在即，伏乞速发太仓实银救命安边。",
+      "censor_rumor_tie": "陕西巡按密奏：州县胥吏素有侵渔赈银积弊，银粮下发务须勘合府仓实收底册，严防虚报开厂。",
+      "vital_lamps_initial": [
+        { "label": "府仓存粮", "value": "约 18 日", "level": "crit" },
+        { "label": "饥民态势", "value": "啸聚危急", "level": "crit" },
+        { "label": "太仓可用", "value": "124,500 两", "level": "ok" }
+      ],
+      "proposals": {
+        "yanan_relief": {
+          "policy_id": "yanan_relief",
+          "title": "急赈施粥复驿",
+          "ink_draft_with_amount": "发太仓银0.6万两急赈",
+          "subtitle": "拨银六千两，东关设粥、西路复驿",
+          "vermilion_endorsement": "即发赈银，毋稽民命",
+          "enacted_vermilion_note": "钦此 · 火牌急递陕西",
+          "plain_consequence": "支太仓银 6,000 两（实到 5,880 两，并入县库旧存 8,000 两），添粮约 38 日、重通西路驿站。",
+          "stage1_report": "延安府申状：奉旨于东关立官办木棚支锅散粥，并招回逃散驿卒。",
+          "stage2_summary": "东关粥厂炊烟复起，西路骡马通驿，流民领牛具籽种归耕旱塬。",
+          "stage2_detail": "肤施县库旧存八千两分毫未动，与新到实银并账封贮。"
+        },
+        "yanan_canal": {
+          "policy_id": "yanan_canal",
+          "title": "疏浚引延支渠",
+          "ink_draft_with_amount": "拨太仓银二千四百两，浚引延渠",
+          "subtitle": "拨银二千四百两，引延水灌低阶塬田",
+          "vermilion_endorsement": "准浚支渠，以备旱岁",
+          "enacted_vermilion_note": "钦此 · 檄行延安知府",
+          "plain_consequence": "支太仓银 2,400 两（实到 2,352 两），以工代赈修石渠灌田，府仓稳增 12 日粮。",
+          "stage1_report": "肤施知县申状：已募饥民于东门木梁便桥上游凿石开渠。",
+          "stage2_summary": "引延石渠通水入田，低阶梯田嫩竹绿粟苗破土。",
+          "stage2_detail": "以工代赈安插壮丁，府仓存粮回升。"
+        }
+      },
+      "chronicle_compare": {
+        "before_label": "初录 · 正月廿五封报",
+        "before_note": "东关四座破旧芦席流民棚，城西空厩断驿，河岸梯田干裂。",
+        "after_label": "近录 · 奉旨设厂复驿后",
+        "after_note": "官办粥棚开锅济民，西路备鞍快马重通，东门木梁便桥上游石渠引水润田。"
+      }
+    },
+    "ningyuan": {
+      "region_id": "ningyuan",
+      "city_title": "宁远卫",
+      "city_subtitle": "辽东 · 关宁军镇重地",
+      "folio_eyebrow": "辽东巡抚急题",
+      "short_folio_title": "宁远催饷",
+      "folio_title": "宁远营饷 · 催饷修台",
+      "tiehuang_line1": "营中久欠饷银，军士催饷。",
+      "tiehuang_line2": "抚镇联报，请速发太仓银。",
+      "official_memorial_full": "辽东巡抚毕自肃火牌急题：关外各营月饷久欠，军士屡请给发。臣偕总兵官朱梅晓谕各营，伏乞速解太仓饷银，以安军心。",
+      "censor_rumor_tie": "山海关塘报：宁远各营催饷，觉华岛冰消在即，防务吃紧。",
+      "vital_lamps_initial": [
+        { "label": "宁远营饷", "value": "月饷积欠", "level": "crit" },
+        { "label": "空心敌台", "value": "台防戒备", "level": "warn" },
+        { "label": "太仓可用", "value": "124,500 两", "level": "ok" }
+      ],
+      "proposals": {
+        "ningyuan_pay_arrears": {
+          "policy_id": "ningyuan_pay_arrears",
+          "title": "急拨京饷，唱筹安营",
+          "ink_draft_with_amount": "急发京饷0.9万两安营",
+          "subtitle": "太仓九千两星夜出关，当堂唱筹散放",
+          "vermilion_endorsement": "速解京饷，按册唱筹",
+          "enacted_vermilion_note": "钦此 · 兵部火牌押解",
+          "plain_consequence": "支太仓银 9,000 两（扣脚耗实到 8,820 两），毕自肃、朱梅按名册发饷，安抚欠饷军士。",
+          "stage1_report": "山海关管关主事申状：饷鞘已验封出关，昼夜兼程趋赴宁远。",
+          "stage2_summary": "饷银抵卫当堂唱筹散放，毕自肃、朱梅安抚各营，辕门肃然。",
+          "stage2_detail": "饷银按册散给，各营军心渐定。"
+        },
+        "ningyuan_fortify_towers": {
+          "policy_id": "ningyuan_fortify_towers",
+          "title": "核额修筑空心敌台",
+          "ink_draft_with_amount": "支辽饷0.36万两修敌台",
+          "subtitle": "动支辽饷三千六百两，补砌台垛安炮",
+          "vermilion_endorsement": "依额修台，毋扰军民",
+          "enacted_vermilion_note": "钦此 · 关宁道稽核工料",
+          "plain_consequence": "支辽饷专库 3,600 两（实到 3,528 两，不占太仓机动银），修固四角青砖空心敌台并校试西洋大炮。",
+          "stage1_report": "宁前道申状：灰砖工料已运抵卫城外垣，匠役登台补砌垛口。",
+          "stage2_summary": "四角青砖空心敌台修筑完固，台顶西洋大炮安设齐整。",
+          "stage2_detail": "关宁前沿烽火台防稳如磐石。"
+        }
+      },
+      "chronicle_compare": {
+        "before_label": "初录 · 正月三十封报",
+        "before_note": "宁远军士催饷，外垣敌台垛口残损待葺。",
+        "after_label": "近录 · 奉旨散饷修台后",
+        "after_note": "辕门开箱唱筹散银，空心敌台青砖严整、红夷火炮登城。"
+      }
+    }
+  },
+  "tripartite_audit_cases": {
+    "yanan_relief_shortfall_6000": {
+      "case_id": "yanan_relief_shortfall_6000",
+      "region_id": "yanan",
+      "pending_headline": "差额待核 · 原拨六千两，县库实收分毫无着",
+      "pending_subline": "抚臣支销奏本与府县仓册抵牾，请调抚臣、言官、关津三证合勘。",
+      "evidence_triad": {
+        "governor_title": "抚臣支销册",
+        "governor_report": "陕西抚臣疏称：太仓赈银除沿途脚耗百二十两外，五千八百八十两俱已发下肤施东关设厂煮粥，饥民就食万余口。",
+        "censor_title": "巡按风闻弹章",
+        "censor_memorial": "陕西巡按御史踏勘实奏：臣亲履延安东关，惟见破席空棚四座、冷灶无烟，饥民啼号如故；计五千八百八十两并无花名领状！",
+        "transit_title": "关津与县库底册",
+        "transit_ledger": "潼关验鞘起解六千两，扣除额定脚耗一百二十两；惟查肤施县库新收底簿实入零两，仅余原存旧银八千两封识未动。"
+      },
+      "verified_headline": "三证合勘铁案 · 查实中途侵吞赈银五千八百八十两",
+      "verified_subline": "起解、验鞘、空棚三册印证无讹，都察院请旨按律拿问追赃。",
+      "clawback_edict_result": "钦差缇骑锁拿侵赈蠹吏，追缴赃银五千八百八十两发还太仓，肤施县库旧存八千两核明无亏，着另委廉干官重行实赈！"
+    }
+  },
+  "craft_compendium_ten": {
+    "era_notice": "崇祯元年（1628）御览实学考工辑要——谨依万历至天启已刊行世之《三才图会》《泰西水法》《东西洋考》《武备志》编次（注：宋应星《天工开物》崇祯十年方刊刻问世，此时断不预列成书）。",
+    "featured_experiment": {
+      "id": "taixishuifa_longwei_1612",
+      "title": "龙尾螺旋水车",
+      "source_citation": "据史料绘制 · 《泰西水法》（万历四十年刊，1612）",
+      "summary_maxim": "旋轴引水，循筒而升，虽旱塬高岸亦可逆挽入渠。",
+      "plate_asset": "/assets/art/compendium/plate_00_taixishuifa_longwei.png",
+      "fallback_svg": "ScrewPlate",
+      "steps": [
+        {
+          "numeral": "壹",
+          "title": "录样辨轴",
+          "instruction": "自内府调取万历壬子刊《泰西水法》原刻图说，交工部虞衡司匠师核辨螺叶倾角与铁枢尺寸。"
+        },
+        {
+          "numeral": "贰",
+          "title": "勘岸度高",
+          "instruction": "遣官赴河埠实测水面至岸田高差，择水流平缓浅湾安设斜木桩座，定筒身三十度斜倚之势。"
+        },
+        {
+          "numeral": "叁",
+          "title": "拨料试作",
+          "instruction": "选坚实楠杉木刳槽合筒，内镶螺旋木叶，外涂桐油石灰船捻严封罅隙，试转曲柄提水。"
+        },
+        {
+          "numeral": "肆",
+          "title": "考成颁行",
+          "instruction": "计一人摇柄半日可灌旱田数亩，较旧式翻车省力倍蓰，即录成营造则例颁行各府州县。"
+        }
+      ],
+      "completed_note": "龙尾水车四步试作俱已考成入档，可发往江南圩田与陕北引延渠配用。"
+    },
+    "plates": [
+      {
+        "index": 1,
+        "id": "nongsang_shuili",
+        "title": "农桑水利 · 龙骨翻车",
+        "classic_source": "王圻《三才图会·器用卷》（万历三十七年 · 1609刊）",
+        "asset": "/assets/art/compendium/plate_01_nongsang_shuili.png",
+        "caption": "以木板为槽，刮水行道，两人凭横木踏轴，下端没水兜引而上，江南修圩排涝咸赖其功。",
+        "qa_status": "approved",
+        "qa_note": "R3 已重绘（会话 beb520c7）：下端槽口没入河水兜水，仅上端出水入田，水流合于物理。"
+      },
+      {
+        "index": 2,
+        "id": "gucang_jizhu",
+        "title": "谷仓积贮 · 高脚廒仓与官斛",
+        "classic_source": "《三才图会·宫室卷》参《大明会典·仓庾》",
+        "asset": "/assets/art/compendium/plate_02_gucang_jizhu.png",
+        "caption": "木柱架空以绝地湿，板壁开气楼以散郁热，门前设铁叶官斛平准收放，杜胥吏淋尖踢斛之弊。",
+        "qa_status": "approved"
+      },
+      {
+        "index": 3,
+        "id": "taoye_zhuzhao",
+        "title": "陶冶铸造 · 砖砌竖炉与木风箱",
+        "classic_source": "茅元仪《武备志·军资乘》（天启元年 · 1621刊）",
+        "asset": "/assets/art/compendium/plate_03_taoye_zhuzhao.png",
+        "caption": "竖炉叠砖束火，旁接双柄抽拉木风箱鼓风助熔，铁汁澄净方可浇铸铳炮农器。",
+        "qa_status": "approved"
+      },
+      {
+        "index": 4,
+        "id": "bingxie_yingzao",
+        "title": "兵械营造 · 城垣火炮与护城土篓",
+        "classic_source": "茅元仪《武备志·火器图说》参西洋火器法",
+        "asset": "/assets/art/compendium/plate_04_bingxie_yingzao.png",
+        "caption": "四轮木架承托长管铁炮，凭垛口暗眼平击攻坚，左右列柳条盛土大篓以御敌矢铳弹。",
+        "qa_status": "approved"
+      },
+      {
+        "index": 5,
+        "id": "zhouji_haiyun",
+        "title": "舟楫海运 · 尖底三桅福船",
+        "classic_source": "张燮《东西洋考》卷九〈舟师考〉（1617年成书，所引为1618年王起宗刊本）",
+        "asset": "/assets/art/compendium/plate_05_zhouji_haiyun.png",
+        "caption": "船底尖削破浪如犁，上立三桅竹篾硬帆，吃水深稳，既通东西二洋商舶，亦堪圭屿巡洋护饷。",
+        "qa_status": "approved"
+      },
+      {
+        "index": 6,
+        "id": "zhiran_jizhu",
+        "title": "织染机杼 · 花楼提花大机",
+        "classic_source": "晚明吴中织造局则例参《三才图会》",
+        "asset": "/assets/art/compendium/plate_06_zhiran_jizhu.png",
+        "caption": "挽花工坐高楼提拽衢线，织工坐机下投梭打纬，上下应答毫厘不爽，苏杭锦缎皆出于斯。",
+        "qa_status": "approved"
+      },
+      {
+        "index": 7,
+        "id": "muzuo_yinggou",
+        "title": "木作营构 · 抬梁榫卯与悬线曲尺",
+        "classic_source": "万历刊《鲁班经匠家镜》参《三才图会》",
+        "asset": "/assets/art/compendium/plate_07_muzuo_yinggou.png",
+        "caption": "柱础立定，梁枋斗栱悉凭榫卯咬合，佐以墨斗悬锤定直、铁矩曲尺求方。",
+        "qa_status": "approved"
+      },
+      {
+        "index": 8,
+        "id": "yanjing_kuangye",
+        "title": "盐井矿冶 · 竹架辘轳汲卤",
+        "classic_source": "《三才图会·器用卷》井泉汲引图例",
+        "asset": "/assets/art/compendium/plate_08_yanjing_kuangye.png",
+        "caption": "巨竹扎立三角高架，顶悬大轮绞索，垂长竹筒入深井吸卤提泉，省人力而倍井课。",
+        "qa_status": "approved"
+      },
+      {
+        "index": 9,
+        "id": "duliang_yingsuan",
+        "title": "度量营算 · 营造权衡算具",
+        "classic_source": "程大位《算法统宗》（万历二十年 · 1592刊）",
+        "asset": "/assets/art/compendium/plate_09_duliang_yingsuan.png",
+        "caption": "审曲面势必先齐度量：以营造铜尺定步亩，以紫檀算盘核钱粮出入，以准绳权衡考百工虚实。",
+        "qa_status": "approved",
+        "qa_note": "R3 已重绘（会话 beb520c7）：单幅案上白描，算盘、曲尺、戥秤、算筹与官斛同处一案，拼贴残图已撤。"
+      },
+      {
+        "index": 10,
+        "id": "yiyao_jisheng",
+        "title": "医药济生 · 赈疫煎药官灶",
+        "classic_source": "李时珍《本草纲目》（万历二十四年 · 1596金陵胡承龙刊）",
+        "asset": "/assets/art/compendium/plate_10_yiyao_jisheng.png",
+        "caption": "荒岁大疫每随饥馑而起，于粥厂旁砌砖灶列瓦罐煎散汤药，活饥民兼防疫气蔓延。",
+        "qa_status": "approved"
+      }
+    ]
+  }
+}

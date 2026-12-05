@@ -1,0 +1,26 @@
+{
+  "name": "mishanhe-chongzhen-web",
+  "private": true,
+  "version": "0.3.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite --port 5178 --strictPort",
+    "build": "node tools/check_r2_source.mjs && tsc -b && vite build",
+    "preview": "vite preview --port 5178 --strictPort",
+    "test": "vitest run",
+    "verify:suzhou-r2": "node tools/verify_r2_sample.mjs"
+  },
+  "dependencies": {
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.0",
+    "@types/react": "^19.0.0",
+    "@types/react-dom": "^19.0.0",
+    "@vitejs/plugin-react": "^4.3.4",
+    "typescript": "^5.7.2",
+    "vite": "^6.0.5",
+    "vitest": "^2.1.8"
+  }
+}

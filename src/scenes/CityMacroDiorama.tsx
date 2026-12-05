@@ -1,0 +1,1 @@
+export const CITY_MACRO_DIORAMA_STAGE = '1734×780';

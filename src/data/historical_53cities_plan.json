@@ -1,0 +1,783 @@
+{
+  "archetypes": {
+    "capital": {
+      "name": "两京根本重地",
+      "sceneImage": "/assets/palace_imperial_map.jpg",
+      "plaques": [
+        {
+          "id": "granary",
+          "title": "京通漕仓",
+          "subtitle": "岁漕四百万石储运",
+          "actions": [
+            "核验漕粮交割成色",
+            "平粜京畿米价安民"
+          ]
+        },
+        {
+          "id": "wards",
+          "title": "五城坊市",
+          "subtitle": "京师商铺与流民安插",
+          "actions": [
+            "设五城义粥厂抚流民",
+            "整饬勋贵霸占廊房"
+          ]
+        },
+        {
+          "id": "wall",
+          "title": "京营城垣",
+          "subtitle": "外城瓮城与红夷炮台",
+          "actions": [
+            "包砖加固九门敌台",
+            "调王恭厂火炮上城（调兵归兵部）"
+          ]
+        }
+      ]
+    },
+    "frontier": {
+      "name": "九边雄镇关隘",
+      "sceneImage": "/assets/city_frontier_bright.jpg",
+      "plaques": [
+        {
+          "id": "fort",
+          "title": "关城烽燧",
+          "subtitle": "长城敌台与凭城火器",
+          "actions": [
+            "修缮瓮城与烽火墩台",
+            "请拨红夷重炮镇守城头"
+          ]
+        },
+        {
+          "id": "tuntian",
+          "title": "军屯粮台",
+          "subtitle": "边塞屯垦与驿站存粮",
+          "actions": [
+            "兴办辽西/塞北军屯麦田",
+            "转运后方兵站军粮（补兵归朝廷兵部）"
+          ]
+        },
+        {
+          "id": "horse",
+          "title": "边关马市",
+          "subtitle": "茶马互市与严缉资虏走私",
+          "actions": [
+            "官茶布匹易换蒙古战马",
+            "封关缉拿私贩精铁硝磺奸商"
+          ]
+        }
+      ]
+    },
+    "jiangnan": {
+      "name": "东南财赋水乡",
+      "sceneImage": "/assets/city_jiangnan_bright.jpg",
+      "plaques": [
+        {
+          "id": "land",
+          "title": "鱼鳞赋役",
+          "subtitle": "清丈诡寄隐田与条鞭银",
+          "actions": [
+            "携鱼鳞图册履亩查隐田",
+            "催解本季太仓金花正银"
+          ]
+        },
+        {
+          "id": "canal",
+          "title": "圩田河工",
+          "subtitle": "江南塘浦水利与桑蚕",
+          "actions": [
+            "疏浚吴淞/运河淤浅河道",
+            "修筑防汛石塘护卫熟田"
+          ]
+        },
+        {
+          "id": "silk",
+          "title": "织造钞关",
+          "subtitle": "苏杭机户商税与漕船发兑",
+          "actions": [
+            "裁撤税监宽恤织染机户",
+            "督发江南白粮漕船北上"
+          ]
+        }
+      ]
+    },
+    "central": {
+      "name": "中原秦晋腹地",
+      "sceneImage": "/assets/city_central_bright.jpg",
+      "plaques": [
+        {
+          "id": "famine",
+          "title": "荒政驿传",
+          "subtitle": "设厂放赈与安插裁撤驿卒",
+          "actions": [
+            "开常平仓设厂赈济饥民",
+            "募失业驿卒入军屯防揭竿"
+          ]
+        },
+        {
+          "id": "water",
+          "title": "河渠屯田",
+          "subtitle": "泾渭水车与黄河防决堤",
+          "actions": [
+            "兴造龙骨水车引渠灌旱塬",
+            "加固黄河大堤防夏秋决口"
+          ]
+        },
+        {
+          "id": "prince",
+          "title": "藩府宗禄",
+          "subtitle": "核减藩王岁禄与劝捐助饷",
+          "actions": [
+            "核实秦/晋/周/福藩庄田隐占",
+            "下旨劝谕藩王捐输内帑助边"
+          ]
+        }
+      ]
+    },
+    "port": {
+      "name": "沿海市舶海防",
+      "sceneImage": "/assets/city_port_bright.jpg",
+      "plaques": [
+        {
+          "id": "maritime",
+          "title": "市舶洋税",
+          "subtitle": "南洋日本番银与洋铜贸易",
+          "actions": [
+            "设督饷馆开洋抽十税一",
+            "采办澳门佛郎机洋铜入工部"
+          ]
+        },
+        {
+          "id": "navy",
+          "title": "水师船澳",
+          "subtitle": "福船战座与海岛联防",
+          "actions": [
+            "修造硬帆福船巡弋海道",
+            "协济皮岛/澎湖海上粮道"
+          ]
+        },
+        {
+          "id": "salt",
+          "title": "盐场渔课",
+          "subtitle": "长芦两广海盐引票",
+          "actions": [
+            "整顿盐场灶户余盐开中",
+            "清剿沿海勾结倭寇私枭"
+          ]
+        }
+      ]
+    },
+    "southwest": {
+      "name": "西南雄藩土司",
+      "sceneImage": "/assets/city_central_bright.jpg",
+      "plaques": [
+        {
+          "id": "tusi",
+          "title": "土司羁縻",
+          "subtitle": "白杆精兵与改土安边",
+          "actions": [
+            "抚赏石砫白杆兵备勤王调遣",
+            "平定奢安余波安抚夷汉寨堡"
+          ]
+        },
+        {
+          "id": "mining",
+          "title": "滇铜川木",
+          "subtitle": "铜铅矿冶与皇木采办",
+          "actions": [
+            "官督开采滇铜运解王恭厂",
+            "停办苛扰川贵深山采木"
+          ]
+        },
+        {
+          "id": "granary",
+          "title": "天府储粮",
+          "subtitle": "都江堰岁修与川粮出峡",
+          "actions": [
+            "岁修都江堰竹笼杩槎",
+            "调拨巴蜀余粮浮江济湖广"
+          ]
+        }
+      ]
+    },
+    "foreign": {
+      "name": "域外政权藩部",
+      "sceneImage": "/assets/city_foreign_bright.jpg",
+      "plaques": [
+        {
+          "id": "intel",
+          "title": "细作侦缉",
+          "subtitle": "东厂夜不收探听虚实",
+          "actions": [
+            "遣夜不收潜探敌营兵马粮草",
+            "散布反间计离间部族诸贝勒"
+          ]
+        },
+        {
+          "id": "diplomacy",
+          "title": "封贡羁縻",
+          "subtitle": "朝贡敕书与岁币互市",
+          "actions": [
+            "颁敕书通贡稳住侧翼藩属",
+            "许开官市换马牵制建州虏骑"
+          ]
+        },
+        {
+          "id": "embargo",
+          "title": "严关禁运",
+          "subtitle": "断绝铁锅硝磺盐茶资敌",
+          "actions": [
+            "严锁沿边关口片板精铁不许出塞",
+            "联络朝鲜/皮岛夹击敌后粮屯"
+          ]
+        }
+      ]
+    }
+  },
+  "cities": [
+    {
+      "id": "jingshi",
+      "name": "京师",
+      "x": 61.5,
+      "y": 30.8,
+      "faction": "ming",
+      "type": "capital",
+      "histRole": "大明神京·九边调度中枢"
+    },
+    {
+      "id": "yingtian",
+      "name": "应天",
+      "x": 64.5,
+      "y": 53.8,
+      "faction": "ming",
+      "type": "capital",
+      "histRole": "南京留都·东南根本重地"
+    },
+    {
+      "id": "shanhaiguan",
+      "name": "山海关",
+      "x": 66.8,
+      "y": 28.0,
+      "faction": "ming",
+      "type": "frontier",
+      "histRole": "辽西咽喉·关宁防线锁钥"
+    },
+    {
+      "id": "ningyuan",
+      "name": "宁远",
+      "x": 69.8,
+      "y": 24.5,
+      "faction": "ming",
+      "type": "frontier",
+      "histRole": "袁崇焕驻节·红夷炮首捷坚城"
+    },
+    {
+      "id": "jinzhou",
+      "name": "锦州",
+      "x": 72.5,
+      "y": 21.8,
+      "faction": "ming",
+      "type": "frontier",
+      "histRole": "关外最前哨·松锦决战焦点"
+    },
+    {
+      "id": "xuanfu",
+      "name": "宣府",
+      "x": 52.8,
+      "y": 28.5,
+      "faction": "ming",
+      "type": "frontier",
+      "histRole": "京西北门户·张家口互市口岸"
+    },
+    {
+      "id": "datong",
+      "name": "大同",
+      "x": 47.5,
+      "y": 32.2,
+      "faction": "ming",
+      "type": "frontier",
+      "histRole": "山西外屏·晋商走私稽查前线"
+    },
+    {
+      "id": "yulin",
+      "name": "榆林",
+      "x": 41.2,
+      "y": 33.8,
+      "faction": "ming",
+      "type": "frontier",
+      "histRole": "延绥精兵所出·九边忠勇重镇"
+    },
+    {
+      "id": "guyuan",
+      "name": "固原",
+      "x": 33.5,
+      "y": 39.5,
+      "faction": "ming",
+      "type": "frontier",
+      "histRole": "陕西三边总督驻节要冲"
+    },
+    {
+      "id": "ganzhou",
+      "name": "甘州",
+      "x": 24.5,
+      "y": 35.5,
+      "faction": "ming",
+      "type": "frontier",
+      "histRole": "河西走廊咽喉·西域茶马市"
+    },
+    {
+      "id": "yanan",
+      "name": "延安",
+      "x": 41.8,
+      "y": 39.2,
+      "faction": "ming",
+      "type": "central",
+      "histRole": "崇祯元年亢旱震中·驿卒流民策源地"
+    },
+    {
+      "id": "xian",
+      "name": "西安",
+      "x": 39.2,
+      "y": 46.8,
+      "faction": "ming",
+      "type": "central",
+      "histRole": "关中雄都·秦藩王府与孙传庭练秦军处"
+    },
+    {
+      "id": "taiyuan",
+      "name": "太原",
+      "x": 47.2,
+      "y": 38.2,
+      "faction": "ming",
+      "type": "central",
+      "histRole": "晋藩驻地·山陕票号硫磺铁冶重镇"
+    },
+    {
+      "id": "luoyang",
+      "name": "洛阳",
+      "x": 47.0,
+      "y": 45.2,
+      "faction": "ming",
+      "type": "central",
+      "histRole": "福王封藩庄田两万顷·中原腹心"
+    },
+    {
+      "id": "kaifeng",
+      "name": "开封",
+      "x": 52.8,
+      "y": 45.2,
+      "faction": "ming",
+      "type": "central",
+      "histRole": "周王封藩·悬河险段防决堤要地"
+    },
+    {
+      "id": "jinan",
+      "name": "济南",
+      "x": 61.5,
+      "y": 41.5,
+      "faction": "ming",
+      "type": "central",
+      "histRole": "山东首府·京杭运河与登莱后援"
+    },
+    {
+      "id": "xiangyang",
+      "name": "襄阳",
+      "x": 47.2,
+      "y": 54.8,
+      "faction": "ming",
+      "type": "central",
+      "histRole": "南船北马七省通衢·围剿流寇中枢"
+    },
+    {
+      "id": "suzhou",
+      "name": "苏州",
+      "x": 69.5,
+      "y": 56.8,
+      "faction": "ming",
+      "type": "jiangnan",
+      "histRole": "天下粮仓赋税甲东南·豪右隐田重灾区"
+    },
+    {
+      "id": "hangzhou",
+      "name": "杭州",
+      "x": 68.5,
+      "y": 62.5,
+      "faction": "ming",
+      "type": "jiangnan",
+      "histRole": "两浙丝绸织造与大运河南端"
+    },
+    {
+      "id": "yangzhou",
+      "name": "扬州",
+      "x": 65.2,
+      "y": 48.5,
+      "faction": "ming",
+      "type": "jiangnan",
+      "histRole": "两淮盐运司驻地·盐课岁入百万"
+    },
+    {
+      "id": "nanchang",
+      "name": "南昌",
+      "x": 60.5,
+      "y": 65.2,
+      "faction": "ming",
+      "type": "jiangnan",
+      "histRole": "江西鱼米槽粮基地·景德瓷课"
+    },
+    {
+      "id": "wuchang",
+      "name": "武昌",
+      "x": 53.6,
+      "y": 59.2,
+      "faction": "ming",
+      "type": "jiangnan",
+      "histRole": "湖广熟天下足·楚藩与长江水师重镇"
+    },
+    {
+      "id": "tianjin",
+      "name": "天津",
+      "x": 64.5,
+      "y": 34.0,
+      "faction": "ming",
+      "type": "port",
+      "histRole": "海运辽粮起点·京畿东大门水陆粮台"
+    },
+    {
+      "id": "dengzhou",
+      "name": "登州",
+      "x": 68.6,
+      "y": 39.2,
+      "faction": "ming",
+      "type": "port",
+      "histRole": "孙元化西洋火炮水师营·跨海援辽基地"
+    },
+    {
+      "id": "yuegang",
+      "name": "月港",
+      "x": 68.5,
+      "y": 76.5,
+      "faction": "ming",
+      "type": "port",
+      "histRole": "闽海开洋正口·郑芝龙船队番银漏斗"
+    },
+    {
+      "id": "guangzhou",
+      "name": "广州",
+      "x": 54.5,
+      "y": 83.8,
+      "faction": "ming",
+      "type": "port",
+      "histRole": "粤海关市舶司·对接澳门佛郎机铜炮"
+    },
+    {
+      "id": "pidao",
+      "name": "东江皮岛",
+      "x": 81.2,
+      "y": 31.2,
+      "faction": "ming",
+      "type": "port",
+      "histRole": "毛文龙敌后孤悬海镇·牵制后金腹背"
+    },
+    {
+      "id": "penghu",
+      "name": "澎湖台南",
+      "x": 74.2,
+      "y": 86.8,
+      "faction": "ming",
+      "type": "port",
+      "histRole": "台海屏障·与荷夷东洋航线博弈前哨"
+    },
+    {
+      "id": "chengdu",
+      "name": "成都",
+      "x": 33.5,
+      "y": 58.5,
+      "faction": "ming",
+      "type": "southwest",
+      "histRole": "天府沃野·蜀藩与川粮储运基地"
+    },
+    {
+      "id": "chongqing",
+      "name": "重庆",
+      "x": 39.5,
+      "y": 63.5,
+      "faction": "ming",
+      "type": "southwest",
+      "histRole": "川东门户·石砫女帅秦良玉白杆兵驻地"
+    },
+    {
+      "id": "kunming",
+      "name": "昆明",
+      "x": 26.5,
+      "y": 78.5,
+      "faction": "ming",
+      "type": "southwest",
+      "histRole": "云南沐氏镇守·全国铸炮铸钱滇铜命脉"
+    },
+    {
+      "id": "guilin",
+      "name": "桂林",
+      "x": 45.5,
+      "y": 79.5,
+      "faction": "ming",
+      "type": "southwest",
+      "histRole": "靖江王府·狼兵征调与岭南咽喉"
+    },
+    {
+      "id": "guangning",
+      "name": "广宁",
+      "x": 69.0,
+      "y": 17.5,
+      "faction": "jin",
+      "type": "foreign",
+      "histRole": "辽西陷落故城·后金西窥锦州跳板"
+    },
+    {
+      "id": "liaoyang",
+      "name": "辽阳",
+      "x": 78.8,
+      "y": 25.5,
+      "faction": "jin",
+      "type": "foreign",
+      "histRole": "辽东重镇·汉民包衣屯粮区"
+    },
+    {
+      "id": "shengjing",
+      "name": "盛京",
+      "x": 79.8,
+      "y": 19.5,
+      "faction": "jin",
+      "type": "foreign",
+      "histRole": "皇太极汗廷中枢·八旗主力集结地"
+    },
+    {
+      "id": "hetuala",
+      "name": "赫图阿拉",
+      "x": 86.2,
+      "y": 19.5,
+      "faction": "jin",
+      "type": "foreign",
+      "histRole": "建州女真兴起老城"
+    },
+    {
+      "id": "jilin",
+      "name": "吉林乌拉",
+      "x": 84.5,
+      "y": 12.2,
+      "faction": "jin",
+      "type": "foreign",
+      "histRole": "松花江造船与东海女真兵源地"
+    },
+    {
+      "id": "lvshun",
+      "name": "旅顺",
+      "x": 73.2,
+      "y": 31.2,
+      "faction": "jin",
+      "type": "foreign",
+      "histRole": "辽东半岛南端海口·登莱水师跨海登陆点"
+    },
+    {
+      "id": "khorchin",
+      "name": "科尔沁",
+      "x": 58.5,
+      "y": 15.5,
+      "faction": "mongol",
+      "type": "foreign",
+      "histRole": "与后金联姻蒙古部·皇太极绕道向导"
+    },
+    {
+      "id": "chahar",
+      "name": "察哈尔",
+      "x": 44.5,
+      "y": 22.0,
+      "faction": "mongol",
+      "type": "foreign",
+      "histRole": "林丹汗本部·受明岁币牵制后金西进"
+    },
+    {
+      "id": "tumet",
+      "name": "归化土默特",
+      "x": 35.5,
+      "y": 25.5,
+      "faction": "mongol",
+      "type": "foreign",
+      "histRole": "杀虎口互市马场枢纽"
+    },
+    {
+      "id": "ordos",
+      "name": "河套鄂尔多斯",
+      "x": 27.5,
+      "y": 26.5,
+      "faction": "mongol",
+      "type": "foreign",
+      "histRole": "河套水草骑兵牧地·窥伺延绥"
+    },
+    {
+      "id": "oirat",
+      "name": "漠西瓦剌",
+      "x": 15.0,
+      "y": 19.5,
+      "faction": "mongol",
+      "type": "foreign",
+      "histRole": "西域卫拉特诸部·甘州茶马客商"
+    },
+    {
+      "id": "uiju",
+      "name": "义州",
+      "x": 84.5,
+      "y": 28.2,
+      "faction": "joseon",
+      "type": "foreign",
+      "histRole": "鸭绿江渡口·皮岛毛文龙陆路依托"
+    },
+    {
+      "id": "pyongyang",
+      "name": "平壤",
+      "x": 86.8,
+      "y": 33.0,
+      "faction": "joseon",
+      "type": "foreign",
+      "histRole": "朝鲜西京·丁卯与丙子抗金防线"
+    },
+    {
+      "id": "hanseong",
+      "name": "汉城",
+      "x": 90.2,
+      "y": 38.8,
+      "faction": "joseon",
+      "type": "foreign",
+      "histRole": "朝鲜王京·奉大明正朔宗藩"
+    },
+    {
+      "id": "busan",
+      "name": "釜山",
+      "x": 92.2,
+      "y": 45.2,
+      "faction": "joseon",
+      "type": "foreign",
+      "histRole": "对马海峡门户·东洋硫磺贸易港"
+    },
+    {
+      "id": "qamdo",
+      "name": "昌都",
+      "x": 19.5,
+      "y": 50.5,
+      "faction": "utsang",
+      "type": "foreign",
+      "histRole": "川藏茶马古道要冲"
+    },
+    {
+      "id": "lhasa",
+      "name": "拉萨",
+      "x": 14.5,
+      "y": 58.5,
+      "faction": "utsang",
+      "type": "foreign",
+      "histRole": "乌思藏朝贡僧俗中枢"
+    },
+    {
+      "id": "shigatse",
+      "name": "日喀则",
+      "x": 9.0,
+      "y": 56.0,
+      "faction": "utsang",
+      "type": "foreign",
+      "histRole": "藏巴汗驻牧重镇"
+    },
+    {
+      "id": "langson",
+      "name": "谅山",
+      "x": 26.5,
+      "y": 91.5,
+      "faction": "annam",
+      "type": "foreign",
+      "histRole": "镇南关外安南门户"
+    },
+    {
+      "id": "thanglong",
+      "name": "升龙",
+      "x": 21.5,
+      "y": 94.5,
+      "faction": "annam",
+      "type": "foreign",
+      "histRole": "安南后黎朝国都·南洋米粮进口源"
+    },
+    {
+      "id": "thanhhoa",
+      "name": "清化",
+      "x": 14.5,
+      "y": 95.5,
+      "faction": "annam",
+      "type": "foreign",
+      "histRole": "郑阮纷争前线海港"
+    }
+  ],
+  "historicalTimeline": [
+    {
+      "year": 1628,
+      "season": "春",
+      "dayTrigger": 15,
+      "focusCities": [
+        "ningyuan",
+        "yanan"
+      ],
+      "title": "崇祯元年春·钦定逆案与宁远陕北双警",
+      "planHint": "须在五个月财政窗口内追缴魏阉赃银，同时严防宁远毕自肃欠饷兵变与延安春旱饥民揭竿。"
+    },
+    {
+      "year": 1628,
+      "season": "秋",
+      "dayTrigger": 180,
+      "focusCities": [
+        "yuegang",
+        "suzhou"
+      ],
+      "title": "崇祯元年秋·闽海招抚郑芝龙与江南核赋",
+      "planHint": "招安郑芝龙打通月港番银与洋铜，为王恭厂铸造红夷大炮储备原料。"
+    },
+    {
+      "year": 1629,
+      "season": "冬",
+      "dayTrigger": 640,
+      "focusCities": [
+        "xuanfu",
+        "jingshi"
+      ],
+      "title": "崇祯二年冬·己巳之变预警（皇太极借道科尔沁叩关）",
+      "planHint": "辽东大饥逼迫后金绕道蒙古突袭蓟镇，需提前半年加固京畿城防、备足秦良玉与卢象升勤王行粮！"
+    },
+    {
+      "year": 1631,
+      "season": "秋",
+      "dayTrigger": 1260,
+      "focusCities": [
+        "jinzhou",
+        "dengzhou"
+      ],
+      "title": "崇祯四年秋·大凌河筑城与登莱火器营防变",
+      "planHint": "严查孔有德部粮饷军纪以防吴桥兵变携红夷炮投金，稳步推进关外筑城。"
+    },
+    {
+      "year": 1633,
+      "season": "夏",
+      "dayTrigger": 1920,
+      "focusCities": [
+        "yanan",
+        "taiyuan",
+        "kaifeng"
+      ],
+      "title": "崇祯六年夏·陕晋流民渡河入豫（渑池渡危机）",
+      "planHint": "提前封锁黄河渡口并在西安、洛阳兴修水车安插饥民，阻断流寇流入中原腹地。"
+    },
+    {
+      "year": 1638,
+      "season": "秋",
+      "dayTrigger": 3820,
+      "focusCities": [
+        "xian",
+        "xiangyang"
+      ],
+      "title": "崇祯十一年秋·孙传庭潼关南原伏击战机",
+      "planHint": "命五省总督合围流寇主力，同时提防关外多尔衮再次入塞形成两线夹击。"
+    }
+  ]
+}

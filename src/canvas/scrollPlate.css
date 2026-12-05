@@ -1,0 +1,31 @@
+.ls-canal-impression { display: none; }
+@supports (mask-image: url("")) {
+  .ls-canal-impression { display: block; }
+}
+
+.atlas-scroll-plate:is([data-phase="arrears"], [data-phase="silt"], [data-phase="mist"]) {
+  background: #eef2ee;
+}
+.atlas-scroll-plate:is([data-phase="arrears"], [data-phase="silt"], [data-phase="mist"]) img {
+  filter: saturate(.22) contrast(.83) brightness(1.08);
+  opacity: .84;
+}
+.atlas-scroll-plate[data-phase="mist"]::after, .atlas-scroll-plate[data-phase="arrears"]::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(162deg, #eef5f34d, transparent 65%);
+}
+.atlas-scroll-plate:has(.ls-reported-detail) img:first-child {
+  filter: saturate(.50) contrast(.92) brightness(1.06);
+}
+.atlas-scroll-plate[data-phase="camp"] { --reported-area: 78% 74%; }
+.atlas-scroll-plate[data-phase="tower"] { --reported-area: 55% 28%; }
+.atlas-scroll-plate[data-phase="escort"] { --reported-area: 40% 54%; }
+.atlas-scroll-plate[data-phase="pier"] { --reported-area: 68% 66%; }
+.atlas-scroll-plate[data-phase="looms"] { --reported-area: 20% 54%; }
+.atlas-scroll-plate[data-phase="tax"] { --reported-area: 77% 72%; }
+.ls-reported-detail {
+  mask-image: radial-gradient(ellipse 49% 52% at var(--reported-area), black 40%, transparent);
+}

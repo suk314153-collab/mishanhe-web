@@ -1,0 +1,701 @@
+/* 第二步：时间流淌、三拍叙事、景箱。无硬边框、无雷达圈、无放射刺线。 */
+
+/* ---------- 地图内：前兆与枯荣 ---------- */
+.cp-fx {
+  position: absolute;
+  width: 150px;
+  height: 120px;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  pointer-events: none;
+  transition: opacity 1.2s ease;
+}
+/* 旱区：干枯沙纹 + 薄风沙 */
+.fx-drought {
+  background:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 100'%3E%3Cg fill='none' stroke='%2378512a' stroke-linecap='round' stroke-linejoin='round' stroke-opacity='0.55'%3E%3Cpath stroke-width='1.3' d='M8 30 L24 34 L33 26 L47 31 L58 22 L71 29 L84 24 L99 33 L113 28'/%3E%3Cpath stroke-width='1.1' d='M33 26 L36 41 L30 55 L38 68 L34 83'/%3E%3Cpath stroke-width='1.1' d='M58 22 L62 38 L55 50 L63 61 L59 77 L66 92'/%3E%3Cpath stroke-width='1' d='M84 24 L88 40 L81 52 L90 66 L86 80'/%3E%3Cpath stroke-width='0.9' d='M12 60 L30 55 L45 62 L55 50 L73 57 L81 52 L97 60 L110 55'/%3E%3Cpath stroke-width='0.8' d='M20 82 L34 83 L48 79 L59 77 L76 84 L86 80 L102 86'/%3E%3Cpath stroke-width='0.7' d='M45 62 L47 72 M73 57 L70 70 M97 60 L99 73 M24 34 L20 46'/%3E%3C/g%3E%3C/svg%3E") center / 84px 70px,
+    radial-gradient(closest-side, rgba(214, 168, 96, 0.62), rgba(214, 168, 96, 0.28) 62%, transparent);
+  -webkit-mask-image: radial-gradient(closest-side, #000 55%, transparent);
+  mask-image: radial-gradient(closest-side, #000 55%, transparent);
+}
+.fx-drought::after {
+  content: '';
+  position: absolute;
+  inset: -10%;
+  border-radius: 50%;
+  background: radial-gradient(60% 30% at 30% 50%, rgba(236, 206, 150, 0.35), transparent 70%),
+    radial-gradient(50% 25% at 70% 40%, rgba(236, 206, 150, 0.28), transparent 70%);
+  animation: cp-dust 6s linear infinite;
+}
+@keyframes cp-dust { from { transform: translateX(-12%); } 50% { opacity: 0.55; } to { transform: translateX(12%); } }
+/* 敌军集结：冷靛阴霾，缓慢呼吸 */
+.fx-muster {
+  background: radial-gradient(closest-side, rgba(36, 44, 78, 0.6), rgba(36, 44, 78, 0.25) 60%, transparent);
+  animation: cp-breathe 3.2s ease-in-out infinite;
+}
+/* 营伍躁动：暗赭烟气 */
+.fx-unrest {
+  background: radial-gradient(closest-side, rgba(110, 40, 24, 0.5), rgba(70, 30, 20, 0.2) 65%, transparent);
+  animation: cp-breathe 2.4s ease-in-out infinite;
+}
+/* 流寇占格 / 失陷：暗黑裂纹 */
+.fx-bandit, .fx-occupied {
+  background:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 100'%3E%3Cg fill='none' stroke='%23140c0a' stroke-linecap='round' stroke-linejoin='round' stroke-opacity='0.55'%3E%3Cpath stroke-width='1.3' d='M8 30 L24 34 L33 26 L47 31 L58 22 L71 29 L84 24 L99 33 L113 28'/%3E%3Cpath stroke-width='1.1' d='M33 26 L36 41 L30 55 L38 68 L34 83'/%3E%3Cpath stroke-width='1.1' d='M58 22 L62 38 L55 50 L63 61 L59 77 L66 92'/%3E%3Cpath stroke-width='1' d='M84 24 L88 40 L81 52 L90 66 L86 80'/%3E%3Cpath stroke-width='0.9' d='M12 60 L30 55 L45 62 L55 50 L73 57 L81 52 L97 60 L110 55'/%3E%3Cpath stroke-width='0.8' d='M20 82 L34 83 L48 79 L59 77 L76 84 L86 80 L102 86'/%3E%3Cpath stroke-width='0.7' d='M45 62 L47 72 M73 57 L70 70 M97 60 L99 73 M24 34 L20 46'/%3E%3C/g%3E%3C/svg%3E") center / 84px 70px,
+    radial-gradient(closest-side, rgba(30, 20, 18, 0.55), rgba(30, 20, 18, 0.2) 65%, transparent);
+  -webkit-mask-image: radial-gradient(closest-side, #000 50%, transparent);
+  mask-image: radial-gradient(closest-side, #000 50%, transparent);
+}
+.fx-occupied { opacity: 0.9; }
+.cp-threat { position:absolute; width:112px; height:92px; transform:translate(-50%,-50%); border-radius:50%; pointer-events:none; background:radial-gradient(closest-side,rgba(151,56,38,.34),rgba(167,76,42,.16) 55%,transparent); mix-blend-mode:multiply; animation:cp-threat-breathe 2.6s ease-in-out infinite; }
+.cp-threat.warn { opacity:.72; filter:saturate(.72); }
+.cp-threat-arrow { position:absolute; width:1px; height:1px; pointer-events:none; }
+.cp-threat-arrow path { fill:none; stroke:#9c4937; stroke-width:2.5; stroke-linecap:round; stroke-dasharray:5 5; opacity:.7; animation:wz-flow 1.2s linear infinite; }
+@keyframes cp-threat-breathe { 50% { transform:translate(-50%,-50%) scale(1.13); opacity:.65; } }
+/* 救活：暖金绿微光 */
+.fx-relief { background: radial-gradient(closest-side, rgba(170, 200, 110, 0.45), rgba(230, 200, 120, 0.15) 60%, transparent); }
+@keyframes cp-breathe { 50% { transform: translate(-50%, -50%) scale(1.08); filter: brightness(1.15); } }
+
+.wz-node.is-lost .wz-name { color: #3a2a26; text-decoration: line-through; text-decoration-color: rgba(120, 30, 20, 0.6); }
+.wz-node.is-lost .wz-building { filter: grayscale(0.7) brightness(0.7) drop-shadow(0 3px 2px rgba(40, 20, 8, 0.45)); }
+
+/* 黄册三业：随城而生的烟痕、行业小器与商帮短旗，不另起 HUD。 */
+.wz-economy-mark { position:absolute; left:20px; top:-39px; width:38px; height:38px; pointer-events:none; }
+.wz-smoke { position:absolute; left:1px; top:0; display:flex; gap:1px; align-items:end; height:18px; opacity:.44; }
+.wz-smoke i { display:block; width:5px; height:15px; border-radius:55% 45% 60% 40%; background:linear-gradient(90deg,rgba(250,247,240,0),rgba(250,247,240,.75),rgba(119,106,90,.08)); filter:blur(.7px); transform:rotate(-10deg); animation:wz-smoke 4s ease-in-out infinite; }
+.wz-smoke i:nth-child(2) { height:19px; animation-delay:-1.4s }.wz-smoke i:nth-child(3){height:13px;animation-delay:-2.5s}@keyframes wz-smoke{50%{transform:translate(3px,-4px) rotate(8deg);opacity:.38}}
+.wz-flee { position:absolute; left:-3px; top:17px; width:15px; height:2px; border-top:1px dashed rgba(206,216,210,.85); transform:rotate(-24deg); }
+.wz-sector { position:absolute; left:14px; top:19px; width:13px; height:13px; color:#d6af58; filter:drop-shadow(0 1px 1px rgba(40,20,8,.5)); }.wz-sector svg{width:100%;height:100%;fill:none;stroke:currentColor;stroke-width:1.45;stroke-linecap:round;stroke-linejoin:round}
+.wz-guild-seal { display:inline-grid; place-items:center; width:18px; height:18px; border-radius:50% 46% 50% 43%; font-family:"Imperial Song","Songti SC",serif; font-weight:700; font-size:12px; line-height:1; }.wz-economy-mark .wz-guild-seal{position:absolute;left:27px;top:14px;transform:rotate(7deg);font-size:11px}
+.wz-guild-seal.tier-loyal{color:#715016;background:radial-gradient(circle,#f2d98b 20%,#b88936 70%,#81552b)}.wz-guild-seal.tier-watching{color:#5c5142;background:radial-gradient(circle,#faf7ef,#cfc6b1)}.wz-guild-seal.tier-resistant{color:#f1c8ad;background:radial-gradient(circle,#9b493d,#572722)}
+
+/* 第三层景箱联动：不做新 HUD，只以极淡城头气象提示商路状态。 */
+.cp-guild-omen{position:absolute;transform:translate(-50%,-50%) rotate(-7deg);pointer-events:none;font:600 10px "Imperial Song","Songti SC",serif;letter-spacing:.12em;white-space:nowrap}.cp-guild-omen.tier-loyal{color:rgba(167,119,31,.9);text-shadow:0 0 7px rgba(248,218,130,.9);animation:cp-guild-glow 2.8s ease-in-out infinite}.cp-guild-omen.tier-resistant{color:rgba(127,82,70,.7);text-shadow:0 0 5px rgba(239,234,219,.9);opacity:.78}.cp-guild-omen.tier-resistant::after{content:'';display:inline-block;width:12px;margin-left:3px;border-top:1px dashed currentColor;vertical-align:middle}@keyframes cp-guild-glow{50%{opacity:.55;filter:brightness(1.25)}}
+
+.wz-card-tabs { display:flex; gap:5px; margin:5px 0 4px; }.wz-card-tabs button{flex:1;min-height:38px;border:0;border-radius:13px;background:rgba(91,57,25,.08);color:#6d482c;font:600 13px "Imperial Song","Songti SC",serif;cursor:pointer}.wz-card-tabs button.is-active{background:linear-gradient(100deg,rgba(195,151,67,.25),rgba(250,247,240,.58));color:#7e2e22;box-shadow:inset 0 -2px 0 rgba(126,46,34,.45)}
+.wz-economy-folio { padding:3px 2px 6px; color:#492f1d; }.wz-economy-folio.tier-loyal{background:radial-gradient(ellipse at 30% 0,rgba(235,196,99,.18),transparent 62%)}.wz-economy-folio.tier-resistant{background:radial-gradient(ellipse at 30% 0,rgba(145,54,39,.12),transparent 62%)}
+.wz-economy-omen{margin:0 0 4px;text-align:right;font:600 12px "Imperial Song","Songti SC",serif;color:#80603b}.tier-loyal .wz-economy-omen{color:#9a701f}.tier-resistant .wz-economy-omen{color:#943d30}
+.wz-register{display:flex;min-width:0;height:34px;overflow:hidden;border-radius:8px 12px 9px 7px;background:#56463a;color:#fff9ed;font-size:10px}.wz-register span{min-width:30px;display:flex;align-items:center;justify-content:center;gap:3px;padding:2px 4px;white-space:nowrap;font-variant-numeric:tabular-nums}.wz-register b{font-size:10px}.wz-register .registered{background:#b94135}.wz-register .hidden{background:repeating-linear-gradient(135deg,#9b7433 0 4px,#c39a4d 4px 7px)}.wz-register .fled{background:linear-gradient(135deg,#5e5953,#77716a)}
+.wz-sector-bars{display:grid;gap:3px;margin:7px 0}.wz-sector-bars>div{display:grid;grid-template-columns:31px 1fr 22px auto;gap:4px;align-items:center;font-size:11px}.wz-sector-bars i{height:7px;overflow:hidden;border-radius:5px;background:rgba(71,45,27,.14);box-shadow:inset 0 1px 2px rgba(56,32,16,.16)}.wz-sector-bars i b{display:block;height:100%;border-radius:inherit;background:linear-gradient(90deg,#644328,#b58b43 70%,#d6b765)}.wz-sector-bars em{font-style:normal;font-variant-numeric:tabular-nums}.wz-sector-bars strong{font-size:10px;color:#a63229;font-family:"Imperial Song",serif}
+.wz-tax-line{margin:5px 0;font-size:11px;line-height:1.45;color:#694a2f}.wz-tax-line b{color:#8a3025}.wz-guild-line{display:grid;grid-template-columns:22px auto 1fr;align-items:center;gap:5px;padding:4px 2px;background:linear-gradient(90deg,rgba(113,78,39,.08),transparent);font-size:12px}.wz-guild-line small{line-height:1.25;color:#765d41}
+.wz-economy-actions{display:flex;gap:4px;margin-top:5px;flex-wrap:wrap}.wz-economy-actions button{flex:1;min-width:78px;min-height:44px;padding:3px 5px;border:0;border-radius:11px;background:linear-gradient(145deg,rgba(238,244,238,.95),rgba(216,229,221,.88));box-shadow:inset 0 0 0 1.5px rgba(44,53,57,.55),0 3px 7px rgba(44,53,57,.08);color:#405451;font:600 12px "Imperial Song","Songti SC",serif;cursor:pointer}.wz-economy-actions button:active{transform:translateY(2px)}.wz-economy-actions small{display:block;color:#875342;font:10px system-ui,sans-serif}
+@media (max-height:430px){.wz-card-tabs button{min-height:31px;font-size:12px}.wz-register{height:29px}.wz-sector-bars{margin:4px 0;gap:2px}.wz-tax-line{margin:3px 0;font-size:10px}.wz-economy-actions{margin-top:3px}.wz-economy-actions button{min-height:38px;font-size:11px}.wz-guild-line{padding:2px}.wz-economy-omen{margin-bottom:2px}}
+
+/* ---------- 地图内：行军路线、棋子、银粮车、交锋 ---------- */
+.cp-paths { position: absolute; inset: 0; overflow: visible; pointer-events: none; }
+.cp-route {
+  fill: none;
+  stroke-width: 2.4px;
+  stroke-dasharray: 7 6;
+  stroke-linecap: round;
+  vector-effect: non-scaling-stroke;
+  animation: wz-flow 0.9s linear infinite;
+}
+.cp-route.side-jin { stroke: #c8553d; opacity: 0.85; filter: drop-shadow(0 0 2px rgba(120, 30, 20, 0.6)); }
+.cp-route.side-ming { stroke: #f2c25a; opacity: 0.9; }
+.cp-route.side-cart { stroke: #f6dc96; opacity: 0.75; stroke-dasharray: 3 5; }
+
+.cp-unit, .cp-cart, .cp-clash, .cp-badge, .cp-industry { position: absolute; width: 0; height: 0; pointer-events: none; }
+/* 扩产：城旁微缩产业贴图，二级更大 */
+.cp-industry img {
+  position: absolute;
+  left: -46px;
+  top: -14px;
+  width: 26px;
+  height: 26px;
+  object-fit: contain;
+  filter: drop-shadow(0 2px 2px rgba(40, 20, 8, 0.4));
+}
+.cp-industry.lv-2 img { width: 32px; height: 32px; left: -52px; top: -18px; }
+.cp-badge img {
+  position: absolute;
+  left: 14px;
+  top: -52px;
+  width: 34px;
+  height: 34px;
+  object-fit: contain;
+  filter: drop-shadow(0 2px 3px rgba(0, 0, 0, 0.5));
+  animation: cp-breathe-glow 1.6s ease-in-out infinite;
+}
+.cp-inv { position: absolute; left: 0; top: 0; display: block; transform: scale(var(--inv)); transform-origin: 0 0; }
+.cp-unit img {
+  position: absolute;
+  left: -17px;
+  top: -44px;
+  width: 34px;
+  height: 34px;
+  filter: drop-shadow(0 3px 3px rgba(0, 0, 0, 0.45));
+  animation: cp-bob 0.9s ease-in-out infinite;
+}
+.cp-unit.is-arrived img { left: 4px; top: -52px; animation: none; }
+.cp-unit b, .cp-clash b {
+  position: absolute;
+  left: 0;
+  top: -8px;
+  transform: translateX(-50%);
+  padding: 1px 7px;
+  border-radius: 9px;
+  background: rgba(26, 18, 12, 0.72);
+  color: #f6eedc;
+  font-size: 12px;
+  font-weight: 600;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+.cp-unit.is-arrived b { left: 21px; top: -16px; }
+.cp-cart img {
+  position: absolute;
+  left: -21px;
+  top: -34px;
+  width: 42px;
+  height: 36px;
+  object-fit: contain;
+  filter: drop-shadow(0 2px 2px rgba(0, 0, 0, 0.4));
+  animation: cp-bob 0.6s ease-in-out infinite;
+}
+@keyframes cp-bob { 50% { transform: translateY(-2px); } }
+
+.cp-clash-glow {
+  position: absolute;
+  left: -46px;
+  top: -70px;
+  width: 92px;
+  height: 92px;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, rgba(230, 110, 50, 0.55), rgba(200, 60, 30, 0.2) 60%, transparent);
+  animation: cp-breathe-glow 0.8s ease-in-out infinite;
+}
+@keyframes cp-breathe-glow { 50% { opacity: 0.6; } }
+.cp-clash-ming, .cp-clash-jin { position: absolute; top: -56px; width: 34px; height: 34px; filter: drop-shadow(0 3px 3px rgba(0, 0, 0, 0.45)); }
+.cp-clash-ming { left: -38px; animation: cp-hit-l 0.8s ease-in-out infinite; }
+.cp-clash-jin { left: 4px; animation: cp-hit-r 0.8s ease-in-out infinite; }
+.cp-clash.is-plunder .cp-clash-jin { left: -17px; }
+@keyframes cp-hit-l { 50% { transform: translateX(7px) rotate(8deg); } }
+@keyframes cp-hit-r { 50% { transform: translateX(-7px) rotate(-8deg); } }
+.cp-clash b { top: -86px; }
+
+/* ---------- 右上：纪日与流速（无框） ---------- */
+.cp-clock {
+  position: absolute;
+  top: calc(8px + env(safe-area-inset-top));
+  right: calc(10px + env(safe-area-inset-right));
+  z-index: 40;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 6px 2px 36px;
+  border-radius: 24px 0 0 24px;
+  background: linear-gradient(270deg, rgba(43, 26, 15, 0.8), rgba(43, 26, 15, 0.6) 70%, rgba(43, 26, 15, 0));
+  color: #f4e6c6;
+  font-family: "Imperial Song", "Songti SC", SimSun, serif;
+  white-space: nowrap;
+}
+.cp-date { font-size: 16px; font-weight: 600; margin-right: 6px; font-variant-numeric: tabular-nums; }
+.cp-goal { color:rgba(244,230,198,.76); font-size:11px; letter-spacing:.08em; cursor:help; }
+.cp-speeds { display: inline-flex; gap: 2px; }
+.cp-speeds button {
+  min-width: 44px;
+  min-height: 44px;
+  border: 0;
+  border-radius: 22px;
+  background: transparent;
+  color: rgba(244, 230, 198, 0.72);
+  font: inherit;
+  font-size: 15px;
+  cursor: pointer;
+}
+.cp-speeds button, .cp-exit { min-width: 48px; min-height: 48px; }
+.cp-exit { border: 0; border-radius: 18px; background: transparent; color: #f4e6c6; font: inherit; cursor: pointer; }
+.cp-speeds button.is-on { color: #fff4dc; background: rgba(168, 50, 42, 0.78); }
+.cp-speeds button:disabled { color: rgba(244, 230, 198, 0.28); cursor: default; }
+.cp-drum { font-size: 13px; color: #f0a184; margin-left: 4px; }
+
+@media (max-width: 1060px) {
+  .cp-clock { top: calc(8px + env(safe-area-inset-top)); right: calc(6px + env(safe-area-inset-right)); gap: 2px; padding: 2px 4px 2px 14px; }
+  .cp-date { font-size: 12.5px; margin-right: 3px; }
+  .cp-goal { display: none; }
+  .cp-speeds button, .cp-exit { min-width: 36px; min-height: 48px; padding: 0 5px; font-size: 13px; }
+}
+
+/* ---------- 左下边角：一行风闻 ---------- */
+.cp-rumors {
+  position: absolute;
+  left: calc(14px + env(safe-area-inset-left));
+  bottom: calc(10px + env(safe-area-inset-bottom));
+  z-index: 30;
+  max-width: min(560px, 60vw);
+  pointer-events: none;
+  font-family: "Imperial Song", "Songti SC", SimSun, serif;
+}
+.cp-rumor {
+  margin: 4px 0 0;
+  padding: 3px 28px 3px 10px;
+  font-size: 15px;
+  line-height: 1.45;
+  color: #fff5de;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  background: linear-gradient(90deg, rgba(30, 18, 10, 0.72), rgba(30, 18, 10, 0.5) 75%, rgba(30, 18, 10, 0));
+  border-radius: 12px 0 0 12px;
+  animation: cp-rumor-in 0.5s ease-out, cp-rumor-out 0.8s ease-in 6.2s forwards;
+}
+@keyframes cp-rumor-in { from { opacity: 0; transform: translateX(-8px); } }
+@keyframes cp-rumor-out { to { opacity: 0; } }
+
+/* ---------- 左侧：排队的垂丝竹签 ---------- */
+.cp-slips { position: absolute; top: calc(72px + env(safe-area-inset-top)); left: calc(14px + env(safe-area-inset-left)); display: flex; gap: 10px; }
+.cp-slip {
+  position: relative;
+  width: 34px;
+  min-height: 96px;
+  margin-top: 18px;
+  padding: 8px 0;
+  border: 0;
+  border-radius: 4px;
+  background: linear-gradient(90deg, #8e2a22, #a8382c 45%, #8a2820);
+  box-shadow: 1px 3px 6px rgba(0, 0, 0, 0.35), inset 0 2px 0 rgba(230, 180, 90, 0.7), inset 0 -2px 0 rgba(230, 180, 90, 0.7);
+  color: #fbeedd;
+  font-family: "Imperial Song", "Songti SC", SimSun, serif;
+  font-size: 15px;
+  writing-mode: vertical-rl;
+  letter-spacing: 0.08em;
+  cursor: pointer;
+  transform-origin: 50% -18px;
+  animation: cp-sway 2.8s ease-in-out infinite;
+}
+.cp-slip.kind-report { background: linear-gradient(90deg, #6b5124, #8a6a2f 45%, #6b5124); }
+.cp-slip-thread { position: absolute; left: 50%; top: -18px; width: 1.5px; height: 18px; background: rgba(220, 190, 120, 0.9); }
+@keyframes cp-sway { 0%, 100% { transform: rotate(-2.5deg); } 50% { transform: rotate(2.5deg); } }
+
+/* ---------- 右侧：半幅熟宣奏折 ---------- */
+.cp-folio {
+  position: absolute;
+  top: env(safe-area-inset-top);
+  right: env(safe-area-inset-right);
+  bottom: env(safe-area-inset-bottom);
+  z-index: 45;
+  width: min(48vw, 620px);
+  transform: translateX(105%);
+  transition: transform 0.34s cubic-bezier(0.2, 0.8, 0.2, 1);
+  pointer-events: none;
+  font-family: "Imperial Song", "Songti SC", SimSun, serif;
+}
+.cp-folio.is-open { transform: none; pointer-events: auto; }
+.cp-folio-paper {
+  position: relative;
+  height: 100%;
+  overflow: auto;
+  scrollbar-width: none;
+  padding: 6px 14px 4px;
+  color: #2b1d12;
+  /* 用户给的熟宣纸：上下云纹锦裱、朱丝双栏。九宫切图，四角与锦边不变形 */
+  border-style: solid;
+  border-width: 59px 25px 53px 25px;
+  border-image: url('/assets/ui/folio_paper.webp') 140 58 126 58 fill / 59px 25px 53px 25px stretch;
+  background: transparent;
+  filter: drop-shadow(-10px 0 18px rgba(30, 15, 5, 0.4));
+}
+.cp-eyebrow { margin: 0; font-size: 14px; letter-spacing: 0.2em; color: #8a6a3c; }
+.cp-folio h2 { margin: 4px 0 12px; font-size: 26px; font-weight: 700; letter-spacing: 0.08em; color: #8a2b1d; }
+.cp-folio.is-report h2 { color: #6b4f1d; }
+.cp-body { margin: 0 0 8px; font-size: 17px; line-height: 1.75; text-indent: 2em; }
+.cp-evidence { margin: 8px 0 4px; display: grid; gap: 6px; }
+.cp-evidence div { padding: 6px 10px; border-radius: 8px; background: rgba(138, 43, 29, 0.06); }
+.cp-evidence dt { font-size: 13px; color: #8a2b1d; font-weight: 600; }
+.cp-evidence dd { margin: 2px 0 0; font-size: 15px; line-height: 1.55; }
+.cp-options { display: grid; gap: 8px; margin-top: 12px; }
+.cp-option {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2px;
+  min-height: 52px;
+  padding: 8px 14px;
+  border: 0;
+  border-radius: 10px;
+  background: rgba(214, 190, 140, 0.35);
+  color: #2b1d12;
+  font: inherit;
+  font-size: 17px;
+  font-weight: 600;
+  text-align: left;
+  cursor: pointer;
+  transition: background-color 0.15s ease, transform 0.15s ease;
+}
+.cp-option:hover:not(:disabled) { background: rgba(214, 190, 140, 0.6); transform: translateX(-2px); }
+.cp-option small { font-size: 13px; font-weight: 400; color: #6b5133; }
+.cp-option:disabled { opacity: 0.45; cursor: default; }
+.cp-option.is-picked { background: rgba(168, 50, 42, 0.14); }
+/* 皇帝行寶：用图集里的印章贴图，落印回弹 */
+.cp-seal {
+  position: absolute;
+  right: 18px;
+  bottom: 14px;
+  width: 92px;
+  height: 96px;
+  transform: rotate(-6deg);
+  animation: cp-stamp 0.42s cubic-bezier(0.3, 1.6, 0.5, 1) both;
+  pointer-events: none;
+  mix-blend-mode: multiply;
+}
+.cp-seal img { width: 100%; height: 100%; object-fit: contain; }
+.cp-seal.is-text {
+  display: flex;
+  flex-direction: row-reverse;
+  gap: 2px;
+  width: auto;
+  height: auto;
+  padding: 8px 9px;
+  border-radius: 6px;
+  background: rgba(176, 38, 28, 0.9);
+  color: #fbe6d6;
+  font-size: 24px;
+  font-weight: 700;
+  line-height: 1.05;
+}
+.cp-seal.is-text span { writing-mode: vertical-rl; }
+.cp-outcome { position:absolute; inset:0; z-index:90; display:grid; place-items:center; background:rgba(30,19,10,.32); }
+.cp-outcome-paper { width:min(530px,calc(88vw - env(safe-area-inset-left) - env(safe-area-inset-right))); min-height:300px; padding:42px 48px; color:#3d2b1d; border:54px solid transparent; border-image:url('/assets/ui/folio_paper.webp') 140 58 126 58 fill / 54px 28px 48px 28px stretch; box-shadow:0 18px 48px rgba(30,16,8,.35); }
+.cp-outcome h2 { margin:5px 0 10px; color:#7d2e22; font-family:"Imperial Song","Songti SC",serif; letter-spacing:.1em; }
+.cp-outcome dl { display:grid; grid-template-columns:1fr 1fr; gap:8px 18px; margin:18px 0; font-size:14px; }.cp-outcome dt { color:#7c6542; }.cp-outcome dd { margin:2px 0 0; font-weight:600; }.cp-outcome-actions { display:flex; gap:12px; justify-content:flex-end; }.cp-outcome-actions button { min-width:96px; min-height:48px; border:0; border-radius:22px; background:rgba(124,54,30,.13); color:#65291f; font:600 15px "Imperial Song","Songti SC",serif; cursor:pointer; }.cp-outcome-actions button:hover { background:rgba(124,54,30,.24); }
+@keyframes cp-stamp { from { transform: rotate(-6deg) scale(1.9); opacity: 0; } 60% { opacity: 1; } to { transform: rotate(-6deg) scale(1); opacity: 1; } }
+
+/* ---------- 城市小卷：景箱与预备 ---------- */
+.wz-diorama-btn { position: relative; display: block; width: 100%; padding: 0; border: 0; background: transparent; cursor: zoom-in; }
+.wz-diorama-tag {
+  position: absolute;
+  left: 22px;
+  bottom: 14px;
+  padding: 1px 8px;
+  border-radius: 9px;
+  background: rgba(26, 18, 12, 0.62);
+  color: #f6eedc;
+  font-size: 12px;
+}
+.wz-prep { margin: 10px 0 0 14px; }
+.wz-prep-head { margin: 0 0 4px; font-size: 13px; color: #8a2b1d; letter-spacing: 0.1em; }
+.wz-prep-btn {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  width: 100%;
+  min-height: 48px;
+  padding: 8px 12px;
+  border: 0;
+  border-radius: 10px;
+  background: rgba(168, 50, 42, 0.1);
+  color: #5a1f16;
+  font: inherit;
+  font-size: 15px;
+  font-weight: 600;
+  text-align: left;
+  cursor: pointer;
+}
+.wz-prep-btn small { font-size: 12px; font-weight: 400; color: #6b5133; }
+.wz-prep-btn:hover { background: rgba(168, 50, 42, 0.18); }
+
+/* 景箱放大 */
+.cp-lightbox {
+  position: absolute;
+  inset: 0;
+  z-index: 60;
+  display: grid;
+  place-items: center;
+  background: rgba(20, 12, 6, 0.55);
+  cursor: zoom-out;
+  animation: cp-rumor-in 0.25s ease-out;
+}
+.cp-lightbox figure { margin: 0; max-width: 78vw; }
+.cp-lightbox img { display: block; max-width: 78vw; max-height: 74vh; border-radius: 14px; box-shadow: 0 16px 40px rgba(0, 0, 0, 0.5); }
+.cp-lightbox figcaption { margin-top: 8px; color: #f6eedc; font-size: 16px; text-align: center; font-family: "Imperial Song", "Songti SC", SimSun, serif; }
+
+@media (max-height: 430px) {
+  .cp-folio-paper { padding: 2px 10px 2px; border-width: 40px 18px 36px 18px; border-image-width: 40px 18px 36px 18px; }
+  .cp-seal { width: 70px; height: 74px; right: 10px; bottom: 8px; }
+  .cp-folio h2 { font-size: 21px; margin-bottom: 6px; }
+  .cp-body { font-size: 14px; line-height: 1.6; margin-bottom: 4px; }
+  .cp-options { grid-template-columns: 1fr 1fr; gap: 6px; margin-top: 6px; }
+  .cp-option { min-height: 48px; padding: 5px 10px; font-size: 14px; }
+  .cp-option small { font-size: 12px; }
+  .cp-evidence dd { font-size: 13px; }
+  .cp-date { font-size: 14px; }
+  .cp-rumor { font-size: 13px; }
+}
+
+/* ================= 第三步：驻军、调兵、天工格物 ================= */
+.cmd-section { margin: 10px 0 0 14px; display: grid; gap: 6px; }
+.cmd-garrison { margin: 0; font-size: 14px; color: #3b2a1a; }
+.cmd-garrison b { margin-right: 8px; color: #8a2b1d; font-weight: 600; }
+.cmd-unit { margin-right: 7px; white-space: nowrap; }
+.cmd-sea-hint { color: #765530; font-size: 12px; line-height: 1.35; }
+.cmd-btn {
+  min-height: 48px;
+  padding: 0 16px;
+  border: 0;
+  border-radius: 10px;
+  background: rgba(168, 50, 42, 0.1);
+  color: #5a1f16;
+  font: inherit;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.cmd-btn:hover:not(:disabled) { background: rgba(168, 50, 42, 0.18); }
+.cmd-btn:disabled { opacity: 0.45; cursor: default; }
+.cmd-btn.is-primary { background: rgba(168, 50, 42, 0.85); color: #fbeedd; }
+.cmd-btn.is-ghost { background: transparent; color: #7a5f3e; font-weight: 400; }
+.cmd-dispatch { display: grid; gap: 6px; padding: 8px 10px; border-radius: 12px; background: rgba(214, 190, 140, 0.25); }
+.cmd-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.cmd-kind { font-size: 14px; color: #3b2a1a; white-space: nowrap; }
+.cmd-seg { display: inline-flex; gap: 2px; padding: 2px; border-radius: 18px; background: rgba(120, 90, 50, 0.12); }
+.cmd-seg button {
+  min-width: 44px;
+  min-height: 36px;
+  border: 0;
+  border-radius: 16px;
+  background: transparent;
+  color: #6b5133;
+  font: inherit;
+  font-size: 13px;
+  cursor: pointer;
+}
+.cmd-seg button.is-on { background: #f4e9cf; color: #8a2b1d; font-weight: 600; box-shadow: 0 1px 3px rgba(60, 40, 20, 0.2); }
+.cmd-actions { display: flex; gap: 6px; }
+.cmd-industry {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2px;
+  min-height: 48px;
+  padding: 6px 12px;
+  border: 0;
+  border-radius: 10px;
+  background: rgba(70, 110, 80, 0.12);
+  color: #29452f;
+  font: inherit;
+  font-size: 15px;
+  font-weight: 600;
+  text-align: left;
+  cursor: pointer;
+}
+.cmd-industry small { font-size: 12px; font-weight: 400; color: #4b5a42; }
+.cmd-industry:disabled { opacity: 0.5; cursor: default; }
+
+@media (max-height: 430px) {
+  .cmd-section { margin: 5px 0 0 8px; gap: 3px; }
+  .cmd-garrison { font-size: 12px; }
+  .cmd-section > .cmd-btn { display: block; width: 100%; min-height: 44px; padding: 0 12px; background: rgba(168, 50, 42, 0.18); }
+  .cmd-dispatch { gap: 3px; padding: 5px 7px; }
+  .cmd-row { gap: 4px; }
+  .cmd-kind { font-size: 12px; }
+  .cmd-seg button { min-width: 40px; min-height: 32px; font-size: 12px; }
+  .cmd-industry { min-height: 40px; padding: 4px 8px; font-size: 13px; }
+  .cmd-industry small { font-size: 10px; }
+}
+
+/* 选目的地：可达城池亮金，其余变淡 */
+.wz-node.is-dim { opacity: 0.38; }
+.wz-node.is-target .wz-building { filter: drop-shadow(0 0 8px rgba(255, 210, 110, 1)) drop-shadow(0 3px 2px rgba(40, 20, 8, 0.45)); }
+.wz-node.is-origin .wz-building { filter: drop-shadow(0 0 8px rgba(168, 50, 42, 0.9)); }
+.wz-eta {
+  position: absolute;
+  left: 50%;
+  top: -14px;
+  transform: translateX(-50%);
+  padding: 1px 7px;
+  border-radius: 9px;
+  background: rgba(168, 50, 42, 0.88);
+  color: #fff4dc;
+  font-size: 12px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+.wz-city-pills{position:absolute;left:50%;top:115%;z-index:12;display:flex;gap:3px;transform:translateX(-50%);padding:3px;background:rgba(250,248,242,.94);border:1px solid rgba(168,134,78,.45);white-space:nowrap}.wz-city-pills button{min-width:48px;min-height:48px;border:0;background:transparent;color:#221B15;font:600 12px "Imperial Song","Songti SC",serif;cursor:pointer}.wz-city-pills button:hover{color:#C93227}.wz-city-pills button:first-child,.wz-city-pills button:last-child{display:none}
+.wz-eta.kind-move { background: rgba(120, 88, 30, 0.88); }
+.wz-troops {
+  position: absolute;
+  left: 82%;
+  bottom: 2px;
+  padding: 0 6px;
+  border-radius: 8px;
+  background: rgba(26, 18, 12, 0.66);
+  color: #f6eedc;
+  font-size: 11px;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+.wz-node.is-captured .wz-name { color: #7e2e22; }
+.cmd-hint {
+  position: absolute;
+  top: 70px;
+  left: 50%;
+  z-index: 42;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  max-width: 92vw;
+  padding: 4px 6px 4px 16px;
+  border-radius: 22px;
+  background: rgba(30, 18, 10, 0.8);
+  color: #fff5de;
+  font-family: "Imperial Song", "Songti SC", SimSun, serif;
+  font-size: 14px;
+  white-space: nowrap;
+}
+.cmd-hint span { overflow: hidden; text-overflow: ellipsis; }
+.cmd-hint button {
+  min-width: 56px;
+  min-height: 40px;
+  border: 0;
+  border-radius: 20px;
+  background: rgba(244, 230, 198, 0.16);
+  color: #fff5de;
+  font: inherit;
+  cursor: pointer;
+}
+
+/* 天工格物入口与面板 */
+.tg-entry {
+  position: absolute;
+  right: calc(12px + env(safe-area-inset-right));
+  bottom: calc(10px + env(safe-area-inset-bottom));
+  z-index: 38;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0;
+  min-width: 64px;
+  min-height: 64px;
+  padding: 4px 6px;
+  border: 0;
+  border-radius: 16px;
+  background: radial-gradient(circle at 50% 40%, rgba(60, 36, 20, 0.7), rgba(40, 24, 14, 0.55));
+  color: #f4e6c6;
+  font-family: "Imperial Song", "Songti SC", SimSun, serif;
+  font-size: 12px;
+  cursor: pointer;
+}
+.tg-entry img { width: 40px; height: 40px; object-fit: contain; filter: drop-shadow(0 2px 2px rgba(0, 0, 0, 0.4)); }
+.tg-panel {
+  position: absolute;
+  right: env(safe-area-inset-right);
+  bottom: env(safe-area-inset-bottom);
+  top: calc(64px + env(safe-area-inset-top));
+  z-index: 44;
+  width: min(440px, 52vw);
+  transform: translateX(105%);
+  transition: transform 0.3s cubic-bezier(0.2, 0.8, 0.2, 1);
+  font-family: "Imperial Song", "Songti SC", SimSun, serif;
+  pointer-events: none;
+}
+.tg-panel.is-open { transform: none; pointer-events: auto; }
+.tg-paper {
+  height: 100%;
+  overflow: auto;
+  scrollbar-width: none;
+  padding: 2px 12px;
+  border-style: solid;
+  border-width: 40px 18px 36px 18px;
+  border-image: url('/assets/ui/folio_paper.webp') 140 58 126 58 fill / 40px 18px 36px 18px stretch;
+  color: #2b1d12;
+  filter: drop-shadow(-10px 0 18px rgba(30, 15, 5, 0.4));
+}
+.tg-paper header { display: flex; align-items: baseline; flex-wrap: wrap; gap: 4px 10px; margin-bottom: 4px; }
+.tg-paper h3 { margin: 0; font-size: 20px; color: #8a2b1d; letter-spacing: 0.15em; }
+.tg-paper header small { font-size: 12px; color: #7a5f3e; }
+.tg-paper header button { margin-left: auto; min-height: 36px; padding: 0 12px; border: 0; border-radius: 18px; background: rgba(138, 43, 29, 0.08); color: #8a2b1d; font: inherit; cursor: pointer; }
+.tg-row { display: grid; grid-template-columns: 52px 1fr auto; align-items: center; gap: 8px; padding: 5px 0; border-bottom: 1px dashed rgba(120, 90, 50, 0.2); }
+.tg-row img { width: 52px; height: 46px; object-fit: contain; }
+.tg-text { display: grid; gap: 1px; }
+.tg-text b { font-size: 15px; }
+.tg-text small { font-size: 12px; color: #6b5133; line-height: 1.4; }
+.tg-tier { display: inline-flex; gap: 4px; }
+.tg-tier i { width: 9px; height: 9px; border-radius: 50%; background: rgba(120, 90, 50, 0.22); }
+.tg-tier i.is-on { background: #b8892e; box-shadow: 0 0 4px rgba(200, 150, 50, 0.7); }
+.tg-row button {
+  min-width: 56px;
+  min-height: 48px;
+  border: 0;
+  border-radius: 10px;
+  background: rgba(168, 50, 42, 0.85);
+  color: #fbeedd;
+  font: inherit;
+  font-size: 14px;
+  cursor: pointer;
+}
+.tg-row button:disabled { background: rgba(120, 90, 50, 0.25); color: #6b5133; cursor: default; }
+
+/* 首局破冰：轻如耳语，不设遮罩，不和奏折、选兵或终局争夺屏幕。 */
+.cp-guide {
+  position: absolute;
+  top: calc(66px + env(safe-area-inset-top));
+  left: calc(16px + env(safe-area-inset-left));
+  z-index: 39;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  max-width: min(420px, 56vw);
+  padding: 6px 8px 6px 14px;
+  border-radius: 22px;
+  background: linear-gradient(90deg, rgba(42, 27, 16, .88), rgba(65, 41, 23, .76) 72%, rgba(65, 41, 23, 0));
+  box-shadow: 0 6px 18px rgba(22, 13, 8, .22);
+  color: #f6ead1;
+  font-family: "Imperial Song", "Songti SC", SimSun, serif;
+  font-size: 14px;
+  line-height: 1.45;
+}
+.cp-guide p { margin: 0; }
+.cp-guide button { flex: none; min-width: 48px; min-height: 44px; border: 0; border-radius: 20px; background: rgba(246, 234, 209, .12); color: #f6ead1; font: inherit; cursor: pointer; }
+.cp-guide{top:calc(112px + env(safe-area-inset-top));max-width:min(390px,50vw)}
+.cp-guide.is-whisper { animation: cp-guide-fade 3s ease forwards; pointer-events: none; }
+@keyframes cp-guide-fade { 0%, 68% { opacity: 1; } 100% { opacity: 0; transform: translateY(-4px); } }
+@media (max-height: 430px) { .cp-guide { font-size: 12px; padding-block: 4px; } .cp-guide button { min-height: 44px; } }
+
+/* Court: a narrow folio sitting in the lower-right negative space, never a HUD card. */
+.court-dock{position:absolute;right:86px;bottom:calc(10px + env(safe-area-inset-bottom));z-index:38;display:flex;align-items:end;gap:3px}.court-entry { min-width:62px; min-height:64px; padding:3px 5px; display:grid; grid-template-rows:38px 16px; justify-items:center; border:0; border-radius:18px 18px 10px 10px; background:radial-gradient(circle at 50% 38%,rgba(72,44,24,.78),rgba(35,21,13,.6)); color:#ead6a6; font-family:"Imperial Song","Songti SC",SimSun,serif; cursor:pointer; }
+.court-entry-icon{width:42px;height:38px;object-fit:contain;filter:drop-shadow(0 2px 2px rgba(0,0,0,.5))}.court-entry span{font-size:11px;white-space:nowrap}
+.court-entry svg { grid-row:span 2; width:30px; fill:#b88942; color:#d7b66b; filter:drop-shadow(0 2px 2px rgba(0,0,0,.5)); }.court-entry span{font-size:12px;white-space:nowrap}.court-entry small{font-size:10px;color:#d7b66b}.court-entry.is-warn small{color:#d9674b}
+.court-panel { position:absolute; z-index:46; right:max(8px,env(safe-area-inset-right)); bottom:max(6px,env(safe-area-inset-bottom)); width:min(510px,58vw); max-height:calc(100vh - 74px); font-family:"Imperial Song","Songti SC",SimSun,serif; color:#302015; filter:drop-shadow(-12px 5px 18px rgba(26,14,7,.45)); }
+.court-paper { max-height:inherit; overflow:auto; padding:12px 18px 18px; background:linear-gradient(110deg,rgba(245,235,205,.98),rgba(225,205,157,.96)); border-radius:34px 8px 26px 12px; box-shadow:inset 0 0 28px rgba(91,57,23,.15); }.court-paper header{display:flex;align-items:center;gap:8px}.court-paper header h2{margin:0;color:#772b20;font-size:23px;letter-spacing:.15em}.court-paper header small{color:#80613d}.court-paper header>button{margin-left:auto;min-width:48px;min-height:44px;border:0;border-radius:50%;background:rgba(86,50,24,.11);color:#6b3325;font:inherit;cursor:pointer}.court-relic{width:34px;height:34px;color:#6a4326;flex:none}
+.court-sprite{width:44px;height:42px;object-fit:contain;flex:none}.court-faction-icon{width:38px;height:30px;object-fit:contain}.court-dossier{display:grid;grid-template-columns:48px 1fr 68px 58px;align-items:center;gap:5px;padding:5px;background:rgba(111,65,24,.08);border-radius:14px}.court-dossier-icon{width:46px;height:40px;object-fit:contain}.court-dossier span{display:grid}.court-dossier small{color:#80613d}.court-dossier button{min-height:42px;border:0;border-radius:12px;background:rgba(109,66,29,.12);color:#61301f;font:inherit;cursor:pointer}
+.court-tabs{display:flex;gap:4px;margin:9px 0 7px}.court-tabs button{flex:1;min-height:42px;border:0;border-radius:18px;background:transparent;color:#76522d;font:inherit;cursor:pointer}.court-tabs .is-active{background:rgba(126,57,35,.14);color:#79291d;font-weight:700}.court-body{display:grid;gap:7px}.court-metrics{margin:0;padding:6px 10px;background:rgba(95,65,31,.09);border-radius:13px;font-size:13px}.court-metrics b{color:#7d2c20}.court-faction{display:grid;grid-template-columns:76px 1fr 34px 48px 48px;align-items:center;gap:5px;font-size:13px}.court-faction>span{font-size:12px}.court-faction i{height:7px;border-radius:8px;background:linear-gradient(90deg,#8e3425 var(--court-power),rgba(95,65,31,.16) var(--court-power))}.court-faction em{font-style:normal;color:#7d2c20}.court-faction button,.court-spy button,.court-urgent{min-height:42px;border:0;border-radius:13px;background:rgba(109,66,29,.1);color:#61301f;font:inherit;cursor:pointer}.court-wei>button{display:flex;align-items:center;gap:8px;min-height:56px;padding:6px 10px;border:0;border-radius:16px;background:rgba(109,66,29,.08);color:#4a2a1b;font:inherit;text-align:left;cursor:pointer}.court-wei button:disabled{opacity:.4}.court-wei small{color:#80613d}.court-urgent{background:rgba(139,43,29,.16);font-weight:700}.court-spy>div{display:flex;align-items:center;gap:5px;flex-wrap:wrap}.court-spy b{width:90px;font-size:13px}.court-spy button{padding:0 9px}.court-spy p{margin:0;color:#76522d;font-size:13px}
+@media (max-height:430px){.court-panel{width:min(560px,71vw);max-height:calc(100vh - 54px);bottom:2px}.court-paper{padding:6px 12px 9px}.court-paper header h2{font-size:18px}.court-paper header>button{min-height:36px}.court-tabs{margin:4px 0}.court-tabs button{min-height:34px;font-size:12px}.court-faction{grid-template-columns:40px 1fr 26px 43px 43px;gap:3px}.court-faction button,.court-spy button,.court-urgent{min-height:34px;font-size:12px}.court-wei>button{min-height:40px}.court-dock{right:72px;bottom:3px;gap:1px}.court-entry{min-width:52px;min-height:52px;grid-template-rows:31px 13px;padding:2px}.court-entry-icon{width:34px;height:30px}.court-entry span{font-size:9px}.court-dossier{grid-template-columns:38px 1fr 56px 50px}.court-dossier-icon{width:36px;height:32px}}
+
+/* ===== 第七至十步 P0 精修（Claude 2026-12-03，依据 截图_第七至十步 双视口目检） ===== */
+/* 派系行实为 6 列：徽记 · 名称 · 权重条 · 百分比 · 擢用 · 裁抑，原 5 列模板导致「裁抑」折到下一行 */
+.court-faction { grid-template-columns: 30px minmax(4.6em, 1fr) minmax(44px, 1.1fr) 36px 46px 46px !important; }
+.court-faction button { min-height: 40px; }
+/* 风闻抬到「起居注」按钮之上，不再互相压住 */
+.cp-rumors { bottom: calc(70px + env(safe-area-inset-bottom)) !important; }
+/* 飞鸽驿报只浮在地图上：不压城卷、朝廷面板、奏折 */
+.story-pigeon { z-index: 34 !important; }
+/* 城卷、朝廷面板可滚动处给出细滚动条，手机上看得出下面还有内容 */
+.wz-card-inner, .court-panel { scrollbar-width: thin; scrollbar-color: rgba(138, 43, 29, 0.45) transparent; }
+/* 剧情急奏：不再遮住右上纪日；内容多时可滚动，不被底边切掉 */
+.story-memorial { top: calc(58px + env(safe-area-inset-top)) !important; padding-top: 14px !important; overflow: auto; scrollbar-width: thin; border-top-left-radius: 18px; }
+.story-memorial-paper { min-height: 0 !important; }
+
+@media (max-width: 1060px), (max-height: 430px) {
+  /* 朝廷三入口让出天工入口（原重叠 4px） */
+  .court-dock { right: 82px !important; }
+  /* 飞鸽条夹在「起居注」与右下入口之间，单行省略 */
+  .story-pigeon { left: 112px !important; transform: none !important; max-width: calc(100vw - 112px - 250px) !important; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; padding: 10px 18px !important; font-size: 13px !important; }
+  .cp-rumors { max-width: min(440px, 52vw); }
+  .cp-rumor { font-size: 12.5px; }
+  /* 急奏：选项两列，三四个选项都能一屏看完 */
+  .story-memorial { width: min(470px, 60vw) !important; padding: 8px 12px 10px !important; }
+  .story-memorial-paper { padding: 8px 12px !important; }
+  .story-memorial-paper h2 { margin: 4px 0; font-size: 17px; }
+  .story-memorial-paper > p { margin: 4px 0; font-size: 13px; line-height: 1.55; }
+  .story-options { grid-template-columns: 1fr 1fr; margin-top: 6px !important; }
+  .story-options button { min-height: 48px !important; padding: 6px 44px 6px 10px !important; }
+  .story-options i { width: 36px; height: 36px; right: 6px; top: 6px; }
+}
+/* 急奏纸左缘只留极窄晕边，文字不压在地图上 */
+.story-memorial { background: linear-gradient(90deg, rgba(250, 247, 240, 0) 0, rgba(250, 247, 240, 0.97) 14px, #f4ebd4 100%) !important; }
+/* 待批奏匣挂在右下入口坞正上方，不与天工 / 朝廷入口重叠 */
+.story-inbox { right: 14px !important; bottom: calc(84px + env(safe-area-inset-bottom)) !important; }
+@media (max-width: 1060px), (max-height: 430px) { .story-inbox { bottom: calc(72px + env(safe-area-inset-bottom)) !important; min-height: 44px; } }
+@media (max-width: 1060px), (max-height: 430px) { .story-inbox { bottom: calc(76px + env(safe-area-inset-bottom)) !important; } }
