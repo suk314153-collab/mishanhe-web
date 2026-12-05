@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { getActiveHistoricalAlert, getCityPlan, historicalTimeline, normalizeCityId } from './cityPlanAdapter';
+import { getActiveHistoricalAlert, getCityNameByRepoId, getCityPlan, historicalTimeline, normalizeCityId } from './cityPlanAdapter';
 import { WORLD53 } from './world53Graph';
 
 describe('city plan adapter', () => {
@@ -21,6 +21,8 @@ describe('city plan adapter', () => {
     expect(opening.status).toBe('upcoming');
     expect(opening.daysUntil).toBe(15);
     expect(opening.event.focusCities).toContain('ningyuan');
+    expect(getCityNameByRepoId('ningyuan')).toBe('宁远');
+    expect(getCityNameByRepoId('shuntian')).toBe('京师');
 
     const jisiAlert = getActiveHistoricalAlert(580);
     expect(jisiAlert.status).toBe('upcoming');

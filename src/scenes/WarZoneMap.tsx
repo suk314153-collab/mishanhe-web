@@ -35,12 +35,12 @@ import { WORLD53, cloneWorld53Graph, type NationId, type WorldCity } from '../en
 import { computeNationCapacity } from '../engine/foreignPowerCapacity';
 import { createTotalWarState, stepTotalWarQuarter, updateWarPhase, type TotalWarState } from '../engine/totalWarDirector';
 import { UNIT_TIERS, advanceDailyTraining, advanceWorkshopDays, effectiveCombatMultiplier, promoteUnitTier, queueWorkshopOrder, type Arsenal, type MilitaryUnit, type UnitTierId, type WorkshopOrder } from '../engine/militaryTraining';
-import { createImperialCabinet, startReform, type ImperialOfficer, type OfficeId, type ReformId, type ReformState } from '../engine/imperialCabinet';
+import { advanceReform, createImperialCabinet, startReform, type ImperialOfficer, type OfficeId, type ReformId, type ReformState } from '../engine/imperialCabinet';
 import { evaluateMingEnding } from '../engine/storyDirector';
 import { computeBeaconAlerts, evaluateBohaiSeaLane, evaluateGrandCanal, type MapSeason } from '../engine/mapStrategyLayer';
 import { livingWorldDate } from '../engine/livingWorldClock';
-import { getActiveHistoricalAlert, getCityNameByRepoId } from '../engine/cityPlanAdapter';
-import { advanceFocusDays, createFocusTreeState, type FocusTreeState } from '../engine/nationalFocusTree';
+import { getActiveHistoricalAlert, getCityNameByRepoId, type CityActionSpec } from '../engine/cityPlanAdapter';
+import { MING_FOCUSES, advanceFocusDays, createFocusTreeState, type FocusTreeState, type MingFocusId } from '../engine/nationalFocusTree';
 import { advanceProductionDays, createProductionState, unlockProductionSlots, type ProductionState } from '../engine/productionLines';
 import { advanceDiplomacyDays, annexPower, createDiplomacyState, declareWar, establishTributary, registerAiAggression, startJustifyWar, type DiplomacyState } from '../engine/worldTensionDiplomacy';
 import { resolveCombatBubble, type Army } from '../engine/frontlineCombat';
@@ -62,7 +62,7 @@ const PUSH_ZOOM = 2.0;
 const MOUSE_DRAG_SLOP = 6;
 const TOUCH_DRAG_SLOP = 12;
 /** 玩家可见的一天严格为 1x 3200ms / 2x 1600ms / 3x 900ms。 */
-const WARZONE_CLOCK_SCALE: Record<1 | 2 | 3 | 4, number> = { 1: 1 / 3.2, 2: 1 / 1.6, 3: 1 / .9, 4: 1 / .45 };
+const WARZONE_CLOCK_SCALE: Record<1 | 2 | 3 | 4, number> = { 1: 1 / 2.4, 2: 1 / 1.2, 3: 1 / .6, 4: 1 / .28 };
 
 type Cam = { x: number; y: number; z: number };
 type Anim = { from: Cam; to: Cam; start: number; dur: number };
@@ -168,6 +168,7 @@ export default function WarZoneMap({ initialSave, onExitToTitle, onRestart, star
   const [cabinet, setCabinet] = useState<Record<OfficeId, ImperialOfficer>>(() => initialSave?.phase2?.cabinet ?? createImperialCabinet());
   const [reforms, setReforms] = useState<Record<ReformId, ReformState>>(() => ({ camp_audit: startReform('camp_audit'), land_hidden: startReform('land_hidden'), smuggle_pass: startReform('smuggle_pass'), court_clash: startReform('court_clash') }));
   const [reformCase, setReformCase] = useState<ReformId>();
+  const [cityCooldowns, setCityCooldowns] = useState<Record<string, number>>({});
   const lastWarDay = useRef(initialSave?.director.day ?? 0);
   const lastWarQuarter = useRef(initialSave?.war53?.lastQuarter ?? Math.floor((initialSave?.director.day ?? 0) / 90));
   // 唯一账本在 director 上（逐日推进与季末结账也在 director.stepDay 里）；这里只读写并触发重绘
@@ -314,7 +315,23 @@ export default function WarZoneMap({ initialSave, onExitToTitle, onRestart, star
         lastWarQuarter.current = quarter;
       }
       if (wasContainment && war53.warPhase === 'TOTAL_WAR') playHallDrum();
-      setFocusTree(current => { const next=structuredClone(current); const result=advanceFocusDays(next,1); if(result.completed==='focus_foshan_wanggong') unlockProductionSlots(productionLines,1); if(result.aiAggressions) setDiplomacy(d=>{const copy=structuredClone(d);registerAiAggression(copy,result.aiAggressions);return copy;}); return next; });
+      setArsenalQueue(prevQueue => {
+        if (!prevQueue.length) return prevQueue;
+        const nextQueue = prevQueue.map(item => ({ ...item }));
+        setArsenal(prevStock => {
+          const nextStock = { ...prevStock };
+          advanceWorkshopDays(nextQueue, nextStock, 1, { taiyuanIron: true, teaHorseRoute: true, tiangongPrototype: true, ministerAbility: cabinet.works.ability });
+          return nextStock;
+        });
+        return nextQueue;
+      });
+      setFocusTree(current => {
+        const next = structuredClone(current);
+        const result = advanceFocusDays(next, 1);
+        if (result.completed) applyFocusCompletion(result.completed);
+        if (result.aiAggressions) setDiplomacy(d => { const copy = structuredClone(d); registerAiAggression(copy, result.aiAggressions); return copy; });
+        return next;
+      });
       setProductionLines(current => { const next=structuredClone(current); advanceProductionDays(next,1); return next; });
       setDiplomacy(current => { const next=structuredClone(current); advanceDiplomacyDays(next,1); return next; });
       lastWarDay.current = day;
@@ -336,6 +353,61 @@ export default function WarZoneMap({ initialSave, onExitToTitle, onRestart, star
   const resolveVignette = (actionId: string) => { const result = storyState.resolveVignette(actionId, snapshotForStory(director.day)); if (result.neitangGain) fiscalState.neitangSilver += result.neitangGain; if (result.morale) for (const node of ZONE_NODES.filter(n => n.realm === 'ming')) director.world.moraleShift[node.id] = (director.world.moraleShift[node.id] ?? 0) + result.morale; setFiscalState({ ...fiscalState }); setStoryVersion(v => v + 1); };
   const startClanReform = () => { if (!fiscalReforms.cutClanStipends) { const next = beginCutClanStipends(fiscalState); setFiscalReforms({ ...fiscalReforms, ...next }); setFiscalState({ ...fiscalState }); } };
   const startGhostReform = () => { if (!fiscalReforms.purgeGhostSoldiers) { setFiscalReforms({ ...fiscalReforms, purgeGhostSoldiers: true }); advanceFiscalDays(fiscalState, { purgeGhostSoldiers: true }, 1); setFiscalState({ ...fiscalState }); } };
+
+  const applyFocusCompletion = (completedId: MingFocusId) => {
+    const def = MING_FOCUSES[completedId];
+    playHallDrum();
+    if (completedId === 'focus_imperial_will') { fiscalState.stability = Math.min(100, fiscalState.stability + 8); fiscalState.taicangSilver += 6; }
+    else if (completedId === 'focus_strict_kaocheng') { fiscalState.taicangSilver += 9; }
+    else if (completedId === 'focus_grand_council') { fiscalState.taicangSilver += 12; fiscalState.stability = Math.min(100, fiscalState.stability + 10); }
+    else if (completedId === 'focus_scholar_cabinet') { for (const n of ZONE_NODES.filter(x => x.realm === 'ming')) director.world.moraleShift[n.id] = (director.world.moraleShift[n.id] ?? 0) + 6; setArsenal(a => ({ ...a, musketsPowder: a.musketsPowder + 12000 })); }
+    else if (completedId === 'focus_trade_notes') { fiscalState.taicangSilver += 10; }
+    else if (completedId === 'focus_dual_treasury') { fiscalState.taicangSilver += 15; fiscalState.ningyuanArrearsWan = Math.max(0, fiscalState.ningyuanArrearsWan - 8); }
+    else if (completedId === 'focus_taiyuan_furnace') { setArsenal(a => ({ ...a, polearmsArmor: a.polearmsArmor + 24000, musketsPowder: a.musketsPowder + 15000 })); }
+    else if (completedId === 'focus_foshan_wanggong') { setProductionLines(p => { const c = structuredClone(p); unlockProductionSlots(c, 1); return c; }); setArsenal(a => ({ ...a, heavyCannonsCarts: a.heavyCannonsCarts + 2400 })); }
+    else if (completedId === 'focus_doctrine_firepower') { setArsenal(a => ({ ...a, heavyCannonsCarts: a.heavyCannonsCarts + 3600, musketsPowder: a.musketsPowder + 20000 })); }
+    else if (completedId === 'focus_doctrine_cavalry') { setArsenal(a => ({ ...a, heavyCavalryHorses: a.heavyCavalryHorses + 8000 })); }
+    else if (completedId === 'focus_doctrine_navy') { fiscalState.taicangSilver += 8; }
+    else if (completedId === 'focus_liaoxi_plan') { director.world.moraleShift.ningyuan = (director.world.moraleShift.ningyuan ?? 0) + 10; director.world.moraleShift.shanhai = (director.world.moraleShift.shanhai ?? 0) + 10; director.world.reinforcementPool = (director.world.reinforcementPool ?? 0) + 3000; }
+    else if (completedId === 'focus_reclaim_liaoyang') { for (const c of ['shengjing', 'liaoyang', 'guangning', 'lvshun']) director.court.scoutedEnemyCells[c] = director.day + 60; setArsenal(a => ({ ...a, musketsPowder: a.musketsPowder + 18000 })); fiscalState.stability = Math.min(100, fiscalState.stability + 8); }
+    else if (completedId === 'focus_nurgan_restored') { fiscalState.stability = Math.min(100, fiscalState.stability + 15); fiscalState.taicangSilver += 12; }
+    else if (completedId === 'focus_ordos_tuntian') { for (const c of ['yanan', 'yulin', 'datong']) director.world.moraleShift[c] = (director.world.moraleShift[c] ?? 0) + 8; }
+    else if (completedId === 'focus_pacify_mongols') { setArsenal(a => ({ ...a, heavyCavalryHorses: a.heavyCavalryHorses + 6000 })); }
+    else if (completedId === 'focus_pacify_minhai') { fiscalState.taicangSilver += 9; director.world.moraleShift.yuegang = (director.world.moraleShift.yuegang ?? 0) + 8; }
+    else if (completedId === 'focus_tributary_order') { fiscalState.taicangSilver += 8; }
+    setCourier({ text: `国策颁行：${def.name}`, targetNodeId: 'jingshi', expiresDay: director.day + 8 });
+  };
+
+  const executeCityPlanAction = (cityId: string, cellId: string, spec: CityActionSpec) => {
+    const key = `${cityId}:${spec.label}`;
+    const until = cityCooldowns[key] ?? -1;
+    if (director.day < until) {
+      return { ok: false, message: `此项政令方才奉旨施行，尚余 ${until - director.day} 日方可再次督办。`, cooldownRemaining: until - director.day };
+    }
+    if (spec.costWan > 0 && fiscalState.taicangSilver < spec.costWan) {
+      return { ok: false, message: `太仓现存银不足 ${spec.costWan.toFixed(1)} 万两，请先催解江南正银或拨内帑济急。` };
+    }
+    fiscalState.taicangSilver = Math.max(0, fiscalState.taicangSilver - spec.costWan + (spec.gainSilverWan ?? 0));
+    if (spec.gainNeitangWan) fiscalState.neitangSilver += spec.gainNeitangWan;
+    if (spec.moraleDelta) director.world.moraleShift[cellId] = (director.world.moraleShift[cellId] ?? 0) + spec.moraleDelta;
+    if (spec.kind === 'foreign_scout') {
+      director.court.scoutedEnemyCells[cityId] = director.day + 30;
+      director.court.scoutedEnemyCells[cellId] = director.day + 30;
+    } else if (spec.kind === 'foreign_diplomacy') {
+      setArsenal(a => ({ ...a, heavyCavalryHorses: a.heavyCavalryHorses + 1200 }));
+    } else if (spec.kind === 'arsenal_supply') {
+      setArsenal(a => ({ ...a, musketsPowder: a.musketsPowder + 1800, heavyCannonsCarts: a.heavyCannonsCarts + 400 }));
+    }
+    if ((spec.gainSilverWan ?? 0) > 0) {
+      director.world.silverBursts.push({ id: Date.now(), cell: cellId, count: 4, day: director.day });
+    }
+    setCityCooldowns(prev => ({ ...prev, [key]: director.day + spec.cooldownDays }));
+    setFiscalState({ ...fiscalState });
+    return {
+      ok: true,
+      message: `${spec.receipt}（${spec.costWan > 0 ? `耗太仓 ${spec.costWan.toFixed(1)} 万两` : '未动太仓'}${spec.gainSilverWan ? ` · 实收 +${spec.gainSilverWan.toFixed(1)} 万两` : ''}${spec.gainNeitangWan ? ` · 内帑 +${spec.gainNeitangWan.toFixed(1)} 万两` : ''}${spec.moraleDelta ? ` · 民心 +${spec.moraleDelta}` : ''}）`,
+    };
+  };
 
   const jumpToCity = useCallback((cityId: string) => {
     const node = ZONE_NODES.find(n => n.recordId === cityId || n.id === cityId);
@@ -577,7 +649,7 @@ export default function WarZoneMap({ initialSave, onExitToTitle, onRestart, star
                 {sprite && <img className="wz-building" src={sprite} alt="" draggable={false} />}
                 {((city.nationId !== 'ming' && !captured) || lost) && <img className="wz-token" src={resolveAsset(`/assets/cutouts/token_${city.nationId === 'jin' ? 'jin' : city.nationId === 'joseon' ? 'joseon' : city.nationId === 'mongol' || city.nationId === 'tibet' ? 'mongol' : 'rebel'}.png`)} alt="" draggable={false} />}
                 {captured && <img className="wz-token" src={resolveAsset("/assets/cutouts/token_ming.png")} alt="" draggable={false} />}
-                {!target && zoomLevel >= 1.45 && troopsHere > 0 && <span className="wz-troops wz-world-troops">{(troopsHere / 10000).toFixed(1)}万</span>}
+                {!target && zoomLevel >= 1.45 && troopsHere > 0 && !director.canCommand(node.id) && <span className="wz-troops wz-world-troops">{(troopsHere / 10000).toFixed(1)}万</span>}
                 {!target && zoomLevel >= 1.45 && troopsHere > 0 && director.canCommand(node.id) && <span className="wz-troops">{(troopsHere / 10000).toFixed(1)}万</span>}
                 {r && <span className={'wz-eta kind-' + r.kind}>{r.kind === 'siege' ? '攻 ' : r.kind === 'bandit' ? '剿 ' : ''}{Math.ceil(r.days)}日</span>}
                 {(zoomLevel >= 1.25 || CORE_CITY_LABELS.has(city.id)) && <span className={`wz-name side-${node.labelSide ?? 'below'}`}>{node.name}</span>}
@@ -636,16 +708,16 @@ export default function WarZoneMap({ initialSave, onExitToTitle, onRestart, star
       {!initialSave && (!director.world.flags.has('guide_done') || guideWhisper) && !folioVisible && !target && !director.outcome && <OnboardingGuide step={guideStep} whisper={guideWhisper} onDismiss={() => finishGuide()} />}
       <div className="wz-ingots" aria-hidden="true">{ingots.map(i => <img key={i.id} className="wz-flying-ingot" src={resolveAsset("/assets/ui_tokens/token_gold_ingot.png")} style={{ '--x': `${i.x}px`, '--y': `${i.y}px`, '--tx': `${i.tx}px`, '--ty': `${i.ty}px` } as React.CSSProperties} />)}</div>
       {target && <TargetHint from={target.from} send={target.send} count={reach.length} onCancel={() => setTarget(null)} />}
-      {!target && !folioVisible && !cardOpen && !spatialPanel && !director.outcome && <div className="court-dock" onPointerDown={e => e.stopPropagation()}>{([['court','court','朝廷百官'],['court','balance','派系制衡'],['spy','spy','锦衣卫'],['forge','court','钦天工部'],['war','balance','兵部校场']] as const).map(([panel,icon,label]) => <button key={label} type="button" className="court-entry" onClick={() => setSpatialPanel(panel)}><FactionSpriteIcon kind={icon} className="court-entry-icon"/><span>{label}</span></button>)}</div>}
+      {!target && !folioVisible && !cardOpen && !spatialPanel && !director.outcome && <div className="court-dock" onPointerDown={e => e.stopPropagation()}>{([['throne','court','金銮早朝'],['court','balance','百官制衡'],['spy','spy','锦衣卫'],['forge','court','钦天工部'],['war','balance','兵部校场']] as const).map(([panel,icon,label]) => <button key={label} type="button" className="court-entry" onClick={() => setSpatialPanel(panel)}><FactionSpriteIcon kind={icon} className="court-entry-icon"/><span>{label}</span></button>)}</div>}
       <RumorLine director={director} />
       <MemorialFolio memorial={director.memorial} visible={!director.outcome && folioVisible && director.day >= 18} onDecide={decide} sealSrc={sprites.seal} />
       <OutcomeScroll outcome={diplomacy.sandboxEndlessMode ? null : director.outcome} ending={evaluateMingEnding({ dynastySurvives: director.outcome?.status === 'victory', shengjingRecovered: war53.world.cities.shengjing?.nationId === 'ming', northernFrontHeld: !director.world.lost.has('xuanfu'), southernRealmHeld: !director.world.lost.has('suzhou'), beijingHeld: !director.world.lost.has('jingshi') })} onRestart={() => onRestart?.()} onExit={onExitToTitle} onEndless={()=>setDiplomacy(d=>({...d,chronicleIssued:true,sandboxEndlessMode:true}))} />
-      {focusOpen&&<NationalFocusModal state={focusTree} onChange={setFocusTree} onClose={()=>setFocusOpen(false)}/>} 
+      {focusOpen&&<NationalFocusModal state={focusTree} onChange={setFocusTree} onClose={()=>setFocusOpen(false)}/>}
       {spatialPanel === 'war' && <WarCampSpatialPanel training={training} arsenal={arsenal} reinforcementCityId={selected ?? undefined} director={director} onClose={() => setSpatialPanel(undefined)} onForge={() => setSpatialPanel('forge')} onReinforce={reinforceAtWarOffice} onDispatch={dispatchFromWarOffice} onDraft={draftAtWarOffice} onDrill={drillAtWarOffice} />}
-      {spatialPanel === 'court' && <ImperialCourtSpatialPanel director={director} cabinet={cabinet} fiscal={fiscalState} reforms={reforms} onClose={() => setSpatialPanel(undefined)} onReform={setReformCase} onCutClan={startClanReform} onPurgeGhost={startGhostReform} />}
+      {spatialPanel === 'court' && <ImperialCourtSpatialPanel director={director} cabinet={cabinet} onAppoint={officer => { setCabinet(prev => ({ ...prev, [officer.office]: officer })); setFiscalState({ ...fiscalState }); }} fiscal={fiscalState} reforms={reforms} onClose={() => setSpatialPanel(undefined)} onReform={setReformCase} onCutClan={startClanReform} onPurgeGhost={startGhostReform} />}
       {spatialPanel === 'spy' && <JinyiweiSpatialPanel director={director} onClose={() => setSpatialPanel(undefined)} onScout={cell => director.spyEnemy(cell)} />}
       {spatialPanel === 'forge' && <TiangongForgeSpatialPanel arsenal={arsenal} queue={arsenalQueue} production={productionLines} onProductionChange={setProductionLines} onClose={() => setSpatialPanel(undefined)} onResearch={upgradeTech} onQueue={goods => setArsenalQueue(queue => { const next=queue.map(order=>({...order})); queueWorkshopOrder(next,goods,1200,{taiyuanIron:true,teaHorseRoute:true,tiangongPrototype:true,ministerAbility:cabinet.works.ability}); return next; })} />}
-      {spatialPanel === 'throne' && <CourtThronePovScene director={director} cabinet={cabinet} fiscal={fiscalState} reforms={reforms} training={training} arsenal={arsenal} queue={arsenalQueue} production={productionLines} onProductionChange={setProductionLines} onClose={()=>setSpatialPanel(undefined)} onReform={setReformCase} onReinforce={reinforceAtWarOffice} onDispatch={dispatchFromWarOffice} onDraft={draftAtWarOffice} onDrill={drillAtWarOffice} onResearch={upgradeTech} onForge={goods=>setArsenalQueue(queue=>{const next=queue.map(order=>({...order}));queueWorkshopOrder(next,goods,1200,{taiyuanIron:true,teaHorseRoute:true,tiangongPrototype:true,ministerAbility:cabinet.works.ability});return next;})}/>} 
+      {spatialPanel === 'throne' && <CourtThronePovScene director={director} cabinet={cabinet} fiscal={fiscalState} reforms={reforms} training={training} arsenal={arsenal} queue={arsenalQueue} production={productionLines} onProductionChange={setProductionLines} onClose={()=>setSpatialPanel(undefined)} onOpenCabinetPanel={()=>setSpatialPanel('court')} onOpenFocus={()=>{setSpatialPanel(undefined);setFocusOpen(true);}} onReform={setReformCase} onReinforce={reinforceAtWarOffice} onDispatch={dispatchFromWarOffice} onDraft={draftAtWarOffice} onDrill={drillAtWarOffice} onResearch={upgradeTech} onForge={goods=>setArsenalQueue(queue=>{const next=queue.map(order=>({...order}));queueWorkshopOrder(next,goods,1200,{taiyuanIron:true,teaHorseRoute:true,tiangongPrototype:true,ministerAbility:cabinet.works.ability});return next;})}/>}
       {/* 固定在屏幕上的剧情按钮：拦住按下事件，免得被地图根节点的指针捕获吃掉点击 */}
       <div style={{ display: 'contents' }} onPointerDown={e => e.stopPropagation()} onWheel={e => e.stopPropagation()}>
       <PigeonTickerBar courier={courier} onArchive={() => { setCourier(undefined); storyState.archiveExpiredCouriers(director.day + 6); setStoryVersion(v => v + 1); }} onFocus={node => slideTo(node, JUMP_SEC)} />
@@ -674,7 +746,7 @@ export default function WarZoneMap({ initialSave, onExitToTitle, onRestart, star
           ...inspectionStats,
           registeredPop: inspectionEconomy?.registeredPop,
           garrisonTroops: authoritativeTroops(selectedCity.id),
-          scouted: selectedCity.nationId === 'ming' ? true : (director.court.scoutedEnemyCells[selectedNode.id] ?? 0) > director.day,
+          scouted: selectedCity.nationId === 'ming' ? true : ((director.court.scoutedEnemyCells[selectedCity.id] ?? 0) > director.day || (director.court.scoutedEnemyCells[selectedNode.id] ?? 0) > director.day),
         }}
         actions={{
           water: inspectionIndustry?.track === 'agri' ? [{ label: `投资扩产 · ${inspectionIndustry.label} · 3 万两`, execute: () => upgradeIndustry(selectedNode.id) }] : undefined,
@@ -683,6 +755,8 @@ export default function WarZoneMap({ initialSave, onExitToTitle, onRestart, star
             { label: '清丈查隐 · 1 万两', execute: () => director.cadastreAudit(inspectionCell) },
           ] : undefined,
         }}
+        cooldownLookup={label => Math.max(0, (cityCooldowns[`${selectedCity.id}:${label}`] ?? 0) - director.day)}
+        onExecuteAction={spec => executeCityPlanAction(selectedCity.id, inspectionCell || selectedCity.id, spec)}
         onClose={() => setCityInspection(false)}
         onOpenWar={selectedCity.nationId === 'ming' && training[selectedCity.id] ? openWarOffice : undefined}
       />}
@@ -696,7 +770,21 @@ export default function WarZoneMap({ initialSave, onExitToTitle, onRestart, star
           </CityCard>
         </aside>
       )}
-      {reformCase && <ReformCaseModal reform={reformCase} state={reforms[reformCase]} onClose={() => setReformCase(undefined)} onStart={id => { setReforms(current => ({ ...current, [id]: { ...current[id], phase: 'preparing' } })); setReformCase(undefined); }} />}
+      {reformCase && <ReformCaseModal reform={reformCase} state={reforms[reformCase]} onClose={() => setReformCase(undefined)} onStart={id => {
+        setReforms(current => {
+          const prev = current[id];
+          const copy = { ...prev };
+          const before = copy.savingsWan;
+          advanceReform(copy, { kitchenLedger: true, uprightCommissioner: true, eightWanAllocated: true, qianXuDossier: true, governorRemoved: true, spyArrest: true, saltPermit: true, civilMilitaryBalanced: true }, cabinet, 25);
+          const gained = Math.max(0, copy.savingsWan - before);
+          if (gained > 0) {
+            fiscalState.taicangSilver += gained;
+            setFiscalState({ ...fiscalState });
+          }
+          return { ...current, [id]: copy };
+        });
+        setReformCase(undefined);
+      }} />}
     </main>
   );
 }

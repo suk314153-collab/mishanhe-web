@@ -1,162 +1,886 @@
-﻿.spatial-panel{position:fixed;inset:0;z-index:88;display:grid;place-items:center;padding:max(8px,env(safe-area-inset-top)) max(8px,env(safe-area-inset-right)) max(8px,env(safe-area-inset-bottom));background:rgba(8,7,5,.62);font-family:"Imperial Song","Songti SC",SimSun,serif;color:#f6ecd8;isolation:isolate}
-.spatial-stage{position:relative;width:min(100%,calc(100vh * 1376 / 768));aspect-ratio:1376/768;overflow:hidden;background:#17100b center/cover no-repeat;box-shadow:0 22px 70px rgba(0,0,0,.65)}
-.spatial-stage:after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(5,4,2,.18),transparent 42%,rgba(5,4,2,.2))}
-.spatial-close{position:absolute;right:1.4%;top:2%;z-index:4;min-width:48px;min-height:48px;border:1px solid rgba(212,175,106,.45);background:rgba(18,14,11,.76);color:#f6ecd8;font:inherit;cursor:pointer}
-.spatial-card{background:rgba(18,14,11,.76);backdrop-filter:blur(3px);border:1px solid rgba(212,175,106,.32);box-shadow:0 7px 20px rgba(0,0,0,.32);color:#f6ecd8}
-.spatial-card b,.spatial-card h2,.spatial-card h3{color:#e4c078}
-.spatial-card button,.spatial-action{min-height:48px;padding:5px 9px;border:1px solid rgba(228,192,120,.4);background:rgba(66,45,24,.62);color:#f6ecd8;font:inherit;cursor:pointer}
-.spatial-card button:hover,.spatial-action:hover{background:rgba(129,88,38,.73)}
-.spatial-caption{margin:0;color:#e4c078;font-size:clamp(11px,1.05vw,16px)}
-.spatial-grid{position:absolute;inset:0}
-.spatial-grid>*{position:absolute;overflow:auto;scrollbar-width:thin;scrollbar-color:rgba(212,175,106,.4) transparent}
-.spatial-grid>*::-webkit-scrollbar{width:6px;height:6px}
-.spatial-grid>*::-webkit-scrollbar-thumb{background:rgba(212,175,106,.4);border-radius:4px}
-.spatial-grid>*::-webkit-scrollbar-track{background:transparent}
-.war-command{left:48%;top:4%;width:48%;height:18%;padding:1.2%}
-.war-command-row,.war-camp-tabs,.forge-actions{display:flex;gap:5px;flex-wrap:wrap}
-.war-badge{margin-left:auto;color:#e4c078}
-.war-recruit{left:3%;top:18%;width:23%;height:70%;padding:1.1%;display:grid;align-content:start;gap:7px}
-.war-recruit label{display:grid;gap:3px;font-size:clamp(10px,.9vw,14px)}
-.war-recruit select{min-height:32px;background:#241b14;color:#f6ecd8;border:1px solid rgba(212,175,106,.35)}
-.war-drill{left:28%;top:25%;width:43%;height:63%;padding:1%;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
-.unit-card{padding:7px;border:1px solid rgba(228,192,120,.24);background:rgba(11,9,7,.36);display:grid;grid-template-columns:42px 1fr;gap:5px}
-.unit-card img{width:40px;height:36px;object-fit:contain}
-.unit-card p{margin:2px 0;font-size:clamp(9px,.82vw,13px)}
-.status-lamps{display:flex;gap:4px}
-.status-lamps i{width:14px;height:14px;border-radius:50%;background:#c99c40;box-shadow:0 0 6px #c99c40}
-.status-lamps i.ok{background:#77b88a;box-shadow:0 0 6px #77b88a}
-.status-lamps i.bad{background:#b5473a;box-shadow:0 0 6px #b5473a}
-.training-ring{--p:0;float:right;width:38px;aspect-ratio:1;border-radius:50%;background:conic-gradient(#e4c078 calc(var(--p) * 1%),rgba(246,236,216,.16) 0);display:grid;place-items:center}
-.training-ring:after{content:"";width:28px;aspect-ratio:1;border-radius:50%;background:#1b1510}
-.training-ring span{position:absolute;font-size:9px;z-index:1}
-.war-ready{left:73%;top:25%;width:24%;height:63%;padding:1%;display:grid;align-content:start;gap:7px}
-.ready-card{padding:7px;border:1px solid rgba(228,192,120,.3)}
-.ready-card p{margin:3px 0;font-size:12px}
-.imperial-fiscal{left:28%;top:4%;width:44%;height:20%;padding:1.1%;text-align:center}
-.fiscal-line{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;font-size:clamp(10px,1vw,15px)}
-.fiscal-line strong{color:#e4c078}
-.office-column{top:26%;width:28%;height:56%;display:grid;gap:6px}
-.office-column.left{left:4%}
-.office-column.right{left:68%}
-.office-seat{padding:7px;display:grid;grid-template-columns:1fr auto;align-items:center}
-.office-seat small{display:block;color:#e4c078}
-.reform-ring{--p:0;width:30px;aspect-ratio:1;border-radius:50%;background:conic-gradient(#e4c078 calc(var(--p) * 1%),transparent 0);display:grid;place-items:center}
-.reform-ring:after{content:"";width:22px;aspect-ratio:1;border-radius:50%;background:#1b1510}
-.imperial-balance{left:18%;top:76%;width:64%;height:19%;padding:1%;display:grid;grid-template-columns:1.1fr 1fr;gap:8px}
-.faction-bar{height:10px;background:linear-gradient(90deg,#c47a53 var(--power),rgba(246,236,216,.15) var(--power));margin:3px 0}
-.family-row{display:flex;gap:4px;flex-wrap:wrap}
-.family-row button{min-height:34px;font-size:11px}
-.spy-shelves{left:10%;top:10%;width:56%;height:38%;padding:1%;display:grid;grid-template-columns:repeat(4,1fr);gap:7px}
-.dossier{min-height:64px;padding:5px;display:grid;place-items:center;text-align:center;border:1px solid rgba(228,192,120,.27)}
-.dossier img{width:42px;height:36px;object-fit:contain}
-.dossier.is-shadow{opacity:.35;filter:brightness(.4)}
-.spy-desk{left:12%;top:52%;width:54%;height:40%;padding:1.2%}
-.spy-desk p{max-width:72%;font-size:clamp(11px,1vw,16px);line-height:1.5}
-.seal-actions{display:flex;gap:7px}
-.seal-actions button{min-height:62px}
-.spy-dispatch{left:69%;top:14%;width:27%;height:76%;padding:1%;display:grid;align-content:start;gap:7px}
-.spy-target{display:grid;grid-template-columns:1fr auto;gap:4px;align-items:center;padding:6px;border-bottom:1px solid rgba(228,192,120,.18)}
-.forge-left{left:3%;top:14%;width:44%;height:78%;padding:1%}
-.forge-right{left:52%;top:14%;width:45%;height:78%;padding:1%;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;align-content:start}
-.tech-scroll{padding:7px;border-bottom:1px solid rgba(228,192,120,.25)}
-.tech-scroll p{margin:2px 0;font-size:12px}
-.stock-card{padding:7px;border:1px solid rgba(228,192,120,.3)}
-.stock-card img{width:42px;height:38px;object-fit:contain;float:right}
-.stock-card p{margin:3px 0;font-size:11px}
-.tech-scroll progress,.stock-card progress{width:100%;accent-color:#d4af6a}
-.city-inspection{position:fixed;inset:0;z-index:86;background:#FAF8F2;display:grid;place-items:center}
-.city-inspection-stage{position:relative;width:min(100vw,calc(100vh * 1376 / 768));aspect-ratio:1376/768;background:center/cover no-repeat;overflow:hidden;animation:city-push-in 320ms ease-out both}
-.city-inspection-stage:after{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at 50% 36%,transparent 30%,rgba(7,8,8,.28) 100%)}
-.city-back{position:absolute;left:2%;top:3%;z-index:2;min-width:48px;min-height:48px}
-.city-vignette{position:absolute;left:3%;bottom:18%;z-index:2;width:28%;max-height:22%;overflow:auto;padding:8px}
-.city-vignette .story-vignette{position:static}
-.city-drawers{position:absolute;z-index:2;left:4%;right:4%;bottom:2%;display:flex;gap:5px;align-items:end}
-.city-drawer{flex:1;min-width:0}
-.city-drawer>button{width:100%;min-height:48px}
-.drawer-content{max-height:27vh;overflow:auto;padding:8px;margin-bottom:3px}
-.city-map-pills{position:fixed;z-index:45;display:flex;gap:4px;padding:4px;background:rgba(18,14,11,.76);border:1px solid rgba(212,175,106,.32);transform:translate(-50%,-120%)}
-.city-map-pills button{min-width:48px;min-height:48px;border:0;background:transparent;color:#f6ecd8;font:inherit;cursor:pointer}
-@keyframes ink-cloud-in{0%{opacity:0;transform:scale(1.1);filter:blur(12px)}
-100%{opacity:1;transform:scale(1);filter:blur(0)}
-}
-@keyframes city-push-in{from{opacity:0;transform:scale(1.04)}to{opacity:1;transform:scale(1)}}
-@media(max-height:430px){.spatial-stage{width:100%;}
-.spatial-card{font-size:10px}
-.spatial-card button{min-height:34px;padding:2px 5px;font-size:10px}
-.war-drill{gap:3px}
-.unit-card{padding:3px;grid-template-columns:28px 1fr}
-.unit-card img{width:26px;height:24px}
-.unit-card p{margin:1px 0}
-.training-ring{width:27px}
-.training-ring:after{width:20px}
-.office-seat{padding:3px}
-.office-seat small{font-size:9px}
-.imperial-balance{gap:3px}
-.city-drawers{left:1%;right:1%;gap:2px}
-.drawer-content{max-height:31vh;padding:4px}
-.city-vignette{bottom:23%;font-size:10px}
-.spy-target{padding:3px}
-.seal-actions button{min-height:42px}
-.stock-card{padding:4px}
+.spatial-panel {
+  position: fixed;
+  inset: 0;
+  z-index: 155;
+  display: grid;
+  place-items: center;
+  padding: max(8px, env(safe-area-inset-top)) max(8px, env(safe-area-inset-right)) max(8px, env(safe-area-inset-bottom));
+  background: rgba(34, 27, 21, 0.36);
+  backdrop-filter: blur(2px);
+  font-family: "Imperial Song", "Songti SC", SimSun, serif;
+  color: #221B15;
+  isolation: isolate;
 }
 
-.city-register{position:absolute;z-index:3;left:0;right:0;top:0;min-height:48px;display:flex;align-items:center;gap:clamp(5px,1vw,12px);padding:7px 2.5%;background:linear-gradient(90deg,rgba(20,25,25,.8),rgba(20,25,25,.35));color:#faf7f0;font-size:13px;white-space:nowrap;overflow:hidden}
-.city-register>strong,.city-register>span,.city-register i,.city-register .city-back{white-space:nowrap;flex-shrink:0}
-.city-register>span{font-size:18px;color:#e2a03f;min-width:0}
-.city-register i{display:flex;align-items:center;gap:4px;font-style:normal;font-size:11px}
-.city-register i b{height:5px;background:linear-gradient(90deg,#5bae7c,#3f9e9a);border-radius:4px}
-.city-register .city-back{position:static;margin-left:auto;min-height:40px;background:rgba(250,247,240,.14)}
-
-@media(max-height:430px){.city-register{gap:4px;min-height:34px;padding:3px 1%;font-size:9px}
-.city-register>span{font-size:10px}
-.city-register i{display:flex;font-size:9px}
-.city-register .city-back{min-height:30px;font-size:9px;padding:2px 5px}
+.spatial-stage {
+  position: relative;
+  width: min(100%, calc(100vh * 1376 / 768));
+  aspect-ratio: 1376 / 768;
+  overflow: hidden;
+  background: #FAF8F2 center / cover no-repeat;
+  border: 1px solid rgba(168, 134, 78, 0.55);
+  box-shadow: 0 22px 60px rgba(34, 27, 21, 0.32);
 }
 
-.city-gate{position:absolute;z-index:30;left:50%;bottom:10%;display:flex;gap:clamp(12px,2vw,32px);transform:translateX(-50%)}
-.city-portal{width:clamp(170px,18vw,260px);min-height:172px;padding:20px 14px;border:1px solid #9e783d;border-radius:30% 6% 28% 7%;background:linear-gradient(110deg,rgba(74,43,20,.94),rgba(42,25,13,.94)),url('/assets/memorial_scroll.jpg') center/cover;color:#f5ecd8;font:inherit;box-shadow:0 16px 25px rgba(0,0,0,.38);cursor:pointer}
-.city-portal img{display:block;width:65px;height:58px;object-fit:contain;margin:0 auto 8px}
-.city-portal b,.city-portal small{display:block}
-.city-portal b{font-size:clamp(19px,2vw,28px);color:#e9c878}
-.city-portal small{margin-top:8px;color:#f5ecd8}
-.city-subscene{position:absolute;inset:0;z-index:30}
-.city-subscene nav{display:flex;gap:5px}
-.city-subscene nav button,.city-subscene-copy button{min-width:120px;min-height:48px;border:1px solid rgba(228,192,120,.62);background:rgba(18,14,10,.9);color:#f5ecd8;font:inherit;cursor:pointer}
-.city-subscene-copy{position:absolute;left:8%;bottom:9%;width:min(440px,42vw);padding:20px;background:rgba(18,14,10,.9);border:1px solid #c8a86b;color:#f5ecd8;overflow:hidden}
-.city-subscene-nav{display:flex;align-items:center;gap:7px;margin-bottom:10px}
-.city-subscene-nav .city-switch{flex:0 0 auto;margin:0;min-width:auto;white-space:nowrap}
-.city-subscene-nav nav{min-width:0;flex:1}
-.city-subscene-nav nav button{min-width:0;flex:1;padding:4px 6px;white-space:nowrap}
-.city-subscene-nav nav button.is-active{border-color:#C93227;color:#C93227}
-.city-subscene-copy h2{margin:0 0 12px;color:#e4c078}
-.city-subscene-copy>button{display:block;width:100%;margin:7px 0;text-align:left}
-.city-subscene-copy>button img{width:32px;height:28px;vertical-align:middle;object-fit:contain}
-.city-subscene-copy aside{margin-top:14px;padding:10px;border-left:2px solid #c8a86b;color:#f5ecd8;font-size:15px;line-height:1.55}
-.city-subscene-copy p{font-size:13px;line-height:1.6}
-.city-war-link{min-width:auto!important;min-height:32px!important;padding:2px 8px}
-
-/* Bright city-office material: cards remain separate, paper-light, and never scroll internally. */
-.city-register{background:rgba(250,248,242,.94);border-bottom:1px solid rgba(168,134,78,.45);color:#221B15}
-.city-register>span{color:#221B15;font-size:clamp(10px,1.1vw,15px)}
-.city-register .city-back,.city-portal,.city-subscene nav button,.city-subscene-copy button{background:rgba(250,248,242,.94);border:1px solid rgba(168,134,78,.45);color:#221B15}
-.city-gate{bottom:7%;align-items:end}
-.city-portal{width:clamp(170px,18vw,260px);min-height:132px;padding:16px 14px;border-radius:4px;box-shadow:0 10px 22px rgba(66,49,25,.18);transition:transform 160ms ease,box-shadow 160ms ease}
-.city-portal:hover{transform:translateY(-1.5px);box-shadow:0 13px 25px rgba(66,49,25,.22)}
-.city-portal b{color:#C93227}.city-portal small{color:#221B15}
-.city-subscene-copy{max-height:none;overflow:visible;background:rgba(250,248,242,.94);border:1px solid rgba(168,134,78,.45);color:#221B15;box-shadow:0 10px 25px rgba(66,49,25,.18)}
-.city-subscene-copy h2,.city-subscene-copy p{color:#221B15}.city-subscene-copy aside{border-left-color:#C93227;color:#221B15}.city-subscene-copy progress{display:block;width:100%;accent-color:#C93227}
-.city-subscene-copy>button{transition:transform 160ms ease}.city-subscene-copy>button:hover{transform:translateY(-1.5px)}
-.spatial-panel{background:rgba(250,248,242,.28);color:#221B15}.spatial-close,.spatial-card,.spatial-card button,.spatial-action{background:rgba(250,248,242,.94);border-color:rgba(168,134,78,.45);color:#221B15}
-@media(max-height:430px){.city-inspection-stage{width:100vw;height:100vh;aspect-ratio:auto;background-size:cover;background-position:center}.city-gate{bottom:4%;gap:8px}
-.city-portal{min-height:88px;width:150px;padding:7px}
-.city-portal img{width:35px;height:28px;margin-bottom:2px}
-.city-portal b{font-size:16px}
-.city-portal small{font-size:10px;margin-top:2px}
-.city-subscene-copy{left:12px;bottom:10px;padding:7px 9px;width:clamp(326px,39.5vw,350px)}.city-subscene-copy h2{margin:0 0 4px;font-size:16px;line-height:1.2;letter-spacing:.02em}.city-subscene-copy p{margin:0 0 5px;font-size:11px;line-height:1.3;letter-spacing:.01em}.city-subscene-copy aside{margin-top:5px;padding:4px 6px;font-size:10px;line-height:1.3}
-.city-subscene-copy>button{min-height:28px;padding:3px 7px;margin:4px 0;font-size:11px;line-height:1.25;letter-spacing:.01em}
-.city-subscene-nav{gap:4px;margin-bottom:4px}
-.city-subscene-nav .city-switch{font-size:10px;min-height:26px;padding:2px 5px}
-.city-subscene-nav nav{gap:2px}
-.city-subscene-nav nav button{min-height:26px;font-size:10px;padding:2px 4px;letter-spacing:0}
+.spatial-stage::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(180deg, rgba(250, 248, 242, 0.14), rgba(250, 248, 242, 0.06));
 }
 
+.spatial-close {
+  position: absolute;
+  right: 1.5%;
+  top: 2%;
+  z-index: 6;
+  min-width: 78px;
+  min-height: 36px;
+  padding: 4px 12px;
+  border: 1px solid #A12219;
+  border-radius: 3px;
+  background: #C93227;
+  color: #FAF8F2;
+  font: 600 13px "Imperial Song", "Songti SC", serif;
+  cursor: pointer;
+}
+
+.spatial-card {
+  background: rgba(250, 248, 242, 0.95);
+  border: 1px solid rgba(168, 134, 78, 0.55);
+  border-radius: 3px;
+  box-shadow: 0 6px 18px rgba(34, 27, 21, 0.14);
+  color: #221B15;
+}
+
+.spatial-card b,
+.spatial-card h2,
+.spatial-card h3 {
+  color: #221B15;
+}
+
+.spatial-card button,
+.spatial-action {
+  min-height: 34px;
+  padding: 4px 9px;
+  border: 1px solid rgba(168, 134, 78, 0.6);
+  border-radius: 3px;
+  background: #FFFFFF;
+  color: #221B15;
+  font: 600 12px "Imperial Song", "Songti SC", serif;
+  cursor: pointer;
+  transition: border-color 140ms ease, background 140ms ease;
+}
+
+.spatial-card button:hover:not(:disabled),
+.spatial-action:hover:not(:disabled) {
+  border-color: #C93227;
+  color: #C93227;
+  background: #FFFDF9;
+}
+
+.spatial-card button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.spatial-caption {
+  margin: 0;
+  color: #8A2B1D;
+  font-size: clamp(11px, 1.05vw, 15px);
+}
+
+.spatial-grid {
+  position: absolute;
+  inset: 0;
+}
+
+.spatial-grid > * {
+  position: absolute;
+  overflow: auto;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(168, 134, 78, 0.5) transparent;
+}
+
+/* ---------- Imperial Court Cabinet & Factions ---------- */
+.imperial-fiscal {
+  left: 26%;
+  top: 2.5%;
+  width: 48%;
+  max-height: 20.5%;
+  padding: 8px 12px;
+  text-align: center;
+  border-top: 3px solid #C93227;
+}
+
+.fiscal-line {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-top: 3px;
+  font-size: clamp(10px, 0.95vw, 13.5px);
+}
+
+.fiscal-line strong {
+  color: #C93227;
+}
+
+.court-mod-strip {
+  margin: 3px 0 2px;
+  font-size: clamp(10px, 0.88vw, 12.5px);
+  color: #4A3B2C;
+}
+
+.court-mod-strip b {
+  color: #2E6F5E;
+}
+
+.court-live-notice {
+  margin: 2px 0 0;
+  font-size: clamp(9.5px, 0.82vw, 11.5px);
+  color: #8A2B1D;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.office-column {
+  top: 24.5%;
+  width: 31%;
+  height: 47.5%;
+  display: grid;
+  grid-template-rows: repeat(4, minmax(0, 1fr));
+  gap: 5px;
+  overflow: visible;
+}
+
+.office-column.left {
+  left: 2.5%;
+}
+
+.office-column.right {
+  right: 2.5%;
+  left: auto;
+}
+
+.office-seat {
+  padding: 5px 8px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 6px;
+  overflow: hidden;
+}
+
+.office-seat-info {
+  min-width: 0;
+  flex: 1;
+}
+
+.office-seat-title {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  flex-wrap: nowrap;
+}
+
+.office-seat-title b {
+  font-size: clamp(10.5px, 0.92vw, 13px);
+  white-space: nowrap;
+}
+
+.office-minister-name {
+  color: #C93227;
+  font-weight: 700;
+  font-size: clamp(10.5px, 0.92vw, 13px);
+  white-space: nowrap;
+}
+
+.office-seat-title em {
+  font-style: normal;
+  padding: 0 4px;
+  border-radius: 2px;
+  background: rgba(46, 111, 94, 0.12);
+  color: #2E6F5E;
+  font-size: 10px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.office-seat small {
+  display: block;
+  margin-top: 2px;
+  color: #6B5844;
+  font-size: clamp(9.5px, 0.8vw, 11.5px);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.office-seat-actions {
+  display: flex;
+  gap: 4px;
+  flex-shrink: 0;
+}
+
+.office-seat-actions button {
+  min-height: 28px;
+  padding: 2px 7px;
+  font-size: clamp(9.5px, 0.8vw, 11.5px);
+}
+
+.office-seat-actions .appoint-btn {
+  background: rgba(201, 50, 39, 0.08);
+  border-color: rgba(201, 50, 39, 0.45);
+  color: #C93227;
+}
+
+.imperial-balance {
+  left: 2.5%;
+  right: 2.5%;
+  bottom: 2.5%;
+  top: 73.5%;
+  padding: 7px 11px;
+  display: grid;
+  grid-template-columns: 1.08fr 1fr;
+  gap: 12px;
+  overflow: hidden;
+}
+
+.balance-col {
+  display: grid;
+  align-content: start;
+  gap: 4px;
+  min-width: 0;
+}
+
+.balance-col > b {
+  font-size: clamp(10.5px, 0.9vw, 13px);
+  color: #221B15;
+}
+
+.faction-list {
+  display: grid;
+  gap: 3px;
+}
+
+.faction-row-line {
+  display: grid;
+  grid-template-columns: 64px 1fr 34px auto auto;
+  align-items: center;
+  gap: 5px;
+  font-size: clamp(9.5px, 0.82vw, 11.5px);
+}
+
+.faction-name {
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.faction-bar {
+  display: block;
+  height: 8px;
+  border-radius: 3px;
+  background: linear-gradient(90deg, #C93227 var(--power), rgba(168, 134, 78, 0.2) var(--power));
+}
+
+.faction-row-line em {
+  font-style: normal;
+  font-weight: 700;
+  color: #8A2B1D;
+  text-align: right;
+}
+
+.faction-row-line button {
+  min-height: 22px;
+  padding: 1px 6px;
+  font-size: 10px;
+}
+
+.family-row {
+  display: flex;
+  gap: 4px;
+  flex-wrap: wrap;
+}
+
+.family-row button {
+  min-height: 26px;
+  padding: 2px 7px;
+  font-size: clamp(9.5px, 0.8vw, 11px);
+}
+
+/* ---------- Jinyiwei Spatial Panel ---------- */
+.spy-shelves {
+  left: 4%;
+  top: 9%;
+  width: 60%;
+  height: 39%;
+  padding: 10px;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 7px;
+}
+
+.dossier {
+  min-height: 58px;
+  padding: 5px;
+  display: grid;
+  place-items: center;
+  text-align: center;
+  border: 1px solid rgba(168, 134, 78, 0.45);
+  font-size: 11px;
+}
+
+.dossier img {
+  width: 36px;
+  height: 32px;
+  object-fit: contain;
+}
+
+.dossier.is-selected {
+  border-color: #C93227;
+  background: #FFF6F4;
+}
+
+.dossier.is-shadow {
+  opacity: 0.55;
+  background: #F3EFE6;
+}
+
+.spy-desk {
+  left: 4%;
+  top: 51%;
+  width: 60%;
+  height: 43%;
+  padding: 12px 14px;
+  display: grid;
+  align-content: start;
+  gap: 7px;
+}
+
+.spy-desk p {
+  margin: 0;
+  font-size: clamp(11px, 0.95vw, 13.5px);
+  line-height: 1.5;
+}
+
+.seal-actions {
+  display: flex;
+  gap: 8px;
+}
+
+.seal-actions button {
+  flex: 1;
+  min-height: 48px;
+  background: #C93227;
+  border-color: #A12219;
+  color: #FAF8F2;
+}
+
+.seal-actions button small {
+  font-size: 10.5px;
+  opacity: 0.92;
+}
+
+.spy-notice {
+  padding: 5px 8px;
+  border-left: 3px solid #C93227;
+  background: rgba(201, 50, 39, 0.08);
+  color: #7D1D15;
+  font-size: 11.5px !important;
+  font-weight: 600;
+}
+
+.spy-dispatch {
+  left: 66%;
+  top: 9%;
+  width: 30%;
+  height: 85%;
+  padding: 10px 12px;
+  display: grid;
+  align-content: start;
+  gap: 6px;
+}
+
+.spy-target {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 6px;
+  align-items: center;
+  padding: 5px 0;
+  border-bottom: 1px dashed rgba(168, 134, 78, 0.35);
+  font-size: 12px;
+}
+
+.spy-target small {
+  color: #7D5C38;
+}
+
+.spy-frontier-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 5px;
+}
+
+/* ---------- 53 Cities Bright Regional Inspection ---------- */
+.city-inspection {
+  position: fixed;
+  inset: 0;
+  z-index: 96;
+  background: #FAF8F2;
+  display: grid;
+  place-items: center;
+}
+
+.city-inspection-stage {
+  position: relative;
+  width: min(100vw, calc(100vh * 1376 / 768));
+  aspect-ratio: 1376 / 768;
+  background: center / cover no-repeat;
+  overflow: hidden;
+  animation: city-push-in 280ms ease-out both;
+}
+
+.city-inspection-stage::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(ellipse at 50% 42%, transparent 45%, rgba(34, 27, 21, 0.16) 100%);
+}
+
+@keyframes city-push-in {
+  from {
+    opacity: 0;
+    transform: scale(1.03);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.city-register {
+  position: absolute;
+  z-index: 3;
+  left: 0;
+  right: 0;
+  top: 0;
+  min-height: 44px;
+  display: flex;
+  align-items: center;
+  gap: clamp(6px, 0.9vw, 12px);
+  padding: 6px 2%;
+  background: rgba(250, 248, 242, 0.95);
+  border-bottom: 1px solid rgba(168, 134, 78, 0.5);
+  color: #221B15;
+  font-size: 13px;
+  white-space: nowrap;
+  overflow: hidden;
+}
+
+.city-faction-pill {
+  flex-shrink: 0;
+  font-style: normal;
+  font-weight: 700;
+  font-size: 11px;
+  padding: 2px 7px;
+  border-radius: 2px;
+}
+
+.city-faction-pill.is-ming {
+  background: #C93227;
+  color: #FAF8F2;
+}
+
+.city-faction-pill.is-foreign {
+  background: #2C4356;
+  color: #FAF8F2;
+}
+
+.city-register > strong {
+  font-size: 16px;
+  color: #221B15;
+  flex-shrink: 0;
+}
+
+.city-register > span {
+  color: #5C4934;
+  font-size: clamp(11px, 1vw, 14px);
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.city-register i {
+  font-style: normal;
+  font-size: 12px;
+  font-weight: 600;
+  color: #8A2B1D;
+  flex-shrink: 0;
+}
+
+.city-register .city-war-link {
+  margin-left: auto;
+  min-height: 32px;
+  padding: 3px 10px;
+  border: 1px solid rgba(201, 50, 39, 0.5);
+  border-radius: 3px;
+  background: rgba(201, 50, 39, 0.08);
+  color: #C93227;
+  font: 600 12px "Imperial Song", "Songti SC", serif;
+  cursor: pointer;
+}
+
+.city-register .city-back {
+  margin-left: 6px;
+  min-height: 34px;
+  padding: 4px 12px;
+  border: 1px solid rgba(168, 134, 78, 0.6);
+  border-radius: 3px;
+  background: #FFFFFF;
+  color: #221B15;
+  font: 600 12px "Imperial Song", "Songti SC", serif;
+  cursor: pointer;
+}
+
+.city-register > i + .city-back {
+  margin-left: auto;
+}
+
+.city-gate {
+  position: absolute;
+  z-index: 30;
+  left: 50%;
+  bottom: 7%;
+  display: flex;
+  gap: clamp(12px, 1.8vw, 26px);
+  transform: translateX(-50%);
+  align-items: end;
+}
+
+.city-portal {
+  width: clamp(168px, 17vw, 240px);
+  min-height: 118px;
+  padding: 14px 14px;
+  border: 1px solid rgba(168, 134, 78, 0.65);
+  border-top: 3px solid #C93227;
+  border-radius: 4px;
+  background: rgba(250, 248, 242, 0.95);
+  color: #221B15;
+  font: inherit;
+  box-shadow: 0 10px 24px rgba(34, 27, 21, 0.18);
+  cursor: pointer;
+  transition: transform 150ms ease, box-shadow 150ms ease, border-color 150ms ease;
+}
+
+.city-portal:hover {
+  transform: translateY(-2px);
+  border-color: #C93227;
+  box-shadow: 0 14px 28px rgba(34, 27, 21, 0.24);
+}
+
+.city-portal b {
+  display: block;
+  font-size: clamp(18px, 1.7vw, 24px);
+  color: #C93227;
+}
+
+.city-portal small {
+  display: block;
+  margin-top: 6px;
+  color: #3D3126;
+  font-size: 12.5px;
+}
+
+.city-subscene {
+  position: absolute;
+  inset: 0;
+  z-index: 30;
+  pointer-events: none;
+}
+
+.city-subscene-copy {
+  pointer-events: auto;
+  position: absolute;
+  left: 3.5%;
+  bottom: 5.5%;
+  width: min(410px, 31vw);
+  padding: 14px 16px;
+  background: rgba(250, 248, 242, 0.95);
+  border: 1px solid rgba(168, 134, 78, 0.65);
+  border-top: 3px solid #C93227;
+  border-radius: 4px;
+  color: #221B15;
+  box-shadow: 0 12px 28px rgba(34, 27, 21, 0.22);
+}
+
+.city-subscene-nav {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 8px;
+}
+
+.city-subscene-nav .city-switch {
+  flex: 0 0 auto;
+  min-height: 30px;
+  padding: 3px 8px;
+  border: 1px solid rgba(168, 134, 78, 0.55);
+  border-radius: 3px;
+  background: #FFFFFF;
+  color: #5C4934;
+  font: 600 11.5px "Imperial Song", "Songti SC", serif;
+  cursor: pointer;
+}
+
+.city-subscene-nav nav {
+  display: flex;
+  gap: 4px;
+  min-width: 0;
+  flex: 1;
+}
+
+.city-subscene-nav nav button {
+  flex: 1;
+  min-width: 0;
+  min-height: 30px;
+  padding: 3px 5px;
+  border: 1px solid rgba(168, 134, 78, 0.45);
+  border-radius: 3px;
+  background: #F6F2E8;
+  color: #3D3126;
+  font: 600 11.5px "Imperial Song", "Songti SC", serif;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.city-subscene-nav nav button.is-active {
+  background: #FFFFFF;
+  border-color: #C93227;
+  color: #C93227;
+}
+
+.city-subscene-copy h2 {
+  margin: 0 0 3px;
+  font-size: 19px;
+  color: #221B15;
+}
+
+.city-subscene-copy > p {
+  margin: 0 0 8px;
+  font-size: 12px;
+  color: #6B5844;
+}
+
+.city-action-btn {
+  display: grid;
+  gap: 2px;
+  width: 100%;
+  margin: 6px 0;
+  padding: 8px 10px;
+  text-align: left;
+  border: 1px solid rgba(168, 134, 78, 0.6);
+  border-radius: 3px;
+  background: #FFFFFF;
+  color: #221B15;
+  font: inherit;
+  cursor: pointer;
+  transition: border-color 140ms ease, transform 140ms ease;
+}
+
+.city-action-btn:hover:not(:disabled) {
+  border-color: #C93227;
+  transform: translateY(-1px);
+}
+
+.city-action-btn:disabled {
+  opacity: 0.62;
+  background: #F4F0E6;
+  cursor: not-allowed;
+}
+
+.city-action-title {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 6px;
+  font-weight: 700;
+  font-size: 13.5px;
+  color: #221B15;
+}
+
+.city-action-title em {
+  font-style: normal;
+  font-size: 10.5px;
+  color: #8A2B1D;
+}
+
+.city-action-spec {
+  display: block;
+  font-size: 11px;
+  color: #7D4E24;
+  line-height: 1.3;
+}
+
+.city-subscene-copy aside {
+  margin-top: 8px;
+  padding: 7px 10px;
+  border-left: 3px solid #2E6F5E;
+  background: rgba(46, 111, 94, 0.08);
+  color: #1F4E42;
+  font-size: 12px;
+  line-height: 1.45;
+  font-weight: 600;
+}
+
+.city-subscene-copy aside.is-err {
+  border-left-color: #C93227;
+  background: rgba(201, 50, 39, 0.08);
+  color: #8A2B1D;
+}
+
+@media (max-height: 430px) {
+  .spatial-stage {
+    width: 100%;
+  }
+
+  .spatial-close {
+    min-width: 64px;
+    min-height: 28px;
+    padding: 2px 8px;
+    font-size: 10.5px;
+  }
+
+  .imperial-fiscal {
+    padding: 4px 8px;
+  }
+
+  .office-seat {
+    padding: 2px 5px;
+  }
+
+  .office-seat-actions button {
+    min-height: 22px;
+    padding: 1px 5px;
+    font-size: 9px;
+  }
+
+  .imperial-balance {
+    padding: 4px 7px;
+    gap: 6px;
+  }
+
+  .family-row button {
+    min-height: 20px;
+    padding: 1px 5px;
+    font-size: 9px;
+  }
+
+  .city-inspection-stage {
+    width: 100vw;
+    height: 100vh;
+    aspect-ratio: auto;
+    background-size: cover;
+    background-position: center;
+  }
+
+  .city-register {
+    min-height: 32px;
+    padding: 3px 1.2%;
+    gap: 5px;
+    font-size: 10px;
+  }
+
+  .city-faction-pill {
+    font-size: 9px;
+    padding: 1px 5px;
+  }
+
+  .city-register > strong {
+    font-size: 12.5px;
+  }
+
+  .city-register > span,
+  .city-register i {
+    font-size: 9.5px;
+  }
+
+  .city-register .city-war-link,
+  .city-register .city-back {
+    min-height: 24px;
+    padding: 1px 7px;
+    font-size: 9.5px;
+  }
+
+  .city-gate {
+    bottom: 4%;
+    gap: 8px;
+  }
+
+  .city-portal {
+    width: 146px;
+    min-height: 82px;
+    padding: 7px 9px;
+  }
+
+  .city-portal b {
+    font-size: 15px;
+  }
+
+  .city-portal small {
+    font-size: 9.5px;
+    margin-top: 2px;
+  }
+
+  /* Compact 36vw bottom-left card on 867x390 so >64% of the bright gongbi city scene shines unobstructed */
+  .city-subscene-copy {
+    left: 10px;
+    bottom: 8px;
+    width: clamp(296px, 36vw, 326px);
+    padding: 6px 9px;
+  }
+
+  .city-subscene-nav {
+    gap: 3px;
+    margin-bottom: 4px;
+  }
+
+  .city-subscene-nav .city-switch,
+  .city-subscene-nav nav button {
+    min-height: 22px;
+    padding: 1px 4px;
+    font-size: 9.5px;
+  }
+
+  .city-subscene-copy h2 {
+    font-size: 14.5px;
+    margin: 0 0 1px;
+  }
+
+  .city-subscene-copy > p {
+    font-size: 10px;
+    margin: 0 0 4px;
+  }
+
+  .city-action-btn {
+    margin: 3px 0;
+    padding: 4px 7px;
+    gap: 1px;
+  }
+
+  .city-action-title {
+    font-size: 10.5px;
+  }
+
+  .city-action-spec {
+    font-size: 9px;
+  }
+
+  .city-subscene-copy aside {
+    margin-top: 4px;
+    padding: 3px 6px;
+    font-size: 9.5px;
+  }
+}

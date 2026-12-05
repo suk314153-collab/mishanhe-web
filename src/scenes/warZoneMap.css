@@ -245,3 +245,52 @@
 .wz-history-targets button:hover{border-color:#C93227;color:#C93227}
 .wz-history-targets button.is-close{margin-left:auto;color:#8a2b1d}
 @media(max-height:430px){.wz-history-slip{left:max(10px,env(safe-area-inset-left));top:66px;transform:none;max-width:min(340px,46vw)}.wz-history-trigger{min-height:28px;padding:3px 7px;gap:5px;font-size:10px}.wz-history-seal,.wz-history-badge{font-size:9px}.wz-history-drop{padding:6px 8px}.wz-history-drop p{margin:0 0 5px;font-size:10px;line-height:1.35}.wz-history-targets button{min-height:24px;padding:2px 6px;font-size:10px}}
+
+/* Bright Xuan-paper unified HUD controls on strategic map */
+.wz-filter {
+  background: rgba(250, 248, 242, 0.94) !important;
+  border: 1px solid rgba(168, 134, 78, 0.6) !important;
+  border-radius: 3px;
+  box-shadow: 0 4px 14px rgba(34, 27, 21, 0.16) !important;
+}
+.wz-filter button {
+  color: #3D3126 !important;
+}
+.wz-filter button.is-active {
+  color: #C93227 !important;
+  border-color: #C93227 !important;
+  background: rgba(201, 50, 39, 0.1) !important;
+}
+.wz-tension,
+.wz-focus-entry {
+  background: rgba(250, 248, 242, 0.94);
+  border: 1px solid rgba(168, 134, 78, 0.65);
+  border-radius: 3px;
+  box-shadow: 0 4px 14px rgba(34, 27, 21, 0.16);
+  color: #221B15;
+}
+.wz-focus-entry {
+  border-left: 3px solid #C93227;
+  color: #9E241B;
+}
+.wz-tension:hover,
+.wz-focus-entry:hover {
+  border-color: #C93227;
+  background: #FFFFFF;
+}
+.wz-city-pills button {
+  min-width: 68px !important;
+  min-height: 36px !important;
+  padding: 4px 10px !important;
+  border: 1px solid rgba(168, 134, 78, 0.65) !important;
+  border-radius: 3px !important;
+  background: rgba(250, 248, 242, 0.96) !important;
+  color: #221B15 !important;
+  font: 600 12px "Imperial Song", "Songti SC", serif !important;
+  box-shadow: 0 5px 14px rgba(34, 27, 21, 0.22) !important;
+}
+.wz-city-pills button:nth-child(2) {
+  background: #C93227 !important;
+  border-color: #A12219 !important;
+  color: #FAF8F2 !important;
+}

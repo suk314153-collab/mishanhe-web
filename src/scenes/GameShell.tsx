@@ -11,7 +11,7 @@ export default function GameShell() {
   const [save, setSave] = useState(loadCampaignSave());
   const [campaignKey, setCampaignKey] = useState(0);
   return screen === 'title'
-    ? <TitleScreen hasSave={hasCampaignSave()} onStart={() => { setSave(null); setScreen(new URLSearchParams(window.location.search).has('skipPrologue') || hasSeenPrologue() ? 'map' : 'prologue'); }} onContinue={() => { const candidate = loadCampaignSave(); try { if (candidate) restoreCampaign(candidate); setSave(candidate); } catch { clearCampaignSave(); setSave(null); } setScreen('map'); }} />
+    ? <TitleScreen hasSave={hasCampaignSave()} onStart={() => { setSave(null); setCampaignKey(k => k + 1); setScreen(new URLSearchParams(window.location.search).has('skipPrologue') || hasSeenPrologue() ? 'map' : 'prologue'); }} onContinue={() => { const candidate = loadCampaignSave(); try { if (candidate) restoreCampaign(candidate); setSave(candidate); } catch { clearCampaignSave(); setSave(null); } setCampaignKey(k => k + 1); setScreen('map'); }} />
     : screen === 'prologue'
       ? <OpeningPrologue onDone={() => { setEnterCourt(true); setScreen('map'); }} />
       : <WarZoneMap key={campaignKey} initialSave={save} startInCourt={enterCourt} onRestart={() => { clearCampaignSave(); setSave(null); setCampaignKey(k => k + 1); }} onExitToTitle={() => { setSave(loadCampaignSave()); setScreen('title'); }} />;

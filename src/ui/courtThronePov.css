@@ -1,58 +1,369 @@
-﻿.throne-scene{position:fixed;inset:0;z-index:150;background:#18232a;color:#f8f2e5;font-family:"Imperial Song","Songti SC",serif}
-.throne-stage{position:absolute;left:50%;top:50%;width:max(100vw,calc(100vh * 1376 / 768));height:max(100vh,calc(100vw * 768 / 1376));transform:translate(-50%,-50%);overflow:hidden}
-.throne-background{position:absolute;inset:0;background:#283f42 center/cover no-repeat;background-image:linear-gradient(120deg,rgba(9,20,26,.35),rgba(250,224,159,.12)),url('/assets/court_throne_pov.jpg')}
-.throne-seat{position:absolute;z-index:2;width:clamp(72px,12vw,171px);height:clamp(130px,32vh,386px);border:0;background:transparent;color:#f9e8b7;transform:translate(-50%,-100%) scale(var(--s));transform-origin:bottom center;cursor:pointer}
-.minister-sprite{width:100%;height:100%;object-fit:contain;object-position:bottom}
-.throne-seat.is-right .minister-sprite{transform:scaleX(-1)}
-.throne-seat span{position:absolute;bottom:13%;left:50%;padding:8px 4px;background:rgba(27,29,27,.9);border:1px solid rgba(226,160,63,.7);writing-mode:vertical-rl;font-size:clamp(10px,1.2vw,16px);letter-spacing:.08em;transform:translateX(-50%)}
-.throne-seat.is-empty{opacity:0;pointer-events:none}
-.throne-speaker{position:absolute;z-index:4;left:50%;top:72%;width:18%;height:38%;transform:translate(-50%,-100%);pointer-events:none}
-.throne-retreat{position:fixed;z-index:30;right:3vw;top:12px;min-width:96px;min-height:48px;border:1px solid rgba(212,175,106,.55);background:rgba(18,14,11,.84);backdrop-filter:blur(4px);color:#f6ecd8;font:inherit;cursor:pointer}
-.throne-scroll{position:fixed;z-index:30;left:16vw;right:16vw;top:12px;max-height:44vh;overflow-y:auto;padding:clamp(14px,2vw,28px) clamp(24px,5vw,72px);background:rgba(18,14,11,.84);backdrop-filter:blur(4px);border:1px solid rgba(212,175,106,.38);color:#f6ecd8;box-shadow:0 12px 30px rgba(0,0,0,.36);clip-path:polygon(1% 0,99% 1%,100% 98%,2% 100%,0 12%)}
-.throne-scroll{scrollbar-width:thin;scrollbar-color:rgba(212,175,106,.4) transparent}
-.throne-scroll::-webkit-scrollbar{width:6px}
-.throne-scroll::-webkit-scrollbar-thumb{background:rgba(212,175,106,.4);border-radius:4px}
-.throne-scroll::-webkit-scrollbar-track{background:transparent}
-.throne-scroll h2{margin:0;color:#e4c078}
-.throne-scroll p{line-height:1.6}
-.throne-scroll button{min-height:42px;margin:3px;border:1px solid rgba(212,175,106,.55);background:rgba(66,45,24,.7);color:#f6ecd8;font:inherit;cursor:pointer}
-.throne-scroll .scroll-close{float:right;background:rgba(92,58,26,.82)}
-.edict{display:flex;gap:8px}
-.pure-dialogue{position:fixed;inset:0;z-index:202;cursor:pointer}
-.pure-dialogue-line{position:absolute;left:50%;bottom:5%;width:min(74vw,760px);transform:translateX(-50%);padding:18px 38px;background:rgba(8,13,16,.76);border:1px solid rgba(226,160,63,.75);color:#faf7f0;text-align:center;box-shadow:0 8px 22px rgba(0,0,0,.36)}
-.pure-dialogue-line small{color:#e2a03f}
-.pure-dialogue-line p{margin:8px 0;font-size:clamp(16px,2vw,25px);line-height:1.6}
-.pure-dialogue-line i{font-size:12px;color:#cad6d2}
-.pure-dialogue-skip{position:absolute;right:4%;top:4%;border:0;background:transparent;color:#f6ecd8;font:inherit;cursor:pointer}
-@media(max-height:430px){.throne-scroll{top:12px;max-height:46vh;padding:8px 12px;font-size:12px}
-.throne-scroll h2{font-size:17px}
-.throne-seat span{padding:4px 2px}
-.pure-dialogue-line{bottom:3%;padding:9px 28px}
-.pure-dialogue-line p{margin:3px 0;font-size:14px}
+.throne-scene {
+  position: fixed;
+  inset: 0;
+  z-index: 150;
+  background: #FAF8F2;
+  color: #221B15;
+  font-family: "Imperial Song", "Songti SC", SimSun, serif;
 }
 
-/* Court memorials are warm paper slips, not dark web cards. */
-.throne-scroll,.throne-retreat{background:rgba(246,238,222,.94);border-color:rgba(138,108,66,.48);color:#261e17;box-shadow:0 10px 28px rgba(44,53,57,.16)}.throne-scroll h2{color:#261e17}.throne-scroll button{background:#e6f2f1;border-color:rgba(46,86,75,.48);color:#261e17}.throne-scroll .scroll-close{background:rgba(246,238,222,.75);color:#8c2d19}.pure-dialogue-line{background:rgba(246,238,222,.94);border-color:rgba(138,108,66,.48);color:#261e17}.pure-dialogue-line small{color:#8c2d19}
+.throne-scene::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 20;
+  pointer-events: none;
+  background: linear-gradient(180deg, rgba(250, 248, 242, 0.08), transparent 28%, rgba(34, 27, 21, 0.06));
+}
 
-.throne-seat span{bottom:14%;left:calc(100% + 7px);padding:7px 4px;transform:none}
-.throne-seat.is-right span{left:auto;right:calc(100% + 7px)}
-.throne-ledger{margin:0;pointer-events:none;position:fixed;z-index:88;left:50%;top:10px;transform:translateX(-50%);padding:5px 18px;border-top:1px solid rgba(212,175,106,.62);border-bottom:1px solid rgba(212,175,106,.35);background:rgba(18,14,11,.78);color:#e8d3a2;font:600 clamp(10px,1vw,14px) "Imperial Song","Songti SC",serif;letter-spacing:.12em;white-space:nowrap}
-.throne-scroll{top:4%;height:60%;max-height:60vh}
+.throne-stage {
+  position: absolute;
+  z-index: 10;
+  left: 50%;
+  top: 50%;
+  width: max(100vw, calc(100vh * 1376 / 768));
+  height: max(100vh, calc(100vw * 768 / 1376));
+  transform: translate(-50%, -50%);
+  overflow: hidden;
+}
 
-.throne-scroll{top:4%;height:56%;max-height:504px;pointer-events:auto}
-.throne-scene:before{content:"";position:absolute;inset:0;z-index:20;pointer-events:none;background:linear-gradient(180deg,rgba(5,8,9,.08),transparent 32%,rgba(4,6,6,.16))}
-.throne-stage{z-index:10}
-.throne-scroll{z-index:50}
-.throne-nav{position:fixed;z-index:90;right:3vw;top:12px;display:flex;gap:8px}
-.throne-nav button{min-width:112px;min-height:48px;border:1px solid rgba(212,175,106,.55);background:rgba(18,14,11,.88);color:#f6ecd8;font:inherit;cursor:pointer}
-.throne-retreat{display:none}
-.throne-speaker{z-index:30}
-.throne-seat{z-index:30}
+.throne-background {
+  position: absolute;
+  inset: 0;
+  background: #FAF8F2 center / cover no-repeat;
+  background-image: url('/assets/court_throne_bright.jpg');
+}
+
+/* Tight wrapper with pointer-events: none prevents front-row bounding boxes from stealing clicks from row 2/3/4 ministers */
+.throne-seat {
+  position: absolute;
+  width: clamp(72px, 12vw, 171px);
+  height: clamp(130px, 32vh, 386px);
+  transform: translate(-50%, -100%) scale(var(--s));
+  transform-origin: bottom center;
+  pointer-events: none;
+}
+
+.throne-seat.is-empty {
+  opacity: 0;
+  visibility: hidden;
+}
+
+.throne-seat-art {
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  transition: transform 150ms ease, filter 150ms ease;
+}
+
+.throne-seat:has(.throne-seat-hit:hover, .throne-seat-tag:hover) .throne-seat-art {
+  transform: translateY(-3px);
+  filter: drop-shadow(0 0 8px rgba(201, 50, 39, 0.38));
+}
+
+.throne-seat-hit {
+  position: absolute;
+  top: 3%;
+  left: 32%;
+  width: 36%;
+  height: 14%;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+  pointer-events: auto;
+}
+
+.minister-sprite {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: bottom;
+  pointer-events: none;
+}
+
+.throne-seat.is-right .minister-sprite {
+  transform: scaleX(-1);
+}
+
+.throne-seat-tag {
+  position: absolute;
+  top: 43%;
+  left: 66%;
+  z-index: 5;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 3px 7px;
+  background: rgba(250, 248, 242, 0.96);
+  border: 1px solid rgba(168, 134, 78, 0.65);
+  border-radius: 3px;
+  box-shadow: 0 3px 10px rgba(34, 27, 21, 0.16);
+  color: #221B15;
+  font: inherit;
+  font-size: clamp(10px, 0.95vw, 13px);
+  line-height: 1.15;
+  white-space: nowrap;
+  cursor: pointer;
+  pointer-events: auto;
+  transition: border-color 140ms ease, transform 140ms ease, background 140ms ease;
+}
+
+.throne-seat.is-right .throne-seat-tag {
+  left: auto;
+  right: 66%;
+}
+
+.throne-seat-tag em {
+  font-style: normal;
+  padding: 1px 4px;
+  background: #C93227;
+  color: #FAF8F2;
+  border-radius: 2px;
+  font-size: 0.88em;
+  font-weight: 700;
+}
+
+.throne-seat-tag b {
+  font-weight: 700;
+  letter-spacing: 0.03em;
+}
+
+.throne-seat-tag:hover {
+  border-color: #C93227;
+  background: #FFFFFF;
+  transform: translateY(-1px);
+}
+
+.throne-speaker {
+  position: absolute;
+  z-index: 44;
+  left: 50%;
+  top: 76%;
+  width: 17%;
+  height: 36%;
+  transform: translate(-50%, -100%);
+  pointer-events: none;
+  filter: drop-shadow(0 8px 16px rgba(34, 27, 21, 0.25));
+}
+
+.throne-ledger {
+  margin: 0;
+  pointer-events: none;
+  position: fixed;
+  z-index: 88;
+  left: max(14px, 2vw);
+  top: 10px;
+  padding: 6px 14px;
+  border: 1px solid rgba(168, 134, 78, 0.55);
+  border-left: 3px solid #C93227;
+  background: rgba(250, 248, 242, 0.95);
+  box-shadow: 0 4px 14px rgba(34, 27, 21, 0.12);
+  color: #221B15;
+  font: 600 clamp(11px, 1vw, 14px) "Imperial Song", "Songti SC", serif;
+  letter-spacing: 0.05em;
+  white-space: nowrap;
+}
+
+.throne-ledger b {
+  color: #9E241B;
+}
+
+.throne-nav {
+  position: fixed;
+  z-index: 90;
+  right: max(14px, 2vw);
+  top: 10px;
+  display: flex;
+  gap: 8px;
+}
+
+.throne-nav button {
+  min-width: 86px;
+  min-height: 36px;
+  padding: 4px 13px;
+  border: 1px solid rgba(168, 134, 78, 0.6);
+  border-radius: 3px;
+  background: rgba(250, 248, 242, 0.95);
+  box-shadow: 0 4px 12px rgba(34, 27, 21, 0.12);
+  color: #221B15;
+  font: 600 13px "Imperial Song", "Songti SC", serif;
+  letter-spacing: 0.05em;
+  cursor: pointer;
+  transition: border-color 150ms ease, color 150ms ease, transform 150ms ease;
+}
+
+.throne-nav button.is-primary {
+  background: #C93227;
+  border-color: #A12219;
+  color: #FAF8F2;
+}
+
+.throne-nav button:hover {
+  border-color: #C93227;
+  transform: translateY(-1px);
+}
+
+/* Compact Xuan-paper memorial positioned cleanly above the kneeling speaker (never slicing his head!) */
+.throne-scroll {
+  position: fixed;
+  z-index: 60;
+  left: 50%;
+  top: 54px;
+  transform: translateX(-50%);
+  width: min(680px, 76vw);
+  max-height: 33vh;
+  overflow-y: auto;
+  padding: 14px 22px 16px;
+  background: rgba(250, 248, 242, 0.97);
+  border: 1px solid rgba(168, 134, 78, 0.65);
+  border-top: 3px solid #C93227;
+  border-radius: 4px;
+  color: #221B15;
+  box-shadow: 0 14px 34px rgba(34, 27, 21, 0.22);
+  pointer-events: auto;
+}
+
+.throne-scroll-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 12px;
+  margin-bottom: 6px;
+}
+
+.throne-scroll-head small {
+  display: block;
+  color: #8A5A2B;
+  font-size: 11px;
+  letter-spacing: 0.08em;
+}
+
+.throne-scroll h2 {
+  margin: 2px 0 0;
+  color: #221B15;
+  font-size: clamp(17px, 1.5vw, 22px);
+}
+
+.throne-scroll-body {
+  margin: 6px 0 10px;
+  font-size: clamp(13px, 1.05vw, 15px);
+  line-height: 1.55;
+  color: #362B22;
+}
+
+.throne-scroll .scroll-close {
+  flex: 0 0 auto;
+  min-height: 32px;
+  padding: 4px 10px;
+  border: 1px solid rgba(201, 50, 39, 0.45);
+  border-radius: 3px;
+  background: rgba(201, 50, 39, 0.08);
+  color: #C93227;
+  font: 600 12px "Imperial Song", "Songti SC", serif;
+  cursor: pointer;
+}
+
+.edict {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.edict button {
+  min-height: 38px;
+  padding: 6px 14px;
+  border: 1px solid rgba(168, 134, 78, 0.65);
+  border-radius: 3px;
+  background: #FAF8F2;
+  color: #221B15;
+  font: 600 13px "Imperial Song", "Songti SC", serif;
+  cursor: pointer;
+  transition: border-color 140ms ease, background 140ms ease, transform 140ms ease;
+}
+
+.edict button.is-primary {
+  background: #C93227;
+  border-color: #A12219;
+  color: #FAF8F2;
+}
+
+.edict button:hover {
+  border-color: #C93227;
+  transform: translateY(-1px);
+}
+
+.throne-scroll-receipt {
+  margin: 8px 0 0;
+  padding: 6px 10px;
+  border-left: 3px solid #C93227;
+  background: rgba(201, 50, 39, 0.07);
+  color: #7D1D15;
+  font-size: 12.5px;
+  font-weight: 600;
+}
+
+.pure-dialogue {
+  position: fixed;
+  inset: 0;
+  z-index: 202;
+  cursor: pointer;
+}
+
+.pure-dialogue-line {
+  position: absolute;
+  left: 50%;
+  bottom: 5%;
+  width: min(80vw, 820px);
+  transform: translateX(-50%);
+  padding: 18px 34px;
+  background: rgba(250, 248, 242, 0.95);
+  border: 1px solid rgba(168, 134, 78, 0.65);
+  border-top: 3px solid #C93227;
+  border-radius: 4px;
+  color: #221B15;
+  text-align: center;
+  box-shadow: 0 14px 36px rgba(12, 10, 8, 0.42);
+}
+
+.pure-dialogue-line small {
+  display: block;
+  color: #C93227;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  font-size: 12.5px;
+}
+
+.pure-dialogue-line p {
+  margin: 9px 0;
+  font-size: clamp(16px, 1.75vw, 22px);
+  line-height: 1.65;
+  color: #221B15;
+}
+
+.pure-dialogue-line i {
+  font-size: 12px;
+  font-style: normal;
+  color: #6E5D4B;
+}
+
+.pure-dialogue-skip {
+  position: absolute;
+  right: 3%;
+  top: 3.5%;
+  min-height: 36px;
+  padding: 6px 14px;
+  border: 1px solid rgba(250, 248, 242, 0.55);
+  border-radius: 3px;
+  background: rgba(24, 19, 15, 0.72);
+  color: #FAF8F2;
+  font: 600 13px "Imperial Song", "Songti SC", serif;
+  cursor: pointer;
+}
 
 .throne-scene:has(.throne-office-speaker) > .spatial-panel {
   padding-bottom: max(112px, env(safe-area-inset-bottom));
 }
-
 
 .throne-office-speaker {
   position: absolute;
@@ -65,45 +376,77 @@
   pointer-events: none;
 }
 
-/* First-beat bright court skin: the painted hall stays luminous and all paper controls share one material. */
-.throne-scene{background:#FAF8F2;color:#221B15}
-.throne-background{background:#FAF8F2 center/cover no-repeat;background-image:url('/assets/court_throne_bright.jpg')}
-.throne-seat span{top:43%;bottom:auto;left:66%;right:auto;padding:3px 6px;background:rgba(250,248,242,.94);border-color:rgba(168,134,78,.45);color:#221B15;writing-mode:horizontal-tb;white-space:nowrap;font-size:clamp(9px,1vw,13px);line-height:1.15;letter-spacing:.04em;transform:none}
-.throne-seat.is-right span{left:auto;right:66%}
-.throne-scene:before{background:linear-gradient(180deg,rgba(255,255,255,.04),transparent 32%,rgba(255,255,255,.04))}
-.throne-ledger,.throne-nav button{background:rgba(250,248,242,.94);border-color:rgba(168,134,78,.45);color:#221B15}
-.throne-nav{right:max(14px,2vw);top:10px}
-.throne-nav button{min-width:80px;min-height:36px;padding:4px 12px;font-size:13px;letter-spacing:.06em}
-.throne-scroll{overflow:visible;background:rgba(250,248,242,.94);border-color:rgba(168,134,78,.45);color:#221B15}.throne-scroll h2{color:#221B15}.throne-scroll button{background:#FAF8F2;border-color:rgba(168,134,78,.45);color:#221B15}.throne-scroll .scroll-close{color:#C93227}
-
-
 @media (max-height: 430px) {
   .throne-ledger {
-    left: max(10px, env(safe-area-inset-left));
-    top: 8px;
-    transform: none;
-    padding: 4px 10px;
-    font-size: 11px;
-    letter-spacing: 0.04em;
+    left: max(8px, env(safe-area-inset-left));
+    top: 6px;
+    padding: 3px 9px;
+    font-size: 10.5px;
+    letter-spacing: 0.02em;
   }
+
   .throne-nav {
-    right: max(10px, env(safe-area-inset-right));
-    top: 8px;
+    right: max(8px, env(safe-area-inset-right));
+    top: 6px;
+    gap: 5px;
   }
+
   .throne-nav button {
-    min-width: 68px;
+    min-width: 62px;
+    min-height: 28px;
+    padding: 2px 8px;
+    font-size: 10.5px;
+  }
+
+  .throne-seat-tag {
+    padding: 2px 5px;
+    font-size: 9.5px;
+  }
+
+  .throne-scroll {
+    top: 38px;
+    width: min(600px, 88vw);
+    max-height: 44vh;
+    padding: 8px 12px 10px;
+  }
+
+  .throne-scroll h2 {
+    font-size: 14.5px;
+  }
+
+  .throne-scroll-body {
+    margin: 4px 0 6px;
+    font-size: 11.5px;
+    line-height: 1.4;
+  }
+
+  .edict {
+    gap: 5px;
+  }
+
+  .edict button {
     min-height: 28px;
     padding: 3px 9px;
     font-size: 11px;
   }
 
+  .pure-dialogue-line {
+    bottom: 3%;
+    width: 90vw;
+    padding: 9px 18px;
+  }
+
+  .pure-dialogue-line p {
+    margin: 4px 0;
+    font-size: 13.5px;
+    line-height: 1.45;
+  }
 
   .throne-scene:has(.throne-office-speaker) > .spatial-panel {
     padding-bottom: max(52px, env(safe-area-inset-bottom));
   }
 
-
-  .throne-office-speaker { height: 56px; }
-
+  .throne-office-speaker {
+    height: 56px;
+  }
 }
-
