@@ -1,0 +1,606 @@
+.grand-cases-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 120;
+  background: rgba(20, 15, 10, 0.58);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 14px;
+  font-family: "Imperial Song", "Songti SC", "Noto Serif SC", serif;
+}
+
+.grand-cases-stage {
+  width: min(1440px, 97vw);
+  height: min(840px, 95vh);
+  background-size: cover;
+  background-position: center;
+  border-radius: 8px;
+  box-shadow: 0 22px 60px rgba(12, 9, 6, 0.55);
+  padding: 14px;
+  display: flex;
+}
+
+.grand-cases-paper {
+  flex: 1;
+  background: rgba(250, 248, 242, 0.96);
+  border-top: 4px solid #c93227;
+  border-radius: 6px;
+  padding: 14px 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  color: #221b15;
+  overflow: hidden;
+}
+
+.gc-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-shrink: 0;
+}
+
+.gc-chain-tabs {
+  display: flex;
+  gap: 6px;
+  flex-wrap: nowrap;
+}
+
+.gc-chain-tab {
+  padding: 5px 11px;
+  white-space: nowrap;
+  background: #f3ede0;
+  border: 1px solid rgba(168, 136, 92, 0.45);
+  border-radius: 4px;
+  text-align: left;
+  cursor: pointer;
+  font-family: inherit;
+  color: #3d3024;
+}
+
+.gc-chain-tab:disabled {
+  opacity: 0.52;
+  cursor: not-allowed;
+}
+
+.gc-chain-tab small {
+  display: block;
+  font-size: 11px;
+  color: #7c634b;
+}
+
+.gc-chain-tab b {
+  font-size: 13.5px;
+}
+
+.gc-chain-tab.is-done {
+  border-color: #2e6f5e;
+  background: rgba(46, 111, 94, 0.1);
+}
+
+.gc-chain-tab.is-done small {
+  color: #2e6f5e;
+  font-weight: 700;
+}
+
+.gc-chain-tab.is-active {
+  background: #c93227;
+  border-color: #c93227;
+  color: #faf8f2;
+}
+
+.gc-chain-tab.is-active small {
+  color: rgba(250, 248, 242, 0.88);
+}
+
+.gc-treasury-chip {
+  display: inline-flex;
+  gap: 14px;
+  padding: 6px 13px;
+  background: #fffdf8;
+  border: 1px solid rgba(168, 136, 92, 0.4);
+  border-radius: 4px;
+  font-size: 13px;
+}
+
+.gc-treasury-chip b {
+  color: #8f241c;
+}
+
+.gc-close-btn {
+  padding: 7px 14px;
+  background: #c93227;
+  color: #faf8f2;
+  border: 0;
+  border-radius: 4px;
+  font: 700 13px "Imperial Song", "Songti SC", serif;
+  cursor: pointer;
+}
+
+.gc-title-banner {
+  display: grid;
+  grid-template-columns: 1.55fr 1fr;
+  gap: 14px;
+  padding: 10px 14px;
+  background: #fffdf8;
+  border: 1px solid rgba(168, 136, 92, 0.36);
+  border-radius: 5px;
+  flex-shrink: 0;
+}
+
+.gc-season-pill {
+  display: inline-block;
+  padding: 2px 8px;
+  border-radius: 3px;
+  background: rgba(201, 50, 39, 0.12);
+  color: #b1281e;
+  font-size: 11.5px;
+  font-weight: 700;
+  margin-bottom: 3px;
+}
+
+.gc-title-banner h2 {
+  margin: 0 0 4px;
+  font-size: 20px;
+  color: #221b15;
+}
+
+.gc-premise {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.48;
+  color: #46372b;
+}
+
+.gc-causal-echo {
+  padding: 8px 12px;
+  background: rgba(46, 111, 94, 0.08);
+  border-left: 3px solid #2e6f5e;
+  border-radius: 4px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.gc-causal-echo b {
+  font-size: 12.5px;
+  color: #2e6f5e;
+  margin-bottom: 3px;
+}
+
+.gc-causal-echo span {
+  font-size: 12.5px;
+  line-height: 1.45;
+  color: #2b221a;
+}
+
+.gc-mobile-switch {
+  display: none;
+}
+
+.gc-body-grid {
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: 1.15fr 1fr;
+  gap: 14px;
+}
+
+.gc-speeches-col,
+.gc-verdicts-col {
+  background: #fffdf8;
+  border: 1px solid rgba(168, 136, 92, 0.36);
+  border-radius: 5px;
+  padding: 10px 13px;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+}
+
+.gc-col-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  padding-bottom: 6px;
+  margin-bottom: 8px;
+  border-bottom: 1px solid rgba(168, 136, 92, 0.25);
+  flex-shrink: 0;
+}
+
+.gc-col-head b {
+  font-size: 14.5px;
+  color: #8f241c;
+}
+
+.gc-col-head small {
+  font-size: 12px;
+  color: #7c634b;
+}
+
+.gc-speeches-list {
+  flex: 1;
+  display: grid;
+  grid-template-rows: repeat(4, 1fr);
+  gap: 7px;
+  min-height: 0;
+}
+
+.gc-speech-card {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  padding: 7px 10px;
+  background: #faf6ed;
+  border: 1px solid rgba(168, 136, 92, 0.32);
+  border-left: 3px solid #8f241c;
+  border-radius: 4px;
+}
+
+.gc-speech-card.stance-fiscal {
+  border-left-color: #2e6f5e;
+}
+
+.gc-speech-card.stance-pragmatic {
+  border-left-color: #9e6b27;
+}
+
+.gc-speech-card.stance-secret {
+  border-left-color: #5b4368;
+}
+
+.gc-minister-avatar {
+  width: 48px;
+  height: 62px;
+  object-fit: contain;
+  background: #efe6d4;
+  border-radius: 3px;
+  flex-shrink: 0;
+}
+
+.gc-speech-copy {
+  flex: 1;
+  min-width: 0;
+}
+
+.gc-speech-meta {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 3px;
+}
+
+.gc-speech-meta b {
+  font-size: 14px;
+  color: #221b15;
+}
+
+.gc-speech-meta span {
+  font-size: 12px;
+  color: #6b5542;
+}
+
+.gc-speech-meta em {
+  margin-left: auto;
+  font-style: normal;
+  font-size: 11px;
+  padding: 1px 6px;
+  border-radius: 3px;
+  background: rgba(143, 36, 28, 0.1);
+  color: #8f241c;
+  font-weight: 700;
+}
+
+.gc-speech-copy p {
+  margin: 0;
+  font-size: 12.8px;
+  line-height: 1.42;
+  color: #261e17;
+}
+
+.gc-verdicts-list {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+
+.gc-verdict-btn {
+  position: relative;
+  text-align: left;
+  padding: 11px 58px 11px 13px;
+  background: #faf6ed;
+  border: 1.5px solid rgba(168, 136, 92, 0.48);
+  border-left: 4px solid #c93227;
+  border-radius: 5px;
+  cursor: pointer;
+  font-family: inherit;
+  color: #221b15;
+  transition: background 0.15s ease, border-color 0.15s ease;
+}
+
+.gc-verdict-btn:hover:not(:disabled) {
+  background: #fdf2ea;
+  border-color: #c93227;
+}
+
+.gc-verdict-btn.is-chosen {
+  background: rgba(46, 111, 94, 0.1);
+  border-color: #2e6f5e;
+  border-left-color: #2e6f5e;
+}
+
+.gc-verdict-btn.is-muted {
+  opacity: 0.55;
+}
+
+.gc-verdict-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 4px;
+}
+
+.gc-verdict-top b {
+  font-size: 14px;
+  line-height: 1.35;
+}
+
+.gc-verdict-badge {
+  flex-shrink: 0;
+  padding: 2px 7px;
+  border-radius: 3px;
+  background: rgba(201, 50, 39, 0.12);
+  color: #a3261d;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.gc-verdict-effect {
+  display: block;
+  font-size: 12.5px;
+  font-weight: 700;
+  color: #2e6f5e;
+  margin-bottom: 3px;
+}
+
+.gc-verdict-butterfly {
+  display: block;
+  font-size: 12px;
+  line-height: 1.38;
+  color: #7a3428;
+}
+
+.gc-imperial-seal {
+  position: absolute;
+  right: 10px;
+  top: 50%;
+  transform: translateY(-50%) rotate(-8deg);
+  width: 44px;
+  height: 44px;
+  border: 2px solid #c93227;
+  border-radius: 4px;
+  color: #c93227;
+  font: 800 11px/1.1 "Imperial Song", "Songti SC", serif;
+  display: grid;
+  place-content: center;
+  text-align: center;
+  background: rgba(201, 50, 39, 0.06);
+}
+
+.gc-receipt-bar {
+  margin-top: auto;
+  padding: 10px 12px;
+  background: rgba(46, 111, 94, 0.09);
+  border: 1px solid rgba(46, 111, 94, 0.36);
+  border-radius: 5px;
+}
+
+.gc-receipt-bar p {
+  margin: 0 0 8px;
+  font-size: 12.8px;
+  line-height: 1.45;
+  color: #221b15;
+}
+
+.gc-receipt-actions {
+  display: flex;
+  gap: 8px;
+  justify-content: flex-end;
+}
+
+.gc-next-case-btn {
+  padding: 7px 14px;
+  background: #c93227;
+  color: #faf8f2;
+  border: 0;
+  border-radius: 4px;
+  font: 700 12.5px "Imperial Song", "Songti SC", serif;
+  cursor: pointer;
+}
+
+.gc-done-btn {
+  padding: 7px 14px;
+  background: #2e6f5e;
+  color: #faf8f2;
+  border: 0;
+  border-radius: 4px;
+  font: 700 12.5px "Imperial Song", "Songti SC", serif;
+  cursor: pointer;
+}
+
+/* ---------- 867x390 Mobile Landscape Zero-Overflow Layout ---------- */
+@media (max-height: 460px) {
+  .grand-cases-modal {
+    padding: 4px;
+  }
+  .grand-cases-stage {
+    width: 99vw;
+    height: 98vh;
+    padding: 5px;
+  }
+  .grand-cases-paper {
+    padding: 7px 10px;
+    gap: 5px;
+  }
+  .gc-chain-tabs {
+    gap: 4px;
+  }
+  .gc-chain-tab {
+    padding: 2px 6px;
+  }
+  .gc-chain-tab small {
+    font-size: 8.5px;
+  }
+  .gc-chain-tab b {
+    font-size: 10.5px;
+  }
+  .gc-treasury-chip {
+    padding: 3px 8px;
+    font-size: 11px;
+    gap: 8px;
+  }
+  .gc-close-btn {
+    padding: 4px 10px;
+    font-size: 11.5px;
+  }
+  .gc-title-banner {
+    padding: 5px 9px;
+    grid-template-columns: 1.3fr 1fr;
+    gap: 8px;
+  }
+  .gc-season-pill {
+    display: none;
+  }
+  .gc-title-banner h2 {
+    font-size: 14px;
+    margin-bottom: 2px;
+  }
+  .gc-premise {
+    font-size: 10.5px;
+    line-height: 1.28;
+  }
+  .gc-causal-echo {
+    padding: 4px 8px;
+  }
+  .gc-causal-echo b,
+  .gc-causal-echo span {
+    font-size: 10.5px;
+    line-height: 1.25;
+  }
+  .gc-mobile-switch {
+    display: flex;
+    gap: 6px;
+    flex-shrink: 0;
+  }
+  .gc-mobile-switch button {
+    flex: 1;
+    padding: 4px 8px;
+    border-radius: 4px;
+    border: 1px solid rgba(168, 136, 92, 0.45);
+    background: #f3ede0;
+    color: #3d3024;
+    font: 700 11.5px "Imperial Song", "Songti SC", serif;
+    cursor: pointer;
+  }
+  .gc-mobile-switch button.is-active {
+    background: #c93227;
+    border-color: #c93227;
+    color: #faf8f2;
+  }
+  .gc-body-grid {
+    grid-template-columns: 1fr;
+  }
+  .gc-body-grid.pane-debate .gc-verdicts-col {
+    display: none;
+  }
+  .gc-body-grid.pane-verdict .gc-speeches-col {
+    display: none;
+  }
+  .gc-col-head {
+    display: none;
+  }
+  .gc-speeches-col,
+  .gc-verdicts-col {
+    padding: 6px 8px;
+    overflow-y: auto;
+  }
+  .gc-speeches-list {
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: auto auto;
+    gap: 5px;
+  }
+  .gc-speech-card {
+    padding: 4px 7px;
+    gap: 6px;
+  }
+  .gc-minister-avatar {
+    width: 32px;
+    height: 42px;
+  }
+  .gc-speech-meta b {
+    font-size: 11.5px;
+  }
+  .gc-speech-meta span,
+  .gc-speech-meta em {
+    font-size: 10px;
+  }
+  .gc-speech-copy p {
+    font-size: 10.5px;
+    line-height: 1.25;
+  }
+  .gc-premise {
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+  .gc-verdicts-list {
+    gap: 4px;
+  }
+  .gc-verdict-btn {
+    padding: 4px 46px 4px 8px;
+  }
+  .gc-verdict-top {
+    margin-bottom: 1px;
+  }
+  .gc-verdict-effect {
+    margin-bottom: 1px;
+  }
+  .gc-verdict-top b {
+    font-size: 11.5px;
+  }
+  .gc-verdict-effect,
+  .gc-verdict-butterfly {
+    font-size: 10.5px;
+    line-height: 1.25;
+  }
+}
+
+.gc-vol-switcher {
+  display: inline-flex;
+  border: 1px solid rgba(168, 136, 92, 0.55);
+  border-radius: 4px;
+  overflow: hidden;
+  flex-shrink: 0;
+}
+.gc-vol-switcher button {
+  padding: 6px 10px;
+  border: 0;
+  background: #efe7d6;
+  color: #4a3a2b;
+  font: 700 12px "Imperial Song", "Songti SC", serif;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.gc-vol-switcher button.is-active {
+  background: #2e6f5e;
+  color: #faf8f2;
+}
+@media (max-height: 460px) {
+  .gc-vol-switcher button {
+    padding: 3px 6px;
+    font-size: 10px;
+  }
+}

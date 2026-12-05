@@ -1,162 +1,533 @@
-﻿/* Warm paper single-page sheets for the 867脳390 war and works panels. */
-.spatial-panel{background:rgba(44,53,57,.30);color:#261e17}
-.spatial-stage{background-color:#e8e0cf;box-shadow:0 16px 45px rgba(44,53,57,.26)}
-.spatial-close{background:rgba(246,238,222,.96);border-color:rgba(138,108,66,.55);color:#261e17}
-.spatial-card{background:rgba(246,238,222,.93);border-color:rgba(138,108,66,.48);box-shadow:0 8px 20px rgba(44,53,57,.12);color:#261e17}
-.spatial-card b,.spatial-card h2,.spatial-card h3{color:#261e17}
-.spatial-card button,.spatial-action{background:rgba(230,242,241,.88);border-color:rgba(46,86,75,.48);color:#261e17}
-.spatial-card button:hover,.spatial-action:hover,.spatial-card button.is-active{background:#dcebe6;color:#2e564b}
-.spatial-card button:disabled{opacity:.55;color:#5b4b3a}
-.spatial-grid>*{overflow:hidden}
-.folio-tabs{position:absolute;z-index:4;top:4%;left:5%;right:18%;display:flex;gap:6px}
-.folio-tabs button{min-width:96px;min-height:48px;border:1px solid rgba(138,108,66,.48);background:rgba(246,238,222,.94);color:#5b4b3a;font:inherit;cursor:pointer}
-.folio-tabs button.is-active{background:#e3f0ec;color:#2e564b;border-color:#2e564b}
-.war-single-page,.forge-single-page{position:absolute;top:20%;left:5%;right:5%;bottom:8%;overflow:hidden}
-.war-page,.forge-page{height:100%;box-sizing:border-box;padding:1.5%;display:grid;align-content:start;gap:clamp(4px,.8vh,9px);overflow:hidden!important}
-.war-page header,.forge-page header{display:grid;gap:2px}
-.war-page header small,.forge-page header small,.forge-page em{color:#5b4b3a;font-size:clamp(10px,1vw,14px);font-style:normal}
-.war-page p,.forge-page p{margin:0;color:#5b4b3a}
-.war-notice{color:#8c2d19!important}
-.levy-row{grid-template-columns:repeat(3,minmax(0,1fr));display:grid;gap:8px}
-.levy-row button{min-height:64px}
-.base-grid,.reinforce-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
-.base-grid article,.reinforce-grid article,.track-grid .tech-scroll,.stock-grid .stock-card{padding:7px;border:1px solid rgba(138,108,66,.36);background:rgba(250,247,240,.7);display:grid;gap:3px}
-.base-grid span,.reinforce-grid span{color:#5b4b3a;font-size:clamp(10px,1vw,14px)}
-.base-grid progress,.track-grid progress{width:100%;accent-color:#2e564b}
-.reinforce-grid button{min-height:48px}
-.track-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
-.track-grid .tech-scroll{border-bottom:1px solid rgba(138,108,66,.36)}
-.stock-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
-.stock-grid .stock-card{grid-template-columns:36px 1fr;align-items:center}
-.stock-grid .stock-card img{width:34px;height:32px;grid-row:1/span 3}
-.production-lines{grid-template-columns:repeat(3,minmax(0,1fr));margin-bottom:7px}
-.production-line{border-color:rgba(138,108,66,.36);background:rgba(250,247,240,.7);color:#5b4b3a}
-.production-line select{background:#faf7f0;color:#261e17;border-color:rgba(138,108,66,.48)}
-
-@media(max-height:430px){.spatial-stage{width:100vw;max-width:100vw;max-height:none;height:100vh;aspect-ratio:auto}
-.folio-tabs{top:1%;left:2%;right:25%;gap:3px}
-.folio-tabs button{min-width:78px;min-height:32px;padding:2px 5px;font-size:10px}
-.spatial-close{top:1%;right:2%;min-height:32px;min-width:72px;padding:2px 5px;font-size:10px}
-.war-single-page,.forge-single-page{top:15%;left:2%;right:2%;bottom:3%}
-.war-page,.forge-page{padding:6px;font-size:10px;gap:3px}
-.war-page header b,.forge-page header b{font-size:13px}
-.levy-row{gap:3px}
-.levy-row button{min-height:42px;font-size:10px}
-.base-grid,.reinforce-grid,.track-grid,.stock-grid{gap:3px}
-.base-grid article,.reinforce-grid article,.track-grid .tech-scroll,.stock-grid .stock-card{padding:3px}
-.reinforce-grid button{min-height:34px;font-size:9px}
-.production-lines{gap:3px}
-.production-line{padding:3px;font-size:9px}
-.stock-grid .stock-card img{width:24px;height:22px}
-.track-grid .tech-scroll button{min-height:30px}
-.war-page p,.forge-page p{font-size:10px}
-.war-page{padding:5px 8px;gap:2px}
-.base-grid article{padding:5px 8px;gap:1px}
-.base-grid article button,.war-page>p button{min-height:26px;padding:2px 5px}
-.base-grid article span{font-size:9px}
-.base-grid progress{height:6px}
-.forge-page button,.stock-grid .stock-card button{min-height:26px;padding:2px 5px;font-size:9px}
+/* Unified Bright Xuan-Paper Styles for War Ministry & Imperial Research/Factory Panels */
+.spatial-stage {
+  width: min(92vw, calc(84vh * 1376 / 768));
+  max-width: calc(100vw - 16px);
+  max-height: 84vh;
 }
 
-
-/* Fixed 1376:768 Song-brocade scroll, bounded so the audience can still read the throne behind it. */
-.spatial-stage{width:min(88vw,calc(78vh * 1376 / 768));max-width:calc(100vw - 16px);max-height:78vh}
-
-.forge-left,.forge-right{top:10%;height:82%}
-.forge-left header,.forge-right header,.war-drill header{display:grid;gap:2px;margin-bottom:6px}
-.forge-left header em{font-size:11px;color:#c9a45c;font-style:normal}
-.forge-left header small,.forge-right header small,.war-drill header small{color:#d7bd83}
-.public-works{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:7px}
-.public-works article{padding:6px;border-top:1px solid rgba(228,192,120,.35);display:grid;gap:2px}
-.public-works span,.public-works small,.amber-warning{font-size:10px;color:#d6b06a}
-.forge-right .stock-card{display:grid;gap:3px;align-content:start}
-.stock-card label{font-size:10px;display:grid;gap:2px}
-.stock-card .amber-warning{display:block}
-.war-command{left:46%;width:50%;padding:.7%}
-.war-command p{margin:1px 0;font-size:10px}
-.war-command button{min-height:26px;padding:2px 5px;font-size:11px}
-.war-command .is-active{background:rgba(151,106,48,.92);box-shadow:inset 0 0 0 1px #f2d58d}
-.war-recruit{top:18%;height:74%}
-.war-recruit p{margin:3px 0;font-size:12px}
-.grain-tip{color:#d8bb7d}
-.levy-row{display:grid;grid-template-columns:1fr;gap:4px}
-.war-drill{top:24%;height:68%;display:block}
-.drill-unit{display:grid;grid-template-columns:54px 44px 1fr;gap:8px;align-items:center;padding:8px;border-top:1px solid rgba(228,192,120,.3);border-bottom:1px solid rgba(228,192,120,.2)}
-.drill-unit img{width:52px;height:46px;object-fit:contain}
-.drill-actions{display:grid;gap:5px;margin-top:8px}
-.war-ready{top:24%;height:68%}
-.war-ready>p{font-size:12px;line-height:1.5;color:#ead8ac}
-.war-ready small{display:block;margin-top:8px;font-size:10px}
-.war-ready small button{min-height:32px;margin-left:4px}
-.war-ready button:disabled{opacity:.45;cursor:not-allowed}
-
-@media(max-height:430px){.spatial-stage{width:min(88vw,calc(78vh * 1376 / 768))}
-.public-works{display:none}
-.war-command p{font-size:9px}
-.war-recruit p,.war-ready>p{font-size:9px}
-.drill-unit{padding:3px;grid-template-columns:30px 28px 1fr;gap:3px}
-.drill-unit img{width:28px;height:24px}
-.drill-actions{grid-template-columns:repeat(3,1fr);gap:3px;margin-top:3px}
-.war-ready small{display:none}
+.folio-tabs {
+  position: absolute;
+  z-index: 5;
+  top: 2.5%;
+  left: 3.5%;
+  right: 16%;
+  display: flex;
+  gap: 7px;
 }
 
-.production-lines{grid-column:1/-1;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px}
-.production-line{display:grid;gap:2px;padding:4px;border:1px solid rgba(228,192,120,.25);font-size:10px}
-.production-line select{min-height:26px;background:#241b14;color:#f6ecd8;border:1px solid rgba(212,175,106,.35)}
-.production-line progress{width:100%;accent-color:#e2a03f}
-
-.pay-switch{display:grid;grid-template-columns:1fr 1fr;gap:3px}
-.pay-switch button.is-active{background:rgba(151,106,48,.92);box-shadow:inset 0 0 0 1px #f2d58d}
-.levy-row small{font-size:9px;color:#ead8ac}
-.unit-target{display:grid;gap:3px;margin:6px 0;font-size:11px;color:#e4c078}
-.unit-target select{min-height:30px;background:#241b14;color:#f6ecd8;border:1px solid rgba(212,175,106,.35)}
-
-.forge-left{overflow:hidden!important}
-.forge-left .tech-scroll{padding:4px 7px}
-.forge-left .tech-scroll p{margin:1px 0;font-size:10px}
-.forge-left .tech-scroll button{min-height:26px;font-size:11px}
-.forge-left .tech-scroll button:disabled{color:#86c995;border-color:rgba(91,174,124,.7);background:rgba(58,105,68,.45);opacity:1}
-.forge-right .stock-card{min-height:0}
-.forge-right .stock-card p{margin:1px 0}
-.forge-right .stock-card small{font-size:9px}
-
-
-/* Keep the armory's stock figures in their own text column: equipment art must
-   never float down into the next card on a shallow landscape viewport. */
-.forge-right{grid-auto-rows:max-content;align-content:start;gap:6px}
-
-.forge-right .stock-card{grid-template-columns:32px minmax(0,1fr);column-gap:5px;row-gap:1px;align-items:start}
-
-.forge-right .stock-card img{grid-row:1 / span 4;grid-column:1;float:none;width:32px;height:30px;align-self:start}
-
-.forge-right .stock-card b,.forge-right .stock-card p,.forge-right .stock-card small{grid-column:2;min-width:0}
-
-
-/* The command dais needs one uninterrupted reading band before the lower
-   three work areas begin. */
-.war-command{top:3%;height:28%;padding:.7%}
-
-.war-recruit,.war-drill,.war-ready{top:34%;height:58%}
-
-
-@media(max-height:430px){
-  .forge-right{gap:6px}
-
-  .forge-right .stock-card{grid-template-columns:28px minmax(0,1fr);column-gap:4px;padding:4px}
-
-  .forge-right .stock-card img{width:30px;height:28px}
-
-  .war-command{top:2%;height:29%;padding:.6%}
-
-  .war-command .spatial-caption{font-size:9px}
-
-  .war-command-row{gap:3px}
-
-  .war-command button{min-height:24px;padding:1px 4px;font-size:9px}
-
-  .war-command p{font-size:9px;line-height:1.15}
-
-  .war-recruit,.war-drill,.war-ready{top:34%;height:58%}
-
+.folio-tabs button {
+  min-width: 112px;
+  min-height: 36px;
+  padding: 4px 12px;
+  border: 1px solid rgba(168, 134, 78, 0.6);
+  border-radius: 3px;
+  background: rgba(250, 248, 242, 0.95);
+  color: #4A3B2C;
+  font: 600 13px "Imperial Song", "Songti SC", serif;
+  cursor: pointer;
 }
 
+.folio-tabs button.is-active {
+  background: #C93227;
+  border-color: #A12219;
+  color: #FAF8F2;
+}
+
+.war-single-page,
+.forge-single-page {
+  position: absolute;
+  top: 12.5%;
+  left: 3.5%;
+  right: 3.5%;
+  bottom: 4%;
+  overflow: hidden;
+}
+
+.war-page,
+.forge-page {
+  height: 100%;
+  box-sizing: border-box;
+  padding: 12px 15px;
+  display: grid;
+  align-content: start;
+  gap: 8px;
+  overflow-y: auto !important;
+  background: rgba(250, 248, 242, 0.96);
+  border-top: 3px solid #C93227;
+}
+
+.war-page header,
+.forge-page header {
+  display: grid;
+  gap: 2px;
+}
+
+.war-page header small,
+.forge-page header small {
+  color: #C93227;
+  font-weight: 700;
+  font-size: 11.5px;
+}
+
+.war-page header b,
+.forge-page header b {
+  font-size: 17px;
+  color: #221B15;
+}
+
+.war-stat-banner {
+  margin: 0;
+  padding: 6px 10px;
+  background: #F3EFE5;
+  border: 1px solid rgba(168, 134, 78, 0.4);
+  border-radius: 3px;
+  font-size: 12.5px;
+  color: #362A1E;
+}
+
+.war-stat-banner strong {
+  color: #9E241B;
+}
+
+.war-notice {
+  margin: 0;
+  padding: 5px 10px;
+  border-left: 3px solid #C93227;
+  background: rgba(201, 50, 39, 0.07);
+  color: #7D1D15 !important;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.levy-row-clean {
+  display: grid;
+  gap: 7px;
+}
+
+.levy-card-btn {
+  display: grid;
+  gap: 3px;
+  padding: 9px 13px !important;
+  text-align: left;
+  background: #FFFFFF !important;
+  border: 1px solid rgba(168, 134, 78, 0.6) !important;
+  border-radius: 3px;
+  color: #221B15 !important;
+}
+
+.levy-card-btn:hover:not(:disabled) {
+  border-color: #C93227 !important;
+  background: #FFF9F6 !important;
+}
+
+.levy-card-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.levy-card-head b {
+  font-size: 14px;
+  color: #221B15;
+}
+
+.levy-card-head em {
+  font-style: normal;
+  font-weight: 700;
+  font-size: 12px;
+  padding: 1px 7px;
+  border-radius: 2px;
+  background: rgba(201, 50, 39, 0.1);
+  color: #C93227;
+}
+
+.levy-card-btn small {
+  font-size: 11.5px !important;
+  color: #5C4934 !important;
+}
+
+/* ---------- HOI4 Research Slots & Tech Chains ---------- */
+.hoi-slots-strip {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.hoi-slot-card {
+  display: grid;
+  gap: 3px;
+  padding: 7px 10px !important;
+  text-align: left;
+  background: #FFFFFF !important;
+  border: 1px solid rgba(168, 134, 78, 0.55) !important;
+  border-radius: 3px;
+}
+
+.hoi-slot-card.is-selected {
+  border-color: #C93227 !important;
+  border-top: 3px solid #C93227 !important;
+  background: #FFF8F5 !important;
+}
+
+.hoi-slot-card.is-locked {
+  opacity: 0.65;
+  background: #EFEBE2 !important;
+}
+
+.hoi-slot-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 4px;
+}
+
+.hoi-slot-top b {
+  font-size: 12.5px;
+  color: #221B15;
+}
+
+.hoi-slot-top em {
+  font-style: normal;
+  font-size: 10.5px;
+  font-weight: 700;
+  color: #2E6F5E;
+}
+
+.hoi-slot-card span {
+  font-size: 11px;
+  color: #5A4938;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.hoi-slot-card progress {
+  width: 100%;
+  height: 5px;
+  accent-color: #C93227;
+}
+
+.hoi-tech-branches {
+  display: grid;
+  gap: 6px;
+}
+
+.hoi-tech-row {
+  display: grid;
+  grid-template-columns: 96px 1fr;
+  align-items: stretch;
+  gap: 8px;
+  padding: 5px 8px;
+  background: rgba(242, 236, 223, 0.55);
+  border: 1px solid rgba(168, 134, 78, 0.35);
+  border-radius: 3px;
+}
+
+.hoi-tech-label {
+  display: grid;
+  place-items: center;
+  padding: 4px;
+  background: #EFE9DC;
+  border-radius: 2px;
+  text-align: center;
+  font-size: 12.5px;
+}
+
+.hoi-tech-chain {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 6px;
+}
+
+.hoi-tech-step {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  min-width: 0;
+}
+
+.hoi-chain-arrow {
+  font-style: normal;
+  font-weight: 700;
+  color: #A8864E;
+  flex-shrink: 0;
+}
+
+.hoi-tech-node {
+  flex: 1;
+  min-width: 0;
+  display: grid;
+  gap: 2px;
+  padding: 5px 8px !important;
+  text-align: left;
+  background: #FFFFFF !important;
+  border: 1px solid rgba(168, 134, 78, 0.5) !important;
+  border-radius: 3px;
+}
+
+.hoi-tech-node.is-done {
+  border-color: #2E6F5E !important;
+  border-left: 3px solid #2E6F5E !important;
+  background: #F2FAF6 !important;
+}
+
+.hoi-tech-node.is-active {
+  border-color: #C93227 !important;
+  border-left: 3px solid #C93227 !important;
+  background: #FFF7F4 !important;
+}
+
+.hoi-tech-node-head {
+  display: flex;
+  justify-content: space-between;
+  font-size: 10px;
+}
+
+.hoi-tech-node-head small {
+  color: #7D6346;
+  font-weight: 700;
+}
+
+.hoi-tech-node-head em {
+  font-style: normal;
+  font-weight: 700;
+  color: #C93227;
+}
+
+.hoi-tech-node.is-done .hoi-tech-node-head em {
+  color: #2E6F5E;
+}
+
+.hoi-tech-node b {
+  font-size: 12px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.hoi-tech-node span {
+  font-size: 10px;
+  color: #5C4934;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* ---------- HOI4 Military Factory Lines & Clean Armory Grid ---------- */
+.forge-arsenal-head {
+  display: flex !important;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+}
+
+.mineral-supply-pill {
+  padding: 4px 10px;
+  border-radius: 3px;
+  background: rgba(46, 111, 94, 0.12);
+  border: 1px solid rgba(46, 111, 94, 0.45);
+  color: #1F5748;
+  font-size: 12px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.mineral-supply-pill.is-low {
+  background: rgba(201, 50, 39, 0.12);
+  border-color: #C93227;
+  color: #9E241B;
+}
+
+.production-lines {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.production-line {
+  display: grid;
+  gap: 4px;
+  padding: 7px 9px;
+  border: 1px solid rgba(168, 134, 78, 0.48);
+  border-radius: 3px;
+  background: #FFFFFF;
+  color: #221B15;
+  font-size: 11.5px;
+}
+
+.prod-line-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 4px;
+}
+
+.prod-line-top em {
+  font-style: normal;
+  font-size: 10.5px;
+  color: #2E6F5E;
+  font-weight: 700;
+}
+
+.production-line select {
+  min-height: 30px;
+  padding: 2px 6px;
+  background: #FAF8F2 !important;
+  color: #221B15 !important;
+  border: 1px solid rgba(168, 134, 78, 0.65) !important;
+  border-radius: 3px;
+  font: 600 12px "Imperial Song", "Songti SC", serif;
+}
+
+.production-line progress {
+  width: 100%;
+  height: 6px;
+  accent-color: #2E6F5E;
+}
+
+.base-grid,
+.reinforce-grid,
+.stock-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.base-grid article,
+.reinforce-grid article {
+  padding: 8px 10px;
+  border: 1px solid rgba(168, 134, 78, 0.48);
+  border-radius: 3px;
+  background: #FFFFFF;
+  display: grid;
+  gap: 4px;
+}
+
+.base-grid progress {
+  width: 100%;
+  height: 7px;
+  accent-color: #C93227;
+}
+
+.stock-card-clean {
+  display: grid;
+  grid-template-columns: 42px 1fr auto;
+  align-items: center;
+  gap: 10px;
+  padding: 9px 12px;
+  border: 1px solid rgba(168, 134, 78, 0.5);
+  border-radius: 3px;
+  background: #FFFFFF;
+}
+
+.stock-card-clean img {
+  width: 40px;
+  height: 36px;
+  object-fit: contain;
+}
+
+.stock-card-body {
+  min-width: 0;
+  display: grid;
+  gap: 2px;
+}
+
+.stock-card-title {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+}
+
+.stock-card-title span {
+  font-weight: 700;
+  font-size: 12.5px;
+  color: #9E241B;
+}
+
+.stock-card-body small {
+  font-size: 11px;
+  color: #5C4934;
+}
+
+.stock-order-btn {
+  min-width: 108px;
+  min-height: 34px !important;
+  padding: 4px 10px !important;
+  background: #C93227 !important;
+  border-color: #A12219 !important;
+  color: #FAF8F2 !important;
+  white-space: nowrap;
+}
+
+@media (max-height: 450px) {
+  .spatial-stage {
+    width: 100vw;
+    max-width: 100vw;
+    height: 100vh;
+    max-height: 100vh;
+    aspect-ratio: auto;
+  }
+
+  .folio-tabs {
+    top: 1.5%;
+    left: 2%;
+    right: 20%;
+    gap: 4px;
+  }
+
+  .folio-tabs button {
+    min-width: 84px;
+    min-height: 26px;
+    padding: 2px 7px;
+    font-size: 10.5px;
+  }
+
+  .war-single-page,
+  .forge-single-page {
+    top: 11.5%;
+    left: 2%;
+    right: 2%;
+    bottom: 2%;
+  }
+
+  .war-page,
+  .forge-page {
+    padding: 6px 9px;
+    gap: 4px;
+  }
+
+  .war-page header b,
+  .forge-page header b {
+    font-size: 13.5px;
+  }
+
+  .hoi-slot-card {
+    padding: 4px 6px !important;
+  }
+
+  .hoi-tech-row {
+    grid-template-columns: 72px 1fr;
+    padding: 3px 5px;
+  }
+
+  .hoi-tech-node {
+    padding: 3px 5px !important;
+  }
+
+  .stock-card-clean {
+    padding: 5px 8px;
+    grid-template-columns: 28px 1fr auto;
+  }
+
+  .stock-card-clean img {
+    width: 26px;
+    height: 24px;
+  }
+
+  .stock-order-btn {
+    min-width: 82px;
+    min-height: 26px !important;
+    font-size: 10px !important;
+  }
+}

@@ -101,7 +101,13 @@ export default function TitleScreen({ onStart, onContinue, hasSave = false }: { 
   const [closed, setClosed] = useState(false);
   const [muted, setMuted] = useState(true);
 
-  useEffect(() => { makeExitPlaque().then(setExitPatch); }, []);
+  useEffect(() => {
+    makeExitPlaque().then(setExitPatch);
+    for (const url of ['/assets/prologue_qianqing.jpg', '/assets/court_throne_bright.jpg']) {
+      const img = new Image();
+      img.src = resolveAsset(url);
+    }
+  }, []);
   useEffect(() => {
     if (!note) return;
     const t = window.setTimeout(() => setNote(''), 2600);

@@ -1,1 +1,493 @@
-.opening-prologue{position:fixed;inset:0;z-index:200;overflow:hidden;background:#19272b}.prologue-image{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.prologue-dialogue-shade{position:absolute;inset:0;pointer-events:none;background:linear-gradient(to top,rgba(12,10,8,.88) 0%,rgba(12,10,8,0) 38%)}
+.opening-prologue {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  overflow: hidden;
+  background: #1a1612;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  font-family: "Imperial Song", "Songti SC", "Noto Serif SC", serif;
+}
+
+.prologue-image {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: opacity 0.4s ease;
+}
+
+.prologue-dialogue-shade {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(
+    to bottom,
+    rgba(18, 14, 10, 0.58) 0%,
+    rgba(18, 14, 10, 0.14) 32%,
+    rgba(18, 14, 10, 0.25) 55%,
+    rgba(18, 14, 10, 0.86) 100%
+  );
+}
+
+.prologue-topbar {
+  position: relative;
+  z-index: 4;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 14px 22px;
+}
+
+.prologue-watch-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 7px 14px;
+  background: rgba(250, 248, 242, 0.95);
+  border-top: 3px solid #c93227;
+  border-radius: 4px;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.35);
+  color: #221b15;
+}
+
+.prologue-danger-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: #c93227;
+  box-shadow: 0 0 0 3px rgba(201, 50, 39, 0.24);
+}
+
+.prologue-watch-pill b {
+  font-size: 14px;
+  color: #8f241c;
+}
+
+.prologue-watch-pill em {
+  font-style: normal;
+  font-size: 13px;
+  color: #4f3f31;
+}
+
+.prologue-progress-steps {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.prologue-step-dot {
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  display: grid;
+  place-content: center;
+  font-size: 12px;
+  font-weight: 700;
+  background: rgba(250, 248, 242, 0.78);
+  color: #5c4b3b;
+  border: 1px solid rgba(138, 108, 66, 0.45);
+}
+
+.prologue-step-dot.is-choice {
+  border-width: 2px;
+  border-color: #c93227;
+}
+
+.prologue-step-dot.is-current {
+  background: #c93227;
+  color: #faf8f2;
+  transform: scale(1.1);
+}
+
+.prologue-step-dot.is-done {
+  background: #2e6f5e;
+  border-color: #2e6f5e;
+  color: #faf8f2;
+}
+
+.prologue-skip-btn {
+  padding: 8px 15px;
+  border-radius: 4px;
+  border: 1px solid rgba(250, 248, 242, 0.75);
+  background: rgba(250, 248, 242, 0.92);
+  color: #221b15;
+  font: 700 13px "Imperial Song", "Songti SC", serif;
+  cursor: pointer;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.28);
+}
+
+.prologue-skip-btn:hover {
+  background: #c93227;
+  border-color: #c93227;
+  color: #faf8f2;
+}
+
+.prologue-stage-wrap {
+  position: relative;
+  z-index: 4;
+  padding: 0 24px 22px;
+  display: flex;
+  justify-content: center;
+}
+
+.prologue-xuan-card {
+  width: min(1080px, 95vw);
+  background: #faf8f2;
+  border-top: 4px solid #c93227;
+  border-radius: 6px;
+  box-shadow: 0 18px 48px rgba(10, 8, 6, 0.55);
+  padding: 18px 24px;
+  display: flex;
+  gap: 20px;
+  align-items: center;
+  color: #221b15;
+}
+
+.prologue-portrait-box {
+  margin: 0;
+  flex: 0 0 116px;
+  height: 152px;
+  background: linear-gradient(180deg, #f1eadb 0%, #e5dac3 100%);
+  border: 1px solid rgba(168, 136, 92, 0.45);
+  border-radius: 5px;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  overflow: hidden;
+  padding-top: 6px;
+}
+
+.prologue-portrait-box img {
+  max-width: 108px;
+  max-height: 146px;
+  object-fit: contain;
+}
+
+.prologue-main-copy {
+  flex: 1;
+  min-width: 0;
+}
+
+.prologue-speaker-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 8px;
+}
+
+.prologue-speaker-tag {
+  padding: 3px 10px;
+  border-radius: 3px;
+  background: #c93227;
+  color: #faf8f2;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.prologue-speaker-row small {
+  color: #6b5542;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.prologue-act-num {
+  margin-left: auto;
+  font-style: normal;
+  font-size: 12px;
+  color: #8c735a;
+}
+
+.prologue-narrative-text {
+  margin: 0 0 12px;
+  font-size: 16px;
+  line-height: 1.65;
+  color: #221b15;
+}
+
+.prologue-choices-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 10px;
+  margin-top: 8px;
+}
+
+.prologue-choice-card {
+  text-align: left;
+  padding: 11px 14px;
+  background: #fffdf8;
+  border: 1.5px solid rgba(168, 132, 86, 0.52);
+  border-left: 4px solid #c93227;
+  border-radius: 5px;
+  cursor: pointer;
+  transition: transform 0.14s ease, border-color 0.14s ease, background 0.14s ease;
+  font-family: inherit;
+  color: #221b15;
+}
+
+.prologue-choice-card:hover {
+  background: #fdf3eb;
+  border-color: #c93227;
+  transform: translateY(-1px);
+}
+
+.prologue-choice-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 5px;
+}
+
+.prologue-choice-head b {
+  font-size: 14.5px;
+  color: #221b15;
+  line-height: 1.35;
+}
+
+.prologue-choice-head span {
+  flex-shrink: 0;
+  font-size: 11.5px;
+  padding: 2px 7px;
+  border-radius: 3px;
+  background: rgba(46, 111, 94, 0.12);
+  color: #2e6f5e;
+  font-weight: 700;
+}
+
+.prologue-choice-card small {
+  display: block;
+  font-size: 12.5px;
+  color: #8f241c;
+  line-height: 1.4;
+}
+
+.prologue-aftermath-box {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 10px 14px;
+  background: rgba(46, 111, 94, 0.08);
+  border: 1px solid rgba(46, 111, 94, 0.35);
+  border-radius: 5px;
+  margin-bottom: 10px;
+}
+
+.prologue-aftermath-seal {
+  flex: 0 0 46px;
+  height: 46px;
+  border: 2px solid #c93227;
+  border-radius: 4px;
+  color: #c93227;
+  display: grid;
+  place-content: center;
+  font-weight: 800;
+  font-size: 14px;
+  transform: rotate(-7deg);
+  background: rgba(201, 50, 39, 0.06);
+}
+
+.prologue-aftermath-box b {
+  display: block;
+  font-size: 14px;
+  color: #221b15;
+  margin-bottom: 3px;
+}
+
+.prologue-aftermath-box p {
+  margin: 0 0 3px;
+  font-size: 13.5px;
+  line-height: 1.45;
+  color: #362c23;
+}
+
+.prologue-aftermath-box em {
+  font-style: normal;
+  font-size: 12.5px;
+  font-weight: 700;
+  color: #2e6f5e;
+}
+
+.prologue-next-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding-top: 8px;
+  border-top: 1px solid rgba(168, 136, 92, 0.25);
+}
+
+.prologue-next-bar span {
+  font-size: 12.5px;
+  color: #6b5542;
+}
+
+.prologue-next-btn {
+  padding: 9px 20px;
+  border: 0;
+  border-radius: 4px;
+  background: #c93227;
+  color: #faf8f2;
+  font: 700 14px "Imperial Song", "Songti SC", serif;
+  cursor: pointer;
+}
+
+.prologue-next-btn.is-throne {
+  padding: 10px 26px;
+  font-size: 15px;
+  box-shadow: 0 4px 14px rgba(201, 50, 39, 0.35);
+}
+
+.prologue-summary-list {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+  margin: 10px 0 12px;
+}
+
+.prologue-summary-item {
+  padding: 10px 12px;
+  background: #fffdf8;
+  border: 1px solid rgba(168, 136, 92, 0.42);
+  border-top: 3px solid #2e6f5e;
+  border-radius: 4px;
+}
+
+.prologue-summary-item span {
+  display: block;
+  font-size: 11.5px;
+  color: #6b5542;
+  margin-bottom: 4px;
+}
+
+.prologue-summary-item b {
+  display: block;
+  font-size: 13.5px;
+  color: #221b15;
+  margin-bottom: 5px;
+  line-height: 1.35;
+}
+
+.prologue-summary-item em {
+  display: block;
+  font-style: normal;
+  font-size: 12px;
+  color: #8f241c;
+  line-height: 1.35;
+}
+
+/* ---------- 867x390 Mobile Landscape Compact Mode ---------- */
+@media (max-height: 460px) {
+  .prologue-topbar {
+    padding: 6px 12px;
+  }
+  .prologue-watch-pill {
+    padding: 4px 10px;
+  }
+  .prologue-watch-pill b,
+  .prologue-watch-pill em {
+    font-size: 11.5px;
+  }
+  .prologue-watch-pill em {
+    display: none;
+  }
+  .prologue-step-dot {
+    width: 21px;
+    height: 21px;
+    font-size: 11px;
+  }
+  .prologue-skip-btn {
+    padding: 4px 10px;
+    font-size: 11.5px;
+  }
+  .prologue-stage-wrap {
+    padding: 0 10px 8px;
+  }
+  .prologue-xuan-card {
+    padding: 9px 13px;
+    gap: 10px;
+  }
+  .prologue-portrait-box {
+    flex: 0 0 68px;
+    height: 92px;
+  }
+  .prologue-portrait-box img {
+    max-width: 64px;
+    max-height: 88px;
+  }
+  .prologue-speaker-row {
+    margin-bottom: 4px;
+  }
+  .prologue-speaker-tag {
+    font-size: 11.5px;
+    padding: 2px 7px;
+  }
+  .prologue-speaker-row small {
+    font-size: 11px;
+  }
+  .prologue-narrative-text {
+    font-size: 12.5px;
+    line-height: 1.38;
+    margin-bottom: 6px;
+  }
+  .prologue-choices-grid {
+    grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+    gap: 6px;
+    margin-top: 4px;
+  }
+  .prologue-choice-card {
+    padding: 6px 9px;
+  }
+  .prologue-choice-head b {
+    font-size: 12px;
+  }
+  .prologue-choice-head span {
+    font-size: 10px;
+  }
+  .prologue-choice-card small {
+    font-size: 10.5px;
+    line-height: 1.25;
+  }
+  .prologue-aftermath-box {
+    padding: 5px 9px;
+    margin-bottom: 5px;
+  }
+  .prologue-aftermath-seal {
+    flex: 0 0 34px;
+    height: 34px;
+    font-size: 11px;
+  }
+  .prologue-aftermath-box b,
+  .prologue-aftermath-box p,
+  .prologue-aftermath-box em {
+    font-size: 11px;
+    line-height: 1.28;
+  }
+  .prologue-next-bar {
+    padding-top: 4px;
+  }
+  .prologue-next-bar span {
+    font-size: 11px;
+  }
+  .prologue-next-btn,
+  .prologue-next-btn.is-throne {
+    padding: 5px 13px;
+    font-size: 12px;
+  }
+  .prologue-summary-list {
+    margin: 4px 0 6px;
+    gap: 6px;
+  }
+  .prologue-summary-item {
+    padding: 6px 8px;
+  }
+  .prologue-summary-item b {
+    font-size: 11.5px;
+  }
+  .prologue-summary-item em {
+    font-size: 10.5px;
+  }
+}

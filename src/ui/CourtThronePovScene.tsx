@@ -2,13 +2,17 @@ import { useEffect, useState } from 'react';
 import { formatMingDate } from '../core/mingCalendar';
 import type { FiscalState } from '../engine/mingFiscalModel';
 import {
+  TAX_POLICY_INFO,
   cabinetModifiers,
   officerDisplayName,
+  officerStats,
   type ImperialOfficer,
   type OfficeId,
   type ReformId,
   type ReformState,
+  type TaxRatePolicy,
 } from '../engine/imperialCabinet';
+import type { ImperialResearchState } from '../engine/imperialResearch';
 import type { StormDirector, TechTrack } from '../scenes/campaign/stormDirector';
 import type { Arsenal, MilitaryUnit, WorkshopOrder } from '../engine/militaryTraining';
 import type { ProductionState } from '../engine/productionLines';
@@ -55,9 +59,17 @@ export function CourtThronePovScene({
   queue,
   production,
   onProductionChange,
+  researchState,
+  onResearchStateChange,
+  empireYoungLaborWan,
+  mineralSupplyRatio,
+  taxPolicy = 'standard',
+  onTaxPolicyChange,
   onClose,
   onOpenCabinetPanel,
   onOpenFocus,
+  onOpenGrandCases,
+  grandCasesBadge,
   onReform,
   onForge,
   onResearch,
@@ -75,9 +87,17 @@ export function CourtThronePovScene({
   queue: WorkshopOrder[];
   production: ProductionState;
   onProductionChange: (next: ProductionState) => void;
+  researchState?: ImperialResearchState;
+  onResearchStateChange?: (next: ImperialResearchState, track?: TechTrack) => void;
+  empireYoungLaborWan?: number;
+  mineralSupplyRatio?: number;
+  taxPolicy?: TaxRatePolicy;
+  onTaxPolicyChange?: (next: TaxRatePolicy) => void;
   onClose: () => void;
   onOpenCabinetPanel?: () => void;
   onOpenFocus?: () => void;
+  onOpenGrandCases?: () => void;
+  grandCasesBadge?: string;
   onReform: (id: ReformId) => void;
   onForge: (id: keyof Arsenal) => void;
   onResearch: (track: TechTrack) => void;
@@ -107,6 +127,10 @@ export function CourtThronePovScene({
   const selectSeat = (seat: Seat) => {
     setChosen(seat);
     setReceipt('');
+    // Direct spatial entry for specialized imperial bureaus (War, Works, Brocade Guard) with kneeling minister alongside!
+    if (seat.seatId === 'war') setPanel('war');
+    else if (seat.seatId === 'works') setPanel('forge');
+    else if (seat.seatId === 'brocade_guard') setPanel('spy');
   };
 
   const showOfficeSpeaker = chosen && (panel === 'war' || panel === 'forge');
@@ -126,7 +150,12 @@ export function CourtThronePovScene({
         {seats.map(seat => {
           const officer = cabinet[seat.office];
           const rawName = officer ? officerDisplayName(officer) : seat.name;
-          const ministerName = seat.seatId === 'personnel' && rawName === '曹于汴' ? '王永光' : seat.seatId === 'personnel' && rawName === '刘宗周' ? '闵洪学' : rawName;
+          const ministerName =
+            seat.seatId === 'personnel' && rawName === '曹于汴'
+              ? '王永光'
+              : seat.seatId === 'personnel' && rawName === '刘宗周'
+                ? '闵洪学'
+                : rawName;
           return (
             <div
               key={seat.seatId}
@@ -172,7 +201,8 @@ export function CourtThronePovScene({
           cabinet={cabinet}
           director={director}
           fiscal={fiscal}
-          queue={queue}
+          taxPolicy={taxPolicy}
+          onTaxPolicyChange={onTaxPolicyChange}
           receipt={receipt}
           setReceipt={setReceipt}
           close={() => {
@@ -182,29 +212,35 @@ export function CourtThronePovScene({
           openCabinet={onOpenCabinetPanel}
           openFocus={onOpenFocus}
           reform={onReform}
-          open={setPanel}
         />
       )}
 
       {!panel && (
         <p className="throne-ledger">
-          {formatMingDate(director.kernelDay, false)}　太仓 <b>{fiscal.taicangSilver.toFixed(1)}</b> 万两　内帑 <b>{fiscal.neitangSilver.toFixed(1)}</b> 万两　政令执行 <b>{director.courtMetrics().executionEfficiency}%</b>
+          {formatMingDate(director.kernelDay, false)}　太仓 <b>{fiscal.taicangSilver.toFixed(1)}</b> 万两　内帑 <b>{fiscal.neitangSilver.toFixed(1)}</b> 万两
+          {empireYoungLaborWan !== undefined && <>　在册青壮 <b>{empireYoungLaborWan.toFixed(0)}</b> 万</>}
+          {'　'}赋制：<b>{TAX_POLICY_INFO[taxPolicy].badge}</b>
         </p>
       )}
       {!panel && (
         <nav className="throne-nav" aria-label="早朝快捷入口">
+          {onOpenGrandCases && (
+            <button type="button" className="is-cases" onClick={onOpenGrandCases}>
+              八案廷议 {grandCasesBadge ?? ''}
+            </button>
+          )}
           {onOpenCabinetPanel && (
             <button type="button" onClick={onOpenCabinetPanel}>
-              百官廷推
+              六部铨选
             </button>
           )}
           {onOpenFocus && (
             <button type="button" onClick={onOpenFocus}>
-              帝国国策
+              国策总谱
             </button>
           )}
           <button type="button" className="is-primary" onClick={onClose}>
-            退朝观图 (ESC)
+            展阅山河舆图 (Tab / ESC)
           </button>
         </nav>
       )}
@@ -213,8 +249,12 @@ export function CourtThronePovScene({
         <WarCampSpatialPanel
           training={training}
           arsenal={arsenal}
+          empireYoungLaborWan={empireYoungLaborWan}
           director={director}
-          onClose={() => setPanel(undefined)}
+          onClose={() => {
+            setPanel(undefined);
+            setChosen(undefined);
+          }}
           onForge={() => setPanel('forge')}
           onReinforce={onReinforce}
           onDispatch={onDispatch}
@@ -225,7 +265,10 @@ export function CourtThronePovScene({
       {panel === 'spy' && (
         <JinyiweiSpatialPanel
           director={director}
-          onClose={() => setPanel(undefined)}
+          onClose={() => {
+            setPanel(undefined);
+            setChosen(undefined);
+          }}
           onScout={cell => director.spyEnemy(cell)}
         />
       )}
@@ -235,7 +278,14 @@ export function CourtThronePovScene({
           queue={queue}
           production={production}
           onProductionChange={onProductionChange}
-          onClose={() => setPanel(undefined)}
+          researchState={researchState}
+          onResearchStateChange={onResearchStateChange}
+          worksWisdom={officerStats(cabinet.works).wisdom}
+          mineralSupplyRatio={mineralSupplyRatio}
+          onClose={() => {
+            setPanel(undefined);
+            setChosen(undefined);
+          }}
           onQueue={onForge}
           onResearch={onResearch}
         />
@@ -254,130 +304,105 @@ function Scroll({
   cabinet,
   director,
   fiscal,
-  queue,
+  taxPolicy,
+  onTaxPolicyChange,
   receipt,
   setReceipt,
   close,
   openCabinet,
   openFocus,
   reform,
-  open,
 }: {
   seat: Seat;
   cabinet: Record<OfficeId, ImperialOfficer>;
   director: StormDirector;
   fiscal: FiscalState;
-  queue: WorkshopOrder[];
+  taxPolicy: TaxRatePolicy;
+  onTaxPolicyChange?: (next: TaxRatePolicy) => void;
   receipt: string;
   setReceipt: (msg: string) => void;
   close: () => void;
   openCabinet?: () => void;
   openFocus?: () => void;
   reform: (id: ReformId) => void;
-  open: (p: 'war' | 'spy' | 'forge') => void;
 }) {
   const officer = cabinet[seat.office];
   const baseName = officerDisplayName(officer);
-  const ministerName = seat.seatId === 'personnel' && baseName === '曹于汴' ? '王永光' : seat.seatId === 'personnel' && baseName === '刘宗周' ? '闵洪学' : baseName;
+  const ministerName =
+    seat.seatId === 'personnel' && baseName === '曹于汴'
+      ? '王永光'
+      : seat.seatId === 'personnel' && baseName === '刘宗周'
+        ? '闵洪学'
+        : baseName;
+  const st = officerStats(officer);
   const mods = cabinetModifiers(cabinet);
   const metrics = director.courtMetrics();
 
-  let title = `${seat.name} · ${ministerName}`;
+  let title = `${seat.name} · ${ministerName}（政${st.politics} · 智${st.wisdom} · 廉${st.integrityKnown ? st.integrity : '？'}）`;
   let report = '';
   let actions: Array<{ label: string; primary?: boolean; run: () => void }> = [];
 
   if (seat.seatId === 'grand_secretary') {
-    title = `内阁首辅 · ${ministerName}（能力 ${officer.ability}）`;
-    report = `臣${ministerName}谨奏：当朝变法推进速率 ×${mods.reformSpeed.toFixed(2)}，全局政令执行力 ${metrics.executionEfficiency}%。六部章奏与六十日国策票拟俱在阁中候旨。`;
+    report = `臣${ministerName}谨奏：当朝变法推进速率 ×${mods.reformSpeed.toFixed(2)}，全局政令执行力 ${metrics.executionEfficiency}%。请皇上钦定六十日拓扑国策，以立中兴纲纪！`;
     actions = [
-      ...(openCabinet ? [{ label: '召见百官廷推 · 调整八席臣工', primary: true, run: openCabinet }] : []),
-      ...(openFocus ? [{ label: '披阅帝国国策树（60 日大政）', run: openFocus }] : []),
-      { label: '会审朝局文武制衡案', run: () => reform('court_clash') },
+      ...(openFocus ? [{ label: '展阅《大明中兴拓扑国策树》', primary: true, run: openFocus }] : []),
+      ...(openCabinet ? [{ label: '召对六部九卿 · 四维任免', run: openCabinet }] : []),
+      { label: '会审中枢文武权责案', run: () => reform('court_clash') },
     ];
   } else if (seat.seatId === 'revenue') {
-    title = `户部尚书 · ${ministerName}（能力 ${officer.ability}）`;
-    report = `臣${ministerName}谨奏：太仓现存 ${fiscal.taicangSilver.toFixed(1)} 万两，宁远积欠 ${fiscal.ningyuanArrearsWan.toFixed(1)} 万两，京运折耗已压至 ${(mods.transportLoss * 100).toFixed(1)}%。请速清江南诡寄隐田，或暂借内帑济边！`;
+    report = `臣${ministerName}谨奏：现行赋制为【${TAX_POLICY_INFO[taxPolicy].label}】，太仓现存 ${fiscal.taicangSilver.toFixed(1)} 万两，京运漕损 ${(mods.transportLoss * 100).toFixed(1)}%。请圣裁天下赋率或清查江南隐田！`;
     actions = [
       { label: '督办江南隐田清丈专案', primary: true, run: () => reform('land_hidden') },
       {
-        label: '请旨拨内帑 5 万两入太仓济急',
+        label: taxPolicy === 'light' ? '改行万历常制正供' : '改行轻徭薄赋养民',
         run: () => {
-          const res = director.releaseNeitang(50000);
-          setReceipt(res.ok ? '已奉旨自内帑拨发 5.0 万两充入太仓老库！' : '内帑余银不足，暂难拨补。');
+          const next: TaxRatePolicy = taxPolicy === 'light' ? 'standard' : 'light';
+          onTaxPolicyChange?.(next);
+          setReceipt(`已奉旨改行【${TAX_POLICY_INFO[next].label}】：${TAX_POLICY_INFO[next].desc}`);
+        },
+      },
+      {
+        label: '暂行辽饷九厘加派救急',
+        run: () => {
+          onTaxPolicyChange?.('surtax');
+          setReceipt(`已颁行【辽饷加派】：${TAX_POLICY_INFO.surtax.desc}`);
         },
       },
     ];
   } else if (seat.seatId === 'personnel') {
-    title = `吏部尚书 · ${ministerName}（能力 ${officer.ability}）`;
-    report = `臣${ministerName}谨奏：东林权重 ${director.court.factions.donglin}%、内廷 ${director.court.factions.eunuch}%、勋武 ${director.court.factions.military}%。若一党独大逾五成，政令必遭掣肘。`;
+    report = `臣${ministerName}谨奏：东林权重 ${director.court.factions.donglin}%、内廷 ${director.court.factions.eunuch}%、勋武 ${director.court.factions.military}%。治天下首在择人，请开吏部铨选名录！`;
     actions = [
-      ...(openCabinet ? [{ label: '开启廷推铨选 · 轮换六部堂官', primary: true, run: openCabinet }] : []),
+      ...(openCabinet ? [{ label: '开启六部四维铨选与抚臣外放', primary: true, run: openCabinet }] : []),
       {
         label: '京察纠劾贪墨（耗 1 万两 · 追赃 +3.2 万）',
         run: () => {
           const res = director.auditGraft('jingshi');
-          setReceipt(res.ok ? '京察风闻奏效：追缴赃银 3.2 万两入库，朝堂肃然！' : res.error === 'COOLDOWN' ? '京察十四日冷却尚未届满。' : '太仓现银不足 1 万两。');
+          setReceipt(res.ok ? '京察雷厉风行：追缴赃款 3.2 万两充入太仓！' : res.error === 'COOLDOWN' ? '京察十四日冷却未满。' : '太仓现银不足 1 万两。');
         },
       },
     ];
-  } else if (seat.seatId === 'works') {
-    title = `工部尚书 · ${ministerName}（能力 ${officer.ability}）`;
-    report = `臣${ministerName}谨奏：营造工期效率 ×${mods.constructionSpeed.toFixed(2)}，火炮产出 ×${mods.artilleryOutput.toFixed(2)}${queue.length ? `，当前在造军械 ${queue.length} 批` : '，四库炉火齐备待派'}。`;
-    actions = [
-      { label: '驾临钦天工部 · 格物与四库督造', primary: true, run: () => open('forge') },
-      { label: '查办月港私引与海贸船课案', run: () => reform('smuggle_pass') },
-    ];
   } else if (seat.seatId === 'eunuch_seal') {
-    title = `司礼监掌印 · ${ministerName}（能力 ${officer.ability}）`;
-    report = `奴婢${ministerName}叩奏：内帑现存体己银 ${fiscal.neitangSilver.toFixed(1)} 万两。外朝诸臣每逢缺饷便请开内库，请皇爷慎握朱批与内帑命脉。`;
+    report = `奴婢${ministerName}叩奏：内帑现存体己银 ${fiscal.neitangSilver.toFixed(1)} 万两。外朝诸臣每遇边急便请发内帑，请皇爷慎握批红与内库命脉。`;
     actions = [
       {
-        label: '开启内库拨 5 万两救急九边',
+        label: '发内帑 5.0 万两入太仓济边',
         primary: true,
         run: () => {
           const res = director.releaseNeitang(50000);
-          setReceipt(res.ok ? '司礼监已押解内帑银 5.0 万两交割户部太仓。' : '内帑已空，请先向江南或宗藩筹饷。');
+          setReceipt(res.ok ? '司礼监已押解内帑银 5.0 万两交割户部太仓！' : '内帑不足，请先向宗藩勋戚劝捐。');
         },
       },
-      ...(openCabinet ? [{ label: '查看内廷与外朝派系权衡', run: openCabinet }] : []),
-    ];
-  } else if (seat.seatId === 'war') {
-    const pool = director.world.reinforcementPool ?? 0;
-    const doctor = officerDisplayName(cabinet.field_commander);
-    title = `兵部尚书 · ${ministerName}（前敌督师：${doctor}）`;
-    report = `臣${ministerName}谨奏：兵部候补新丁在册 ${pool.toLocaleString()} 人，边镇实练加成 ×${mods.drillEfficiency.toFixed(2)}。天下抽丁、操练与前线五百人拨补皆由兵部统辖。`;
-    actions = [
-      { label: '驾临兵部总校场（抽丁 · 操练 · 拨丁补额）', primary: true, run: () => open('war') },
-      { label: '督办京营点验清退空饷专案', run: () => reform('camp_audit') },
-    ];
-  } else if (seat.seatId === 'censorate') {
-    title = `都察院左都御史 · ${ministerName}（能力 ${officer.ability}）`;
-    report = `臣${ministerName}谨奏：当前岁入贪腐漏卮率约 ${metrics.graftLeakRate}%。凡赈银、边饷下发各省，必以抚臣奏销、巡按踏勘、驿递解册「三证对勘」防欺君！`;
-    actions = [
-      { label: '督办京营核饷三证专案', primary: true, run: () => reform('camp_audit') },
-      {
-        label: '派遣巡按御史清查贪腐（净得 +2.2 万两）',
-        run: () => {
-          const res = director.auditGraft('suzhou');
-          setReceipt(res.ok ? '巡按御史纠参贪墨有司，追回羡余赃款净增 2.2 万两！' : res.error === 'COOLDOWN' ? '御史巡按仍在途中，十四日内勿重派。' : '太仓不足 1 万两差遣费。');
-        },
-      },
+      ...(openCabinet ? [{ label: '查看内廷与外朝四派权衡', run: openCabinet }] : []),
     ];
   } else {
-    const scoutedShengjing = (director.court.scoutedEnemyCells.shengjing ?? 0) > director.day;
-    title = `锦衣卫指挥使 · ${ministerName}（能力 ${officer.ability}）`;
-    report = `臣${ministerName}密奏：北镇抚司缇骑候命${scoutedShengjing ? '，盛京八旗兵马虚实已探明归档' : '，关外盛京与辽阳尚笼迷雾'}。可潜伏六部税关搜集把柄，或出塞侦敌！`;
+    report = `臣${ministerName}谨奏：当前岁入贪腐漏卮率约 ${metrics.graftLeakRate}%。凡赈银、边饷下发各省，必以抚臣奏销、巡按踏勘、驿递解册「三证对勘」防欺君！`;
     actions = [
-      { label: '开启锦衣卫北镇抚司 · 密匣诏狱', primary: true, run: () => open('spy') },
+      { label: '督办京营与九边核饷三证案', primary: true, run: () => reform('camp_audit') },
       {
-        label: scoutedShengjing ? '盛京军情已侦破（30日有效）' : '遣夜不收侦缉盛京虚实（耗 1.2 万两）',
+        label: '派遣巡按御史清查贪腐（净增 +2.2 万两）',
         run: () => {
-          if (scoutedShengjing) {
-            setReceipt('盛京敌情已在锦衣卫掌握之中，可退朝于大地图点击盛京查看。');
-            return;
-          }
-          const res = director.spyEnemy('shengjing');
-          setReceipt(res.ok ? '夜不收快马出关！未来 30 日内盛京八旗真实兵力已全面破雾显形。' : '太仓银不足 1.2 万两或缇骑冷却未满。');
+          const res = director.auditGraft('suzhou');
+          setReceipt(res.ok ? '巡按御史纠参贪墨有司，追回赃银净增 2.2 万两！' : res.error === 'COOLDOWN' ? '御史巡按仍在途中。' : '太仓现银不足 1 万两。');
         },
       },
     ];
@@ -387,7 +412,7 @@ function Scroll({
     <aside className="throne-scroll" onClick={e => e.stopPropagation()}>
       <header className="throne-scroll-head">
         <div>
-          <small>奉天殿面奏 · 随旨立办</small>
+          <small>奉天殿六部专职奏对 · 随旨立办</small>
           <h2>{title}</h2>
         </div>
         <button type="button" className="scroll-close" onClick={close}>
