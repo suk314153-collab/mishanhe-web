@@ -121,14 +121,14 @@ export function CampaignLayer({ director, sprites, part = 'units', showDetail = 
       })}
 
       {/* 两军交锋 */}
-      {w.clashes.map(c => {
+      {w.clashes.map((c, idx) => {
         const p = toWorld(nodeById(c.cell)!);
         const k = Math.min(1, Math.max(0, (t - c.startDay) / Math.max(0.01, c.endDay - c.startDay)));
         const ming = Math.round(c.ming[0] + (c.ming[1] - c.ming[0]) * k);
         const enemy = Math.round(c.enemy[0] + (c.enemy[1] - c.enemy[0]) * k);
         const plunder = c.ming[0] === 0;
         return (
-          <div key={'clash' + c.cell} className={'cp-clash' + (plunder ? ' is-plunder' : '')} style={{ left: p.x, top: p.y }}>
+          <div key={'clash-' + c.cell + '-' + idx} className={'cp-clash' + (plunder ? ' is-plunder' : '')} style={{ left: p.x, top: p.y }}>
             <span className="cp-inv">
               <i className="cp-clash-glow" />
               {!plunder && sprites.tokenMing && <img className="cp-clash-ming" src={sprites.tokenMing} alt="" draggable={false} />}

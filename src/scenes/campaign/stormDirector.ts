@@ -249,10 +249,12 @@ export class YananFamine implements StormEvent {
     );
     if (!prepped) options.push({ id: 'local', label: '着地方自筹，朝廷暂不拨银', hint: '省银，饥民恐聚而为盗' });
     return {
-      eventId: this.id, kind: 'crisis', cell: 'yanan', eyebrow: '陕西巡抚急奏', title: '延安大饥 · 饥民聚于东关',
+      eventId: this.id, kind: 'crisis', cell: 'yanan', eyebrow: '巡按御史急参 · 延安实灾', title: '延安大饥 · 巡抚匿灾与东关聚啸',
       paragraphs: [
-        '延安自春徂夏不雨，塬田龟坼，斗米七钱。饥民扶老携幼聚于东关，驿卒亦逃散过半。',
-        prepped ? '幸前日西安仓粮已发近境，可就近开仓。' : '府仓存粮仅支旬日，请旨速赈。',
+        '巡按御史密揭：陕西巡抚胡廷宴此前粉饰太平、谎称「春雨调匀」，实则延安赤地千里、斗米七钱！饥民剥榆皮而食，米脂、安塞裁撤驿卒已聚于东关，声言再无赈粮便砸仓起事。',
+        prepped
+          ? '户部毕自严奏：幸陛下前日已预调西安仓粮至近境，此刻开仓散放可立救东关；左都御史曹于汴请旨：无论拨银几何，须令锦衣卫与巡按三证对勘，严防贪墨！'
+          : '户部毕自严急奏：府仓存粮仅支旬日，然太仓现银须兼顾辽东宁远！左都御史曹于汴伏谏：若听任饥民聚啸，陕北星火恐成燎原之势，请圣心立断！',
       ],
       options: options.slice(0, 4),
     };
@@ -399,10 +401,12 @@ export class NingyuanArrears implements StormEvent {
     options.push({ id: 'towers', label: '饷且缓发，先修空心敌台', hint: towers.summaryLine });
     if (!prepped) options.push({ id: 'suppress', label: '严旨弹压，枭首为首者', hint: '不费银；恐激成哗变' });
     return {
-      eventId: this.id, kind: 'crisis', cell: 'ningyuan', eyebrow: '蓟辽督师急奏', title: '宁远欠饷 · 营伍鼓噪',
+      eventId: this.id, kind: 'crisis', cell: 'ningyuan', eyebrow: '辽东八百里加急 · 平台急议', title: '宁远兵变 · 毕自肃被缚与关宁告急',
       paragraphs: [
-        '宁远诸营欠饷四月，兵士鼓噪索饷，毕自肃、朱梅闭门劝谕，势已难支。',
-        prepped ? '前日犒赏已到，营中稍定，尚可从容。' : '若饷不即至，恐酿哗变，关宁防线危矣。',
+        '宁远前线急递：川湖诸营欠饷逾四月，戍卒夜噪破署，竟将巡抚毕自肃、总兵朱梅绑于鼓楼前索饷！袁崇焕平台奏对：「臣敢以五年复辽自任，然无饷无粮，巧妇难为无米之炊！」',
+        prepped
+          ? '兵部王洽奏：幸陛下先发犒赏银稳住营心，此刻补发半饷即可平息鼓噪；若延宕生变，皇太极必乘虚借道科尔沁绕叩宣府！'
+          : '兵部王洽急奏：若京饷不即刻启运，宁远一旦哗变，关宁锦防线尽毁，后金铁骑更将绕道蒙古直逼宣府京畿！',
       ],
       options,
     };

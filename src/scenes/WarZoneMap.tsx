@@ -649,8 +649,8 @@ export default function WarZoneMap({ initialSave, onExitToTitle, onRestart, star
                 {sprite && <img className="wz-building" src={sprite} alt="" draggable={false} />}
                 {((city.nationId !== 'ming' && !captured) || lost) && <img className="wz-token" src={resolveAsset(`/assets/cutouts/token_${city.nationId === 'jin' ? 'jin' : city.nationId === 'joseon' ? 'joseon' : city.nationId === 'mongol' || city.nationId === 'tibet' ? 'mongol' : 'rebel'}.png`)} alt="" draggable={false} />}
                 {captured && <img className="wz-token" src={resolveAsset("/assets/cutouts/token_ming.png")} alt="" draggable={false} />}
-                {!target && zoomLevel >= 1.45 && troopsHere > 0 && !director.canCommand(node.id) && <span className="wz-troops wz-world-troops">{(troopsHere / 10000).toFixed(1)}万</span>}
-                {!target && zoomLevel >= 1.45 && troopsHere > 0 && director.canCommand(node.id) && <span className="wz-troops">{(troopsHere / 10000).toFixed(1)}万</span>}
+                {!target && zoomLevel >= 1.45 && troopsHere > 0 && !director.canCommand(node.id) && <span className="wz-world-troops">{(troopsHere / 10000).toFixed(1)}万</span>}
+                {!target && zoomLevel >= 1.45 && troopsHere > 0 && director.canCommand(node.id) && <span className="wz-world-troops">{(troopsHere / 10000).toFixed(1)}万</span>}
                 {r && <span className={'wz-eta kind-' + r.kind}>{r.kind === 'siege' ? '攻 ' : r.kind === 'bandit' ? '剿 ' : ''}{Math.ceil(r.days)}日</span>}
                 {(zoomLevel >= 1.25 || CORE_CITY_LABELS.has(city.id)) && <span className={`wz-name side-${node.labelSide ?? 'below'}`}>{node.name}</span>}
                 {!target && zoomLevel >= 1.22 && economy && node.realm === 'ming' && <EconomyMapMark economy={economy} />}
